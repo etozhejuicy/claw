@@ -29,10 +29,9 @@
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#ffffff">
 
-    <!-- TD -->
-    <title>Установка — Клешня — CSS-фреймворк</title>
-    <meta name="description"
-        content="Подключите Клешню к проекту и начните работу с готовыми компонентами и адаптивными утилитами." />
+    <!-- title and description -->
+    <title>Установка и подключение — Клешня (Claw)</title>
+    <meta name="description" content="Установите Клешню из исходников, запустите Vite, изучите структуру SCSS и JS и настройте оформление первого компонента.">
 
     <!-- styles -->
     <style>
@@ -100,7 +99,7 @@
                     <!-- Контакты в шапке -->
                     <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
                         <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected"
-                            title="Разработка Клешни в Github" target="_blank" rel="noopener noreferrer">
+                            title="Разработка Клешни в GitHub" target="_blank" rel="noopener noreferrer">
                             <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                                 <use xlink:href="/sprite.svg#icon-github"></use>
                             </svg>
@@ -128,8 +127,6 @@
                     </div>
                 </div>
 
-
-
                 <!-- Кнопка вызова меню -->
                 <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
                     <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -142,131 +139,125 @@
 
     <!-- main -->
     <main>
-     <section>
-      <div class="container">
-       <div class="layout layout-left">
-        <aside>
-         <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
-          <p class="fw-bold">
-           Содержание
-          </p>
-          <ul>
-           <li>
-            <a aria-current="page" href="./index.html">
-             Установка
-            </a>
-           </li>
-           <li>
-            <a href="./help.html">
-             Помощь
-            </a>
-           </li>
-           <li>
-            <a href="#requirements">
-             Требования
-            </a>
-           </li>
-           <li>
-            <a href="#start">
-             Запуск проекта
-            </a>
-           </li>
-           <li>
-            <a href="#structure">
-             Структура
-            </a>
-           </li>
-           <li>
-            <a href="#example">
-             Первый компонент
-            </a>
-           </li>
-           <li>
-            <a href="#theme">
-             Настройка темы
-            </a>
-           </li>
-          </ul>
-         </nav>
-        </aside>
-        <div class="content">
-         <h1>
-          Установка
-         </h1>
-         <p class="t1">
-          Подключите Клешню к проекту и начните работу с готовыми компонентами и адаптивными утилитами.
-         </p>
-         <article class="mb-40" id="requirements">
-          <h2>
-           Что понадобится
-           <a aria-label="Ссылка на раздел" href="#requirements">
-            #
-           </a>
-          </h2>
-          <p>
-           Git, Node.js и npm. Для Vite 8 используйте Node.js 20.19+ или 22.12+ (либо более новую совместимую версию). В проекте уже предусмотрены Sass и Vite.
-          </p>
-          <div class="alert alert-primary d-block">
-           Рекомендуемый способ для текущей версии — работа с исходниками проекта.
-          </div>
-         </article>
-         <article class="mb-40" id="start">
-          <h2>
-           Установка и запуск
-           <a aria-label="Ссылка на раздел" href="#start">
-            #
-           </a>
-          </h2>
-          <p>
-           Клонируйте репозиторий или распакуйте архив Claw. Если вы используете обновлённые исходники из этого проекта, предварительно наложите их на оригинальную копию.
-          </p>
-          <div class="code-block" data-code-block="">
-           <pre><code>git clone https://github.com/etozhejuicy/claw.git
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">
+                                Содержание
+                            </p>
+                            <ul>
+                                <li>
+                                    <a aria-current="page" href="./index.html">
+                                        Установка
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="./help.html">
+                                        Помощь
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#requirements">
+                                        Требования
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#start">
+                                        Запуск проекта
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#structure">
+                                        Структура
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#example">
+                                        Первый компонент
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#theme">
+                                        Настройка темы
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>
+                            Установка
+                        </h1>
+                        <p class="t1">
+                            Подключите Клешню к проекту, запустите локальную разработку и настройте оформление с помощью SCSS и root-переменных.
+                        </p>
+                        <article class="mb-40" id="requirements">
+                            <h2>
+                                Что понадобится
+                                <a aria-label="Ссылка на раздел" href="#requirements">
+                                    #
+                                </a>
+                            </h2>
+                            <p>
+                                Git, Node.js и npm. Для Vite 8 используйте Node.js 20.19+ или 22.12+ (либо более новую совместимую версию). В проекте уже предусмотрены Sass и Vite.
+                            </p>
+                            <div class="alert alert-primary d-block">
+                                Рекомендуемый способ для текущей версии — работа с исходниками проекта.
+                            </div>
+                        </article>
+                        <article class="mb-40" id="start">
+                            <h2>
+                                Установка и запуск
+                                <a aria-label="Ссылка на раздел" href="#start">
+                                    #
+                                </a>
+                            </h2>
+                            <p>
+                                Клонируйте репозиторий или распакуйте архив Claw. Если вы используете обновлённые исходники из этого проекта, предварительно наложите их на оригинальную копию.
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>git clone https://github.com/etozhejuicy/claw.git
     cd claw
     npm install
     npm run dev</code></pre>
-          </div>
-          <p>
-           Откройте локальный адрес, который Vite выведет в терминале. Для подготовки и проверки собственной сборки предусмотрены команды:
-          </p>
-          <div class="code-block" data-code-block="">
-           <pre><code>npm run build
+                            </div>
+                            <p>
+                                Откройте локальный адрес, который Vite выведет в терминале. Для подготовки и проверки собственной сборки предусмотрены команды:
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>npm run build
     npm run preview</code></pre>
-          </div>
-          <p>
-           В исходной конфигурации production-сборка использует базовый путь
-           <code>
-            /claw/
-           </code>
-           . Для другого размещения измените
-           <code>
-            base
-           </code>
-           в
-           <code>
-            vite.config.js
-           </code>
-           .
-          </p>
-          <h3>
-           Установка через npm
-          </h3>
-          <div class="code-block" data-code-block="">
-           <pre><code>npm i claw-css</code></pre>
-          </div>
-          <p>
-           Эта команда указана на главной странице Claw. Наличие актуального пакета и состав опубликованной версии здесь не проверялись. Для работы именно с текущей архитектурой используйте исходники.
-          </p>
-         </article>
-         <article class="mb-40" id="structure">
-          <h2>
-           Структура проекта
-           <a aria-label="Ссылка на раздел" href="#structure">
-            #
-           </a>
-          </h2>
-          <div class="code-block" data-code-block="">
-           <pre><code>src/
+                            </div>
+                            <p>
+                                В исходной конфигурации production-сборка использует базовый путь
+                                <code>/claw/</code>
+                                . Для другого размещения измените
+                                <code>base</code>
+                                в
+                                <code>vite.config.js</code>
+                                .
+                            </p>
+                            <h3>
+                                Установка через npm
+                            </h3>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>npm i claw-css</code></pre>
+                            </div>
+                            <p>
+                                Эта команда указана на главной странице Claw. Наличие актуального пакета и состав опубликованной версии здесь не проверялись. Для работы именно с текущей архитектурой используйте исходники.
+                            </p>
+                        </article>
+                        <article class="mb-40" id="structure">
+                            <h2>
+                                Структура проекта
+                                <a aria-label="Ссылка на раздел" href="#structure">
+                                    #
+                                </a>
+                            </h2>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>src/
       scss/
         app.scss
         _utilities.scss
@@ -284,93 +275,85 @@
         class/
     public/
     vite.config.js</code></pre>
-          </div>
-          <p>
-           Точка входа
-           <code>
-            src/js/app.js
-           </code>
-           подключает SCSS и JavaScript-компоненты. Подключайте её на каждой странице, как в существующей документации.
-          </p>
-          <div class="code-block" data-code-block="">
-           <pre><code>&lt;script type="module" src="/src/js/app.js"&gt;&lt;/script&gt;</code></pre>
-          </div>
-         </article>
-         <article class="mb-40" id="example">
-          <h2>
-           Первый компонент
-           <a aria-label="Ссылка на раздел" href="#example">
-            #
-           </a>
-          </h2>
-          <p>
-           Создайте карточку с кнопкой. Используйте готовые классы без дополнительных стилей.
-          </p>
-          <div class="card">
-           <h3>
-            Пример карточки
-           </h3>
-           <p>
-            Компоненты Claw работают вместе с утилитами.
-           </p>
-           <a class="btn btn-primary" href="/components/buttons.html">
-            Документация кнопок
-           </a>
-          </div>
-          <div class="code-block" data-code-block="">
-           <pre><code>&lt;div class="card"&gt;
+                            </div>
+                            <p>
+                                Точка входа
+                                <code>src/js/app.js</code>
+                                подключает SCSS и JavaScript-компоненты. Подключайте её на каждой странице, как в существующей документации.
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;script type="module" src="/src/js/app.js"&gt;&lt;/script&gt;</code></pre>
+                            </div>
+                        </article>
+                        <article class="mb-40" id="example">
+                            <h2>
+                                Первый компонент
+                                <a aria-label="Ссылка на раздел" href="#example">
+                                    #
+                                </a>
+                            </h2>
+                            <p>
+                                Создайте карточку с кнопкой. Используйте готовые классы без дополнительных стилей.
+                            </p>
+                            <div class="card">
+                                <h3>
+                                    Пример карточки
+                                </h3>
+                                <p>
+                                    Компоненты Claw работают вместе с утилитами.
+                                </p>
+                                <a class="btn btn-primary" href="/components/buttons.html">
+                                    Документация кнопок
+                                </a>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="card"&gt;
         &lt;h3&gt;Пример карточки&lt;/h3&gt;
         &lt;p&gt;Компоненты Claw работают вместе с утилитами.&lt;/p&gt;
         &lt;a class="btn btn-primary" href="/components/buttons.html"&gt;
             Документация кнопок
         &lt;/a&gt;
     &lt;/div&gt;</code></pre>
-          </div>
-         </article>
-         <article class="mb-40" id="theme">
-          <h2>
-           Настройка оформления
-           <a aria-label="Ссылка на раздел" href="#theme">
-            #
-           </a>
-          </h2>
-          <p>
-           Глобальные токены находятся в
-           <code>
-            src/scss/utilities/_root.scss
-           </code>
-           , параметры генерации классов — в
-           <code>
-            _variables.scss
-           </code>
-           . Сохраняйте единую палитру и изменяйте токены в существующем блоке
-           <code>
-            :root
-           </code>
-           .
-          </p>
-          <div class="code-block" data-code-block="">
-           <pre><code>:root {
+                            </div>
+                        </article>
+                        <article class="mb-40" id="theme">
+                            <h2>
+                                Настройка оформления
+                                <a aria-label="Ссылка на раздел" href="#theme">
+                                    #
+                                </a>
+                            </h2>
+                            <p>
+                                Глобальные токены находятся в
+                                <code>src/scss/utilities/_root.scss</code>
+                                , параметры генерации классов — в
+                                <code>_variables.scss</code>
+                                . Сохраняйте единую палитру и изменяйте токены в существующем блоке
+                                <code>:root</code>
+                                .
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>:root {
         --primary: #b52a33;
         --primary-hover: #a1252d;
         --primary-dark: #8c2027;
         --primary-light: #d66c73;
         --primary-soft: #f9e9ea;
     }</code></pre>
-          </div>
-          <div class="d-flex flex-wrap gap-12 mt-16">
-           <a class="btn btn-primary" href="/utilities/index.html">
-            Изучить утилиты
-           </a>
-           <a class="btn" href="./help.html">
-            Помощь
-           </a>
-          </div>
-         </article>
-        </div>
-       </div>
-      </div>
-     </section>
+                            </div>
+                            <div class="d-flex flex-wrap gap-12 mt-16">
+                                <a class="btn btn-primary" href="/utilities/index.html">
+                                    Изучить утилиты
+                                </a>
+                                <a class="btn" href="./help.html">
+                                    Помощь
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- footer -->
@@ -388,7 +371,7 @@
 
                 <div
                     class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
-                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw Github">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
                         <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                             <use xlink:href="/sprite.svg#icon-github"></use>
                         </svg>
