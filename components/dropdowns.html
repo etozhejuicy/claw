@@ -31,7 +31,7 @@
 
     <!-- TD -->
     <title>
-        Клешня — CSS-фреймворк для лендинга
+        Выпадающие списки — Клешня — CSS-фреймворк для лендинга
     </title>
     <meta name="description"
         content="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта с необходимыми компонентами на вашем сервере. " />
@@ -157,7 +157,13 @@
 
                             <ul>
                                 <li>
-                                    <a href="#dropdown">Dropdown</a>
+                                    <a href="#dropdown">Простой выпадающий список</a>
+                                </li>
+                                <li>
+                                    <a href="#dropdown-colors">Цвета выпадающих списков</a>
+                                </li>
+                                <li>
+                                    <a href="#dropdown-split">Сплит-кнопка</a>
                                 </li>
                             </ul>
                         </div>
@@ -165,13 +171,19 @@
 
                     <div class="content">
                         <h1>
-                            Пример использования Dropdown:
+                            Выпадающие списки
                         </h1>
 
                         <article>
                             <h2 id="dropdown">
-                                Простой Dropdown <a href="#dropdown">#</a>
+                                Простой выпадающий список <a href="#dropdown">#</a>
                             </h2>
+
+                            <p>
+                                Выпадающие списки (Dropdowns) — это переключаемые контекстные панели для отображения
+                                списков ссылок и другого контента. Они активируются по клику, а не по наведению, что
+                                является осознанным дизайнерским решением[reference:3].
+                            </p>
 
                             <div class="dropdown w-fit">
                                 <button type="button" class="dropdown-trigger" aria-label="Ещё"
@@ -179,25 +191,149 @@
                                 <div class="dropdown-wrapper mt-4">
                                     <ul class="m-0">
                                         <li>
-                                            <a href="#">Ссылка</a>
+                                            <a href="#">Действие</a>
                                         </li>
                                         <li>
-                                            <a href="#">Ссылка</a>
+                                            <a href="#">Другое действие</a>
                                         </li>
                                         <li>
-                                            <a href="#">Ссылка</a>
-                                        </li>
-                                        <li>
-                                            <a href="#">Ссылка</a>
-                                        </li>
-                                        <li>
-                                            <a href="#">Ссылка</a>
-                                        </li>
-                                        <li>
-                                            <a href="#">Ссылка</a>
+                                            <a href="#">Что-то ещё</a>
                                         </li>
                                     </ul>
                                 </div>
+                            </div>
+
+                            <div class="code-block" data-code-block>
+                                <code>
+                                    &lt;div class="dropdown w-fit"&gt;
+                                        &lt;button type="button" class="dropdown-trigger" aria-label="Ещё" aria-haspopup="menu"&gt;Ещё&lt;/button&gt;
+                                        &lt;div class="dropdown-wrapper mt-4"&gt;
+                                            &lt;ul class="m-0"&gt;
+                                                &lt;li&gt;&lt;a href="#"&gt;Действие&lt;/a&gt;&lt;/li&gt;
+                                                &lt;li&gt;&lt;a href="#"&gt;Другое действие&lt;/a&gt;&lt;/li&gt;
+                                                &lt;li&gt;&lt;a href="#"&gt;Что-то ещё&lt;/a&gt;&lt;/li&gt;
+                                            &lt;/ul&gt;
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                </code>
+                            </div>
+                        </article>
+
+                        <article>
+                            <h2 id="dropdown-colors">
+                                Цвета выпадающих списков <a href="#dropdown-colors">#</a>
+                            </h2>
+
+                            <p>
+                                Вы можете использовать любой цвет кнопок для триггера выпадающего списка, опираясь на
+                                таблицу цветов[reference:4]:
+                            </p>
+
+                            <div class="d-flex flex-row flex-wrap gap-20 mb-20">
+                                <div class="dropdown w-fit">
+                                    <button type="button" class="dropdown-trigger btn"
+                                        aria-haspopup="menu">Обычная</button>
+                                    <div class="dropdown-wrapper mt-4">
+                                        <ul class="m-0">
+                                            <li><a href="#">Действие</a></li>
+                                            <li><a href="#">Другое действие</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="dropdown w-fit">
+                                    <button type="button" class="dropdown-trigger btn btn-primary"
+                                        aria-haspopup="menu">Primary</button>
+                                    <div class="dropdown-wrapper mt-4">
+                                        <ul class="m-0">
+                                            <li><a href="#">Действие</a></li>
+                                            <li><a href="#">Другое действие</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="dropdown w-fit">
+                                    <button type="button" class="dropdown-trigger btn btn-cyan"
+                                        aria-haspopup="menu">Cyan</button>
+                                    <div class="dropdown-wrapper mt-4">
+                                        <ul class="m-0">
+                                            <li><a href="#">Действие</a></li>
+                                            <li><a href="#">Другое действие</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="dropdown w-fit">
+                                    <button type="button" class="dropdown-trigger btn btn-green"
+                                        aria-haspopup="menu">Green</button>
+                                    <div class="dropdown-wrapper mt-4">
+                                        <ul class="m-0">
+                                            <li><a href="#">Действие</a></li>
+                                            <li><a href="#">Другое действие</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p>
+                                Задать цветовую схему для триггера можно, опираясь на таблицу цветов, добавив в конце
+                                после дефиса цвет:
+                            </p>
+
+                            <div class="quote-block" data-quote-block>
+                                <quote>
+                                    .btn-{color}
+                                </quote>
+                            </div>
+
+                            <p>
+                                Более подробно о <a href="/components/buttons.html">кнопках</a>.
+                            </p>
+                        </article>
+
+                        <article>
+                            <h2 id="dropdown-split">
+                                Сплит-кнопка <a href="#dropdown-split">#</a>
+                            </h2>
+
+                            <p>
+                                Аналогично обычным выпадающим спискам, вы можете создать сплит-кнопку, добавив класс
+                                <code>.dropdown-toggle-split</code> для правильного позиционирования.
+                            </p>
+
+                            <div class="d-flex flex-row flex-wrap gap-20">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-primary">Действие</button>
+                                    <button type="button" class="dropdown-trigger btn btn-primary dropdown-toggle-split"
+                                        aria-haspopup="menu">
+                                        <span class="visually-hidden">Переключить выпадающий список</span>
+                                    </button>
+                                    <div class="dropdown-wrapper mt-4">
+                                        <ul class="m-0">
+                                            <li><a href="#">Действие</a></li>
+                                            <li><a href="#">Другое действие</a></li>
+                                            <li><a href="#">Что-то ещё</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-block" data-code-block>
+                                <code>
+                                    &lt;div class="btn-group"&gt;
+                                        &lt;button type="button" class="btn btn-primary"&gt;Действие&lt;/button&gt;
+                                        &lt;button type="button" class="dropdown-trigger btn btn-primary dropdown-toggle-split" aria-haspopup="menu"&gt;
+                                            &lt;span class="visually-hidden"&gt;Переключить выпадающий список&lt;/span&gt;
+                                        &lt;/button&gt;
+                                        &lt;div class="dropdown-wrapper mt-4"&gt;
+                                            &lt;ul class="m-0"&gt;
+                                                &lt;li&gt;&lt;a href="#"&gt;Действие&lt;/a&gt;&lt;/li&gt;
+                                                &lt;li&gt;&lt;a href="#"&gt;Другое действие&lt;/a&gt;&lt;/li&gt;
+                                                &lt;li&gt;&lt;a href="#"&gt;Что-то ещё&lt;/a&gt;&lt;/li&gt;
+                                            &lt;/ul&gt;
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                </code>
                             </div>
                         </article>
                     </div>

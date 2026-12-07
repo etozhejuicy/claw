@@ -17,10 +17,13 @@
     }
 
     &::after {
-      content: "⛯";
+      // content: "⛯";
+      content: "</>";
       position: absolute;
       top: var(--card-padding-y);
       right: var(--card-padding-x);
+      font-weight: bold;
+      font-size: small;
       color: var(--code-after-color);
       user-select: none;
       pointer-events: none;
