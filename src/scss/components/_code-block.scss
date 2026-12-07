@@ -1,16 +1,10 @@
-:root {
-  --block-margin: 1em;
-  --block-padding: 1em;
-  --code-font-family: "Consolas", "Monaco", "Lucida Console", monospace;
-  --code-after-color: var(--primary);
-}
-
 .code {
   &-block {
     @include card;
     margin: var(--block-margin) 0;
     font-family: var(--code-font-family);
     word-break: keep-all;
+    overflow-x: auto;
 
     & code {
       padding-right: var(--block-padding);
@@ -20,8 +14,8 @@
       // content: "⛯";
       content: "</>";
       position: absolute;
-      top: var(--card-padding-y);
-      right: var(--card-padding-x);
+      top: var(--card-padding-y, 16px);
+      right: var(--card-padding-x, 16px);
       font-weight: bold;
       font-size: small;
       color: var(--code-after-color);

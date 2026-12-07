@@ -1,0 +1,14 @@
+.masked {
+	mask-image: none;
+	transition: 0.25s ease;
+
+	&-right {
+		@include masked-right;
+	}
+	&-left {
+		@include masked-left;
+	}
+	&-x {
+		@include masked-x;
+	}
+}

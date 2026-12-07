@@ -1,165 +1,189 @@
-:root {
-  --checkbox-size: var(--font-size);
-  --checkbox-background-color: transparent;
-  --checkbox-background-image: unset;
-  --checkbox-border-size: 1px;
-  --checkbox-border-style: solid;
-  --checkbox-border-color: var(--default-text-color);
-  --checkbox-border-radius: 2px;
-  --checkbox-gutter: 4px;
-  --checkbox-color: var(--default-text-color);
-  --checkbox-shadow: none;
-  --label-color: var(--default-text-color);
-}
-
 // Общие стили для скрытых чекбоксов и радиокнопок
 input[type="checkbox"],
 input[type="radio"] {
-  &:checked,
-  &:not(:checked) {
-    position: absolute;
-    width: var(--checkbox-size);
-    height: var(--checkbox-size);
-    margin: 0;
-    opacity: 0;
-    pointer-events: none;
-  }
+	&:checked,
+	&:not(:checked) {
+		position: absolute;
+		width: var(--checkbox-size);
+		height: var(--checkbox-size);
+		max-width: var(--checkbox-size);
+		max-height: var(--checkbox-size);
+		margin: 0;
+		opacity: 0;
+		pointer-events: none;
+	}
 
-  // Стили для label
-  &:checked + label,
-  &:not(:checked) + label {
-    display: inline-block;
-    position: relative;
-    color: var(--label-color);
-    cursor: pointer;
+	// Стили для label
+	&:checked + label,
+	&:not(:checked) + label {
+		display: inline-block;
+		position: relative;
+		padding-left: 20px;
+		@include t2;
+		color: inherit;
+		cursor: pointer;
+		transition: 0.25s ease-in-out;
 
-    // Псевдоэлемент ::before (фон)
-    &::before {
-      content: "";
-      display: inline-block;
-      width: var(--checkbox-size);
-      height: var(--checkbox-size);
-      margin-top: 1px;
-      margin-right: var(--checkbox-gutter);
-      border: var(--checkbox-border-size) var(--checkbox-border-style)
-        var(--checkbox-border-color);
-      border-radius: var(--checkbox-border-radius);
-      background-color: var(--checkbox-background-color);
-      background-image: var(--checkbox-background-image);
-      box-shadow: var(--checkbox-shadow);
-      line-height: 0.85;
-      color: var(--checkbox-color);
-      vertical-align: text-top;
-      transition: 0.25s ease;
-    }
-  }
+		// Псевдоэлемент ::before (фон)
+		&::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: var(--checkbox-size);
+			height: var(--checkbox-size);
+			border-width: 1px;
+			border-style: solid;
+			border-color: var(--primary);
+			background-color: var(--cloud);
+			transition: 0.25s ease-in-out;
 
-  // &:is(:user-valid) {
-  // 	&+label {
-  // 		color: var(--black);
+			// @include breakpoint("lg") {
+			// 	top: -2px;
+			// }
+		}
 
-  // 		&::before {
-  // 			border-color: var(--primary);
-  // 		}
-  // 	}
-  // }
-
-  // &:is(.error),
-  // &:is(:user-invalid) {
-  // 	&+label {
-  // 		--checkbox-color: var(--error);
-
-  // 		&::before {
-  // 			--checkbox-border-color: var(--error);
-  // 		}
-  // 	}
-  // }
+		// Псевдоэлемент ::after (индикатор выбора)
+		&::after {
+			content: "";
+			position: absolute;
+			transition: all 0.2s ease;
+		}
+	}
 }
 
 // Специфичные стили для чекбоксов
 input[type="checkbox"] {
-  &:checked + label {
-    --label-color: var(--primary);
+	&:checked + label,
+	&:not(:checked) + label {
+		&::before {
+			border-radius: 2px;
+		}
 
-    &::before {
-      content: "✓";
-      --checkbox-color: var(--white);
-      --checkbox-background-color: var(--primary);
-      --checkbox-border-color: var(--primary);
-    }
-  }
+		&::after {
+			top: 0;
+			left: 0;
+			width: var(--checkbox-size);
+			height: var(--checkbox-size);
+			background-color: var(--primary);
+			-webkit-mask: var(--checkbox-checkmark-mask) center / var(--checkbox-size) no-repeat;
+			mask: var(--checkbox-checkmark-mask) center / var(--checkbox-size) no-repeat;
+			border-radius: 2px;
+			overflow: hidden;
 
-  // Стили для переключателей
-  &.switch {
-    & + label {
-      &::before {
-        content: "";
-        width: calc(var(--checkbox-size) * 2.35);
-        height: calc(var(--checkbox-size) * 1.0625);
-        --checkbox-border-radius: 1000px;
-        --checkbox-shadow: none;
-        --checkbox-background-color: transparent;
-        --checkbox-shadow: none;
-      }
-    }
-
-    &:not(:checked) + label {
-      &::before {
-        --checkbox-background-image:
-          radial-gradient(
-            circle at 25% 50%,
-            var(--default-text-color) 25%,
-            transparent 0%
-          ),
-          linear-gradient(to right, transparent, transparent);
-      }
-    }
-
-    &:checked + label {
-      &::before {
-        --checkbox-background-image:
-          radial-gradient(
-            circle at 75% 50%,
-            var(--white) 25%,
-            transparent 0%
-          ),
-          linear-gradient(to right, var(--primary), var(--primary));
-      }
-    }
-  }
+			// @include breakpoint("lg") {
+			// 	top: -2px;
+			// }
+		}
+	}
 }
 
 // Специфичные стили для радиокнопок
 input[type="radio"] {
-  &:checked + label,
-  &:not(:checked) + label {
-    --checkbox-border-radius: 100%;
-  }
+	&:checked + label,
+	&:not(:checked) + label {
+		&::before {
+			border-radius: 100%;
+		}
 
-  &:checked + label {
-    &::before {
-      --checkbox-background-color: var(--default-text-color);
-      --checkbox-shadow: inset 0 0 0 calc(var(--checkbox-size) / 5)
-        var(--primary);
-    }
-  }
+		&::after {
+			top: 4px;
+			left: 4px;
+			width: calc(var(--checkbox-size) / 2);
+			height: calc(var(--checkbox-size) / 2);
+			border-radius: 100%;
+			background-color: var(--primary);
+
+			// @include breakpoint("lg") {
+			// 	top: 2px;
+			// }
+		}
+	}
+
+	&:is(.checkbox) {
+		&:checked + label,
+		&:not(:checked) + label {
+			&::before {
+				border-radius: 2px;
+			}
+
+			&::after {
+				top: 0;
+				left: 0;
+				width: var(--checkbox-size);
+				height: var(--checkbox-size);
+				background-image: var(--radio-checkbox-check);
+				-webkit-mask: var(--radio-checkbox-mask) center / var(--checkbox-size) no-repeat;
+				mask: var(--radio-checkbox-mask) center / var(--checkbox-size) no-repeat;
+				background-size: var(--checkbox-size);
+				background-position: center;
+				background-repeat: no-repeat;
+				background-color: var(--primary);
+				border-radius: 2px;
+			}
+		}
+	}
 }
 
 // Состояния
 input[type="checkbox"],
 input[type="radio"] {
-  // Не выбрано
-  &:not(:checked) + label::after {
-    opacity: 0;
+	// Не выбрано
+	&:not(:checked) {
+		&:hover {
+			& + label {
+				&::before {
+					border-color: var(--primary-light);
+					box-shadow: inset 0px 1px 8px 0px var(--primary-alpha-12-5);
+				}
+			}
+		}
+
+		& + label {
+			&::after {
+				opacity: 0;
+			}
+		}
+	}
+
+	// Выбрано
+	&:checked {
+		& + label {
+			&::before {
+				border-color: var(--primary);
+			}
+
+			&::after {
+				opacity: 1;
+			}
+		}
+	}
+}
+
+input:is([type="checkbox"], [type="radio"]):focus-visible + label::before {
+  outline: 2px solid var(--primary); outline-offset: 3px;
+}
+input:is([type="checkbox"], [type="radio"]):disabled + label {
+  opacity: 0.55; cursor: not-allowed;
+}
+input[type="checkbox"].switch + label {
+  padding-left: calc(var(--checkbox-size) * 2.35 + 8px);
+  &::before {
+    width: calc(var(--checkbox-size) * 2.35);
+    border-radius: 1000px;
+    background: var(--surface);
   }
-
-  // Выбрано
-  &:checked + label {
-    --checkbox-color: var(--primary);
-    --label-color: var(--primary);
-
-    &::before {
-      --checkbox-border-color: var(--primary);
-    }
+  &::after {
+    top: 2px; left: 2px;
+    width: calc(var(--checkbox-size) - 4px);
+    height: calc(var(--checkbox-size) - 4px);
+    border-radius: 50%; background: var(--surface-text); opacity: 1;
   }
 }
+input[type="checkbox"].switch:not(:checked) + label::after { opacity: 1; }
+input[type="checkbox"].switch:checked + label {
+  &::before { background: var(--primary); }
+  &::after { background: var(--white); transform: translateX(calc(var(--checkbox-size) * 1.35)); }
+}
+
+input:is([type="checkbox"], [type="radio"]):not(:disabled) + label:hover::before { border-color: var(--primary); }

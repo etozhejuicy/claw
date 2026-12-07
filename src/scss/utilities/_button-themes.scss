@@ -1,0 +1,418 @@
+@use "sass:map";
+// Button design tokens. Each variant contains only the states/properties that
+// differ from its base; unspecified properties inherit their base values.
+// `bg` accepts CSS color OR background image (e.g. linear-gradient).
+// `border` must be a CSS <color>; gradients are NOT valid border-color values.
+// `focus` controls the focus ring independently of `active`.
+//
+// Tokens: bg, fg, border, ring, bg-size, bg-position, bg-repeat.
+// States: base, hover, active, focus, disabled.
+// Add a named theme here, then put its name in $button-public-themes below.
+$button-themes: (
+  primary: (
+    base: (
+      bg: var(--primary),
+      fg: var(--white),
+      border: var(--primary)
+    ),
+    hover: (
+      bg: var(--primary-hover),
+      border: var(--primary-hover)
+    ),
+    active: (
+      bg: var(--primary-dark),
+      border: var(--primary-dark)
+    ),
+    focus: (
+      ring: var(--primary)
+    )
+  ),
+  green: (
+    base: (
+      bg: var(--green),
+      fg: var(--black),
+      border: var(--green)
+    ),
+    hover: (
+      bg: color-mix(in srgb, var(--green) 85%, white),
+      border: color-mix(in srgb, var(--green) 85%, white)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--green) 85%, black),
+      border: color-mix(in srgb, var(--green) 85%, black)
+    ),
+    focus: (
+      ring: var(--green)
+    )
+  ),
+  red: (
+    base: (
+      bg: var(--red),
+      fg: var(--white),
+      border: var(--red)
+    ),
+    hover: (
+      bg: color-mix(in srgb, var(--red) 85%, white),
+      border: color-mix(in srgb, var(--red) 85%, white)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--red) 85%, black),
+      border: color-mix(in srgb, var(--red) 85%, black)
+    ),
+    focus: (
+      ring: var(--red)
+    )
+  ),
+  cyan: (
+    base: (
+      bg: var(--cyan),
+      fg: var(--black),
+      border: var(--cyan)
+    ),
+    hover: (
+      bg: color-mix(in srgb, var(--cyan) 85%, white),
+      border: color-mix(in srgb, var(--cyan) 85%, white)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--cyan) 85%, black),
+      border: color-mix(in srgb, var(--cyan) 85%, black)
+    ),
+    focus: (
+      ring: var(--cyan)
+    )
+  ),
+  graphite: (
+    base: (
+      bg: var(--graphite),
+      fg: var(--white),
+      border: var(--graphite)
+    ),
+    hover: (
+      bg: color-mix(in srgb, var(--graphite) 85%, white),
+      border: color-mix(in srgb, var(--graphite) 85%, white)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--graphite) 85%, black),
+      border: color-mix(in srgb, var(--graphite) 85%, black)
+    ),
+    focus: (
+      ring: var(--graphite)
+    )
+  ),
+  navy: (
+    base: (
+      bg: var(--navy),
+      fg: var(--white),
+      border: var(--navy)
+    ),
+    hover: (
+      bg: color-mix(in srgb, var(--navy) 85%, white),
+      border: color-mix(in srgb, var(--navy) 85%, white)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--navy) 85%, black),
+      border: color-mix(in srgb, var(--navy) 85%, black)
+    ),
+    focus: (
+      ring: var(--navy)
+    )
+  ),
+  white: (
+    base: (
+      bg: var(--white),
+      fg: var(--black),
+      border: var(--white)
+    ),
+    hover: (
+      bg: var(--cloud),
+      border: var(--cloud)
+    ),
+    active: (
+      bg: var(--ice),
+      border: var(--ice)
+    ),
+    focus: (
+      ring: var(--primary)
+    )
+  ),
+  ice: (
+    base: (
+      bg: var(--ice),
+      fg: var(--black),
+      border: var(--ice)
+    ),
+    hover: (
+      bg: var(--graphite),
+      fg: var(--white),
+      border: var(--graphite)
+    ),
+    active: (
+      bg: var(--navy),
+      fg: var(--white),
+      border: var(--navy)
+    ),
+    focus: (
+      ring: var(--primary)
+    )
+  ),
+  outline: (
+    base: (
+      bg: transparent,
+      fg: var(--primary),
+      border: var(--primary)
+    ),
+    hover: (
+      bg: color-mix(in srgb, var(--primary) 30%, transparent)
+    ),
+    active: (
+      bg: var(--primary-dark),
+      fg: var(--white)
+    ),
+    focus: (
+      ring: var(--primary)
+    )
+  ),
+  outline-cyan: (
+    base: (
+      bg: transparent,
+      fg: var(--cyan),
+      border: var(--cyan)
+    ),
+    hover: (
+      bg: var(--cyan),
+      fg: var(--black)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--cyan) 85%, black),
+      fg: var(--black)
+    ),
+    focus: (
+      ring: var(--cyan)
+    )
+  ),
+  outline-red: (
+    base: (
+      bg: transparent,
+      fg: var(--red),
+      border: var(--red)
+    ),
+    hover: (
+      bg: var(--red),
+      fg: var(--white)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--red) 85%, black),
+      fg: var(--white)
+    ),
+    focus: (
+      ring: var(--red)
+    )
+  ),
+  outline-graphite: (
+    base: (
+      bg: transparent,
+      fg: var(--graphite),
+      border: var(--graphite)
+    ),
+    hover: (
+      bg: var(--graphite),
+      fg: var(--white)
+    ),
+    active: (
+      bg: color-mix(in srgb, var(--graphite) 85%, black),
+      fg: var(--white)
+    ),
+    focus: (
+      ring: var(--graphite)
+    )
+  ),
+
+  // Social buttons (existing `.vk`, `.tg` and data-share selectors).
+  vk: (
+      base: (
+        bg: #0077ff,
+        fg: var(--white),
+        border: #0077ff
+      ),
+      hover: (
+        bg: color-mix(in srgb, #0077ff 85%, white)
+      ),
+      active: (
+        bg: color-mix(in srgb, #0077ff 85%, black)
+      ),
+      focus: (
+        ring: #0077ff
+      )
+    ),
+  whatsapp: (
+    base: (
+      bg: #25d366,
+      fg: var(--white),
+      border: #25d366
+    ),
+    hover: (
+      bg: color-mix(in srgb, #25d366 85%, white)
+    ),
+    active: (
+      bg: color-mix(in srgb, #25d366 85%, black)
+    ),
+    focus: (
+      ring: #25d366
+    )
+  ),
+  telegram: (
+    base: (
+      bg: #26a5e4,
+      fg: var(--white),
+      border: #26a5e4
+    ),
+    hover: (
+      bg: color-mix(in srgb, #26a5e4 85%, white)
+    ),
+    active: (
+      bg: color-mix(in srgb, #26a5e4 85%, black)
+    ),
+    focus: (
+      ring: #26a5e4
+    )
+  ),
+  max: (
+    base: (
+      bg: linear-gradient(
+          90deg,
+          #45befd 0%,
+          #234dfb 16.67%,
+          #8444e5 33.33%,
+          #8444e5 33.33%,
+          #325bff 50%,
+          #4fbffc 66.66%,
+          #4fbffc 66.66%,
+          #1134c2 83.33%,
+          #2a9fdd 100%
+        ),
+      fg: var(--white),
+      border: transparent,
+      bg-size: 300% 100%,
+      bg-position: 0% 50%,
+      bg-repeat: no-repeat
+    ),
+    hover: (
+      bg-position: 50% 50%
+    ),
+    active: (
+      bg-position: 100% 50%
+    ),
+    focus: (
+      ring: #325bff
+    )
+  ),
+
+  // Internal component themes: reused by pagination and toast notifications.
+  pagination-dot: (
+      base: (
+        bg: transparent,
+        fg: transparent,
+        border: var(--primary)
+      ),
+      hover: (
+        bg: var(--cloud),
+        fg: var(--black),
+        border: var(--primary)
+      ),
+      active: (
+        bg: var(--primary),
+        fg: var(--white),
+        border: var(--primary)
+      )
+    ),
+  pagination-active: (
+    base: (
+      bg: var(--primary),
+      fg: var(--white),
+      border: var(--primary)
+    ),
+    hover: (
+      bg: var(--cloud),
+      fg: var(--black),
+      border: var(--cloud)
+    ),
+    active: (
+      bg: var(--primary),
+      fg: var(--white),
+      border: var(--primary)
+    )
+  ),
+  navigation: (
+    base: (
+      bg: transparent,
+      fg: var(--primary),
+      border: transparent
+    ),
+    hover: (
+      bg: var(--cloud),
+      fg: var(--black),
+      border: var(--primary)
+    ),
+    active: (
+      bg: var(--primary),
+      fg: var(--white),
+      border: var(--primary)
+    )
+  ),
+  notify-success: (
+    base: (
+      bg: var(--lime),
+      fg: var(--white),
+      border: var(--lime)
+    ),
+    focus: (
+      ring: var(--lime)
+    )
+  ),
+  notify-error: (
+    base: (
+      bg: var(--error),
+      fg: var(--white),
+      border: var(--error)
+    ),
+    focus: (
+      ring: var(--error)
+    )
+  )
+);
+
+// Only public themes produce `.btn-*` selectors automatically.
+$button-public-themes: (
+  primary,
+  cyan,
+  graphite,
+  navy,
+  white,
+  red,
+  ice,
+  outline,
+  outline-cyan,
+  outline-graphite,
+  outline-red
+);
+
+// Framework neutral button and additional public Claw colors.
+$button-themes: map.merge($button-themes, (
+  neutral: (
+    base: (bg: var(--surface), fg: var(--surface-text), border: var(--surface-border)),
+    hover: (bg: color-mix(in srgb, var(--surface) 90%, var(--surface-text))),
+    active: (bg: color-mix(in srgb, var(--surface) 80%, var(--surface-text))),
+    focus: (ring: var(--primary))
+  )
+));
+@each $name, $foreground in (black: white, blue: black, yellow: black, orange: black, purple: white, light-grey: black, grey-blue: black, primary-dark: white, primary-hover: white, primary-light: black, primary-soft: black, secondary: black, error: white, lime: black, dark-green: white, grey: white, marble: black, cloud: black, teal: white, transparent: black) {
+  $color: var(--#{$name});
+  $button-themes: map.merge($button-themes, ($name: (
+    base: (bg: $color, fg: var(--#{$foreground}), border: $color),
+    hover: (bg: color-mix(in srgb, #{$color} 85%, white)),
+    active: (bg: color-mix(in srgb, #{$color} 85%, black)),
+    focus: (ring: var(--primary))
+  )));
+  $button-public-themes: append($button-public-themes, $name);
+}
+$button-public-themes: append($button-public-themes, green);

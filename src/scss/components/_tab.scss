@@ -1,0 +1,263 @@
+.tab {
+	@include tab;
+}
+
+.tabs {
+	position: relative;
+	z-index: 0;
+
+	&-buttons {
+		@include tabs-buttons;
+	}
+
+	&-container {
+		width: 100%;
+	}
+
+	&-products {
+		& .tabs-buttons {
+			@include breakpoint("sm") {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 0;
+				width: 100%;
+				border-bottom: 3px solid var(--ice);
+			}
+		}
+
+		& .tab-button {
+			--btn-bg: transparent;
+			--btn-fg: var(--graphite);
+			--btn-border: var(--marble);
+			--btn-bg-hover: var(--cloud);
+			--btn-bg-active: var(--cloud);
+			--btn-fg-active: var(--graphite);
+			--btn-border-active: var(--primary-light);
+
+			@include breakpoint("sm") {
+				--btn-size: 40px;
+				--btn-bg: transparent;
+				--btn-bg-hover: transparent;
+				--btn-bg-active: transparent;
+				--btn-border: transparent;
+				--btn-border-hover: transparent;
+				--btn-border-active: transparent;
+				--btn-fg: var(--grey);
+				--btn-fg-hover: var(--primary);
+				--btn-fg-active: var(--primary);
+				position: relative;
+				min-width: 0;
+				padding: 8px 4px;
+				border-radius: 0;
+				@include t1;
+			}
+
+			&.active::after {
+				@include breakpoint("sm") {
+					content: "";
+					position: absolute;
+					bottom: -3px;
+					left: 0;
+					width: 100%;
+					height: 3px;
+					border-radius: 4px;
+					background-color: var(--primary);
+				}
+			}
+		}
+	}
+
+	&-categories {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+
+		& .tabs-nav {
+			position: relative;
+
+			&-button {
+				--btn-size: 32px;
+				--btn-padding-x: 0;
+				--btn-padding-y: 0;
+
+				position: absolute;
+				top: 50%;
+				z-index: 4;
+				width: var(--btn-size);
+				height: var(--btn-size);
+				flex: 0 0 var(--btn-size);
+				border-radius: 100%;
+				@include t2;
+
+				@include button-color(
+					(
+						base: (
+							fg: var(--primary-light),
+							bg: var(--white),
+							border: var(--primary-light)
+						),
+						hover: (
+							fg: var(--black),
+							bg: var(--primary-light)
+						)
+					)
+				);
+
+				&[data-tabs-prev] {
+					left: 0;
+					transform: translate(-50%, calc(-1 * 50% - 0.5em));
+				}
+
+				&[data-tabs-next] {
+					right: 0;
+					transform: translate(50%, calc(-1 * 50% - 0.5em));
+				}
+			}
+
+			& .tabs-buttons {
+				--scrollbar-size: 0;
+
+				flex-wrap: nowrap;
+				padding-bottom: 1em;
+				scrollbar-width: none;
+				scroll-snap-type: mandatory;
+				scroll-behavior: smooth;
+				scroll-snap-align: start;
+				overflow-x: auto;
+				overflow-y: hidden;
+
+				& .tab-button {
+					flex-direction: column;
+
+					@include button-color(
+						(
+							base: (
+								fg: var(--black),
+								bg: transparent,
+								border: var(--marble)
+							),
+							hover: (
+								fg: var(--black),
+								bg: transparent,
+								border: var(--primary)
+							),
+							active: (
+								fg: var(--black),
+								bg: transparent,
+								border: var(--primary-light)
+							),
+							focus: (
+								border: var(--primary),
+								ring: var(--primary-light)
+							)
+						)
+					);
+
+					&::before {
+						content: "▼";
+						position: absolute;
+						bottom: 0;
+						left: 50%;
+						z-index: -1;
+						font-size: 0;
+						opacity: 0;
+						visibility: hidden;
+						color: var(--primary-light);
+						transform: translate(-50%, 90%);
+						transition: 0.25s ease-in-out;
+					}
+
+					&.active {
+						box-shadow: 0 0 8px 0 color-mix(in srgb, var(--primary-light) 35%, transparent);
+
+						&::before {
+							font-size: 1em;
+							opacity: 1;
+							visibility: visible;
+						}
+					}
+
+					& > img {
+						width: 155px;
+						height: 95px;
+						object-fit: contain;
+						object-position: center;
+
+						@include breakpoint("lg") {
+							width: 105px;
+							height: 64px;
+						}
+					}
+				}
+			}
+		}
+
+		& .tabs {
+			& .tab {
+				&:not(.active) {
+					@include break-up("md") {
+						padding: 0;
+					}
+
+					&:is(:empty) {
+						@include break-up("md") {
+							padding: 0;
+						}
+					}
+				}
+
+				&.active {
+					&:not(:empty) {
+						@include break-up("md") {
+							display: flex;
+							flex-direction: row;
+							align-items: flex-start;
+							gap: 24px;
+							flex-wrap: nowrap;
+							max-width: fit-content;
+							padding: 4px 16px;
+							background-color: var(--cloud);
+							border-radius: 8px;
+							min-height: 78px;
+						}
+					}
+				}
+
+				&.active.is-trigger-aligned {
+					@include break-up("md") {
+						width: max-content;
+						max-width: 100%;
+						margin-left: var(--tab-offset, 0px);
+						// Панель следует за скроллом без задержки от transition: all.
+						transition: none;
+					}
+				}
+			}
+		}
+	}
+
+	&-nav {
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		& > .tabs-buttons {
+			flex: 1;
+			min-width: 0;
+			flex-wrap: nowrap;
+			overflow-x: auto;
+		}
+
+		& .tabs-buttons.is-dragging {
+			scroll-behavior: auto;
+			scroll-snap-type: none;
+			user-select: none;
+			cursor: grabbing;
+		}
+
+		&-button {
+			@include tab-nav-button;
+		}
+	}
+}

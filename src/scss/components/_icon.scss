@@ -1,11 +1,32 @@
-[class^="icon-"] {
-    &:before {
-        display: inline-block;
-        font-style: normal;
-        font-weight: normal;
-        line-height: 1;
-        color: currentColor;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
+.icon {
+	&-large {
+		font-size: 36px;
+	}
+}
+
+[data-share="copy"],
+[link-copy] {
+	.copy-icon {
+		display: block;
+	}
+
+	.success-icon {
+		display: none;
+	}
+
+	&.copy-success {
+		.copy-icon {
+			display: none;
+		}
+
+		.success-icon {
+			display: block;
+		}
+	}
+}
+
+.svg-icon {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
 }

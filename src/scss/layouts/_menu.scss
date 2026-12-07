@@ -1,353 +1,222 @@
-.menu {
-	position: relative;
-	z-index: 1;
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 30px;
-	width: 100%;
+:where(html.layout-commerce) .menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
-	@include breakpoint("xxxl") {
-		gap: 20px;
-	}
+  @include breakpoint("xl") {
+    position: fixed;
+    top: var(--header-size);
+    left: 0;
+    z-index: -1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    max-width: 400px;
+    width: 100%;
+    height: calc(100vh - var(--header-size));
+    height: calc(100dvh - var(--header-size));
+    padding: 24px;
+    background-color: var(--header-bg, var(--navy));
+    color: var(--header-fg, var(--white));
+    box-shadow: -8px 16px 8px 8px var(--header-divider);
+    opacity: 0;
+    visibility: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: none;
+    transform: translate3d(-100%, 0, 1px);
+    transition:
+      transform 0.4s ease,
+      opacity 0.4s ease,
+      visibility 0.4s;
+    will-change: transform;
 
-	@include breakpoint("xxl") {
-		gap: 10px;
-	}
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
 
-	@include custom-breakpoint(1100px) {
-		gap: 0;
-	}
+  @include breakpoint("sm") {
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 0;
+    transform: translate3d(0, -8px, 1px);
+  }
 
-	@include breakpoint("lg") {
-		position: fixed;
-		top: 0;
-		right: 0;
-		z-index: 1;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 30px;
-		max-width: 400px;
-		width: 100%;
-		height: 100vh;
-		height: 100dvh;
-		padding: 90px 30px 30px;
-		border-radius: 15px 0 0 15px;
-		background-color: $default-body-color;
-		box-shadow: 0 -8px 20px 0 rgba(0, 0, 0, 0.1);
-		color: $default-text-color;
-		opacity: 0;
-		visibility: hidden;
-		overflow-x: hidden;
-		overflow-y: auto;
-		transform: translate3d(100%, 0, 1px);
-		transition: 0.4s ease;
-		will-change: transform;
-	}
+  &.open {
+    @include breakpoint("xl") {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 1px);
+      pointer-events: auto;
+    }
+  }
 
-	@include breakpoint("sm") {
-		max-width: 100%;
-		padding: 90px 10px 30px;
-		border-radius: 0;
-	}
+  &-close {
+    display: none;
 
-	&.open {
-		@include breakpoint("lg") {
-			opacity: 1;
-			visibility: visible;
-			transform: translate3d(0, 0, 1px);
-		}
-	}
+    @include breakpoint("xl") {
+      --btn-size: 48px;
+      --btn-bg: transparent;
+      --btn-fg: var(--header-fg, var(--white));
+      --btn-border: transparent;
+      --btn-bg-hover: transparent;
+      --btn-fg-hover: var(--header-accent, var(--primary-light));
+      --btn-border-hover: transparent;
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      display: flex;
+    }
+  }
 
-	&-is {
-		&-open {
-			@include breakpoint("lg") {
-				width: 100vw;
-				height: 100vh;
-				overflow: hidden;
+  &-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 
-				&::before {
-					opacity: 1;
-					visibility: visible;
-				}
+    @include breakpoint("xl") {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
 
-				& .header {
-					backdrop-filter: unset;
+    & > li {
+      position: relative;
+      margin: 0;
 
-					&-logo {
-						z-index: 1001;
-					}
-				}
+      @include breakpoint("xl") {
+        border-bottom: 1px solid var(--header-divider, rgba(181, 42, 51, 0.15));
+      }
 
-				&::after {
-					content: '';
-					position: absolute;
-					top: 0;
-					left: 0;
-					z-index: 3;
-					width: 200%;
-					height: 200%;
-					background-color: rgba(0, 0, 0, 0.5);
-				}
-			}
-		}
-	}
+      @include break-up("xl") {
+        padding: 0 8px;
 
-	&-inner {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: 10px;
-	}
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 1px;
+          height: 100%;
+          background-color: var(--header-divider, rgba(181, 42, 51, 0.15));
+        }
 
-	&-list {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: 0;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+        &:last-child {
+          &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 1px;
+            height: 100%;
+            background-color: var(--header-divider, rgba(181, 42, 51, 0.15));
+          }
+        }
+      }
 
-		@include breakpoint("lg") {
-			flex-direction: column;
-			align-items: flex-start;
-			flex: 1;
-			gap: 10px;
-		}
+      @include break-up("xxl") {
+        padding: 0 16px;
+      }
 
-		& li {
-			// color: $default-text-color;
-			text-decoration: none;
-			transition: 0.25s ease-in-out;
+      @include break-interval("xxl", "xxxl") {
+        padding: 0 8px;
+      }
 
-			&>a {
-				color: currentColor;
-				text-decoration: none;
-			}
+      & > a {
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
 
-			&:hover {
-				// color: $default-primary-color;
+        @include breakpoint("xl") {
+          display: block;
+          padding: 12px 0;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
 
-				&>a {
-					color: $default-primary-color;
-					text-decoration: underline;
-				}
+        &:hover {
+          color: var(--header-accent, var(--primary-light));
+        }
+      }
+    }
+  }
 
-				&+label {
-					& i {
-						color: $default-primary-color;
-					}
-				}
-			}
-		}
+  &-catalog {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    min-height: 200px;
+    // height: 100%;
+    // max-height: calc(100vh - var(--header-size) - var(--navbar-height));
+    // max-height: calc(100dvh - var(--header-size) - var(--navbar-height));
+    height: calc(100dvh - var(--header-size));
+    padding: 24px 0;
+    // background-color: var(--header-bg);
+    // color: var(--header-fg);
+    background-color: var(--white);
+    color: var(--black);
+    border-top: 1px solid var(--header-divider);
+    box-shadow: 0 16px 24px var(--header-divider);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -8px, 1px);
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s,
+      transform 0.25s ease;
 
-		&>li {
-			// color: $default-text-color;
-			margin: 0;
+    @include breakpoint("xl") {
+      height: calc(100dvh - var(--header-size) - var(--navbar-height));
+    }
 
-			@include break-up("lg") {
-				padding: 10px 20px;
-			}
+    @at-root :where(html.layout-commerce) .scrolled .menu-catalog {
+      height: calc(100dvh - var(--header-scrolled-size));
 
-			@include breakpoint("xxl") {
-				padding: 10px;
-			}
+      @include breakpoint("xl") {
+        height: calc(100dvh - var(--header-size) - var(--navbar-height));
+      }
+    }
 
-			@include breakpoint("lg") {
-				padding: 0;
-			}
+    @include breakpoint("sm") {
+      padding: 16px 0;
+    }
 
-			&>a {
-				display: block;
-				color: currentColor;
-				overflow: hidden;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
-				@include breakpoint("lg") {
-					padding: 10px 0;
-				}
-			}
-		}
-	}
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  }
 
-	&-dropdown {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-direction: row;
+  @at-root :where(html.layout-commerce).menu-is-open {
+    & {
+      @include breakpoint("xl") {
+        overflow: hidden;
+      }
 
-		@include break-up("lg") {
-			border-radius: 10px 10px 0 0;
-		}
-
-		@include breakpoint("lg") {
-			align-items: flex-start;
-			flex-wrap: wrap;
-			gap: 0 10px;
-		}
-
-		&>ul {
-			position: absolute;
-			top: 40px;
-			left: 0;
-			max-width: 360px;
-			min-width: 300px;
-			width: fit-content;
-			min-height: 0px;
-			max-height: 0px;
-			padding: 20px;
-			border-radius: 0 10px 10px 10px;
-			background-color: $default-body-color;
-			list-style: none;
-			visibility: hidden;
-			opacity: 0;
-			overflow: hidden;
-			transition: 0.25s ease-in-out;
-
-			@include break-up('lg') {
-				box-shadow: 0 0 0 1px $default-primary-color;
-			}
-
-			@include breakpoint("xxl") {
-				padding: 10px;
-			}
-
-			@include breakpoint("lg") {
-				position: relative;
-				top: unset;
-				left: unset;
-				max-width: 100%;
-				min-width: 100%;
-				width: 100%;
-				flex: 1;
-				margin: 0;
-				padding: 0;
-			}
-
-			&>li {
-				margin: 0;
-				padding: 0;
-
-				&>a {
-					display: block;
-					padding: 5px 0;
-
-					@include breakpoint('lg') {
-						padding: 10px 0;
-					}
-				}
-
-				&:first-child {
-					&>a {
-						padding-top: 0;
-					}
-				}
-
-				&:last-child {
-					&>a {
-						padding-bottom: 0;
-					}
-				}
-			}
-		}
-
-		& input[type="checkbox"] {
-			display: none;
-
-			&+label {
-				display: flex;
-				align-items: center;
-				align-self: center;
-				justify-content: center;
-				width: 30px;
-				height: 30px;
-				padding: 0;
-				user-select: none;
-
-				@include break-up("lg") {
-					// display: none;
-					width: 20px;
-					height: 20px;
-					margin-top: 0;
-					padding-left: 5px;
-					font-size: small;
-					pointer-events: none;
-					user-select: none;
-				}
-
-				& i {
-					display: flex;
-					align-items: center;
-					align-self: center;
-					justify-content: center;
-					color: $default-text-color;
-					padding: 0;
-					transform-origin: center;
-					transform: rotate(0deg);
-					transition: 0.4s ease;
-				}
-
-				&::before,
-				&::after {
-					display: none;
-				}
-			}
-
-			&:checked {
-				&+label {
-					& i {
-						transform: rotate(180deg);
-					}
-				}
-
-				&~ul {
-					max-height: 1000px;
-					padding: 10px 20px;
-					opacity: 1;
-					visibility: visible;
-					pointer-events: all;
-					transform: translateY(0);
-				}
-			}
-		}
-
-		&:hover {
-			@include break-up("lg") {
-				background-color: $default-body-color;
-				box-shadow: 0 0 0 1px $default-primary-color;
-
-				& input[type="checkbox"] {
-					&+label {
-						& i {
-							transform: rotate(180deg);
-						}
-					}
-				}
-
-				&>a {
-					color: $default-primary-color;
-
-					&~label {
-						& i {
-							color: $default-primary-color;
-						}
-					}
-				}
-			}
-
-			&>a {
-				color: $default-text-color;
-				text-decoration: underline;
-			}
-
-			@include break-up("lg") {
-				&>ul {
-					min-height: 100%;
-					max-height: 1000px;
-					visibility: visible;
-					opacity: 1;
-				}
-			}
-		}
-	}
+      &::before {
+        @include breakpoint("xl") {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+    }
+  }
 }

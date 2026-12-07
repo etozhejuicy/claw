@@ -1,0 +1,17 @@
+// Historical min-width variants are intentionally preserved.
+// Unlike other utilities, zindex-sm-* applies at >= 576px (break-up).
+@for $level from -10 through 10 {
+  .zindex-#{$level} {
+    z-index: $level !important;
+  }
+}
+
+@each $name, $width in $breakpoints {
+  @include break-up($name) {
+    @for $level from -10 through 10 {
+      .zindex-#{$name}-#{$level} {
+        z-index: $level !important;
+      }
+    }
+  }
+}

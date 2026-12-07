@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <!-- favicon -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- TD -->
+    <title>API утилит — Клешня — CSS-фреймворк</title>
+    <meta name="description"
+        content="Справочник по классам, брейкпоинтам, Sass-генераторам и доступным JavaScript-интерфейсам." />
+
+    <!-- styles -->
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+
+                <!-- Навигация в шапке -->
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li>
+                            <a href="/install/index.html">
+                                Установка
+                            </a>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю">
+                                <i>▼</i>
+                            </label>
+                            <!-- Здесь добавить иконку chevron-down -->
+                            <ul>
+                                <li>
+                                    <a href="/components/alerts.html">Алерты</a>
+                                </li>
+                                <li>
+                                    <a href="/components/buttons.html">Кнопки</a>
+                                </li>
+                                <li>
+                                    <a href="/components/cards.html">Карточки</a>
+                                </li>
+                                <li>
+                                    <a href="/components/checkboxes.html">Чекбоксы и радио</a>
+                                </li>
+                                <li>
+                                    <a href="/components/dropdowns.html">Выпадающие списки</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="/utilities/index.html">
+                                Утилиты
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/about/index.html">
+                                О нас
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Контакты в шапке -->
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected"
+                            title="Разработка Клешни в Github" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-github"></use>
+                            </svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
+                            title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-telegram"></use>
+                            </svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
+                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-vk"></use>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Дополнительные кнопки -->
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <!-- Кнопка вызова меню -->
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- main -->
+    <main>
+     <section>
+      <div class="container">
+       <div class="layout layout-left">
+        <aside>
+         <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+          <p class="fw-bold">
+           Содержание
+          </p>
+          <ul>
+           <li>
+            <a href="./index.html">
+             Примеры утилит
+            </a>
+           </li>
+           <li>
+            <a aria-current="page" href="./api.html">
+             API
+            </a>
+           </li>
+           <li>
+            <a href="#breakpoints">
+             Брейкпоинты
+            </a>
+           </li>
+           <li>
+            <a href="#classes">
+             Классы
+            </a>
+           </li>
+           <li>
+            <a href="#sass">
+             Sass API
+            </a>
+           </li>
+           <li>
+            <a href="#tokens">
+             Root-токены
+            </a>
+           </li>
+           <li>
+            <a href="#javascript">
+             JavaScript API
+            </a>
+           </li>
+          </ul>
+         </nav>
+        </aside>
+        <div class="content">
+         <h1>
+          API утилит
+         </h1>
+         <p class="t1">
+          Справочник по классам, брейкпоинтам, Sass-генераторам и доступным JavaScript-интерфейсам.
+         </p>
+         <article class="mb-40" id="breakpoints">
+          <h2>
+           Брейкпоинты
+           <a aria-label="Ссылка на раздел" href="#breakpoints">
+            #
+           </a>
+          </h2>
+          <p>
+           В большинстве классов суффикс брейкпоинта вставляется перед значением:
+           <code>
+            gap-lg-12
+           </code>
+           ,
+           <code>
+            w-sm-100
+           </code>
+           . Генератор использует max-width со смещением 0.02px.
+          </p>
+          <div class="table-wrapper">
+           <table class="w-100">
+            <thead>
+             <tr>
+              <th class="p-8 text-left border border-grey-blue">
+               Ключ
+              </th>
+              <th class="p-8 text-left border border-grey-blue">
+               Граница
+              </th>
+              <th class="p-8 text-left border border-grey-blue">
+               max-width
+              </th>
+             </tr>
+            </thead>
+            <tbody>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                xxxl
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1600px
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1599.98px
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                xxl
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1440px
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1439.98px
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                xl
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1200px
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1199.98px
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                lg
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1000px
+              </td>
+              <td class="p-8 border border-grey-blue">
+               999.98px
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                md
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               720px
+              </td>
+              <td class="p-8 border border-grey-blue">
+               719.98px
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                sm
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               576px
+              </td>
+              <td class="p-8 border border-grey-blue">
+               575.98px
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                xs
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               0px
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Без ограничения в миксине; xs не генерируется utility-variants
+              </td>
+             </tr>
+            </tbody>
+           </table>
+          </div>
+          <p class="mt-16">
+           Исключения:
+           <code>
+            order-sm-1
+           </code>
+           и
+           <code>
+            zindex-sm-2
+           </code>
+           действуют от 576px. Цветовые классы текста, fw, shadow и sticky-хелперы не имеют универсальных responsive-вариантов.
+          </p>
+         </article>
+         <article class="mb-40" id="classes">
+          <h2>
+           Классы
+           <a aria-label="Ссылка на раздел" href="#classes">
+            #
+           </a>
+          </h2>
+          <div class="table-wrapper">
+           <table class="w-100">
+            <thead>
+             <tr>
+              <th class="p-8 text-left border border-grey-blue">
+               Группа
+              </th>
+              <th class="p-8 text-left border border-grey-blue">
+               Синтаксис
+              </th>
+              <th class="p-8 text-left border border-grey-blue">
+               Значения
+              </th>
+             </tr>
+            </thead>
+            <tbody>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Display
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                d-{value}
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               block, flex, grid, none, inline, inline-block, inline-flex, inline-grid
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Margin / padding
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                m-, p-, mx-, py-, mt-, pr-…
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               0, 4…100 (шаг 4), 10, 25, 30; auto только для margin
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Отрицательные отступы
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                mt-n16, mx-n8
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               4, 8, 16, 24, 32
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Gap
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                gap-, gap-x-, gap-y-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Шкала отступов без auto
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Flexbox
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                flex-, align-items-, align-self-, justify-content-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               row, column, wrap; center, start, end, stretch и другие по карте
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Grid
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                grid-cols-, grid-rows-, col-span-, row-span-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1…12; auto для cols/rows
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Размеры
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                w-, mw-, h-, mh-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               0…100% с шагом 4 и 10; fit, fill; auto для w/h
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Цвета
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                bg-, border-, text-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Ключи $colors; text-цвета без responsive-вариантов
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Границы
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                border, border-{width}, border-{style}
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               1…12, 0; solid, dashed, dotted, none
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Скругления
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                radius-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               0, 4…100 с шагом 4, pill
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Позиция
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                position-, sticky-top, sticky-bottom
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               absolute, fixed, sticky, relative
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Overflow
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                overflow-, overflow-x-, overflow-y-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               auto, hidden, visible, scroll, clip, unset, revert
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Текст
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                fw-, text-, text-decoration-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               400, 500, 600, 700, light, medium, bold; left, center, right; none, underline
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Порядок и слой
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                order-, zindex-
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               -10…10; responsive через min-width
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               Тень
+              </td>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                shadow
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Без responsive-вариантов
+              </td>
+             </tr>
+            </tbody>
+           </table>
+          </div>
+          <h3 class="mt-24">
+           Готовые раскладки
+          </h3>
+          <p>
+           <code>
+            layout layout-left
+           </code>
+           ,
+           <code>
+            layout-right
+           </code>
+           ,
+           <code>
+            layout-center
+           </code>
+           — структура страницы с боковыми колонками.
+           <code>
+            layouts-grid layouts-grid-3x
+           </code>
+           — сетка карточек с предустановленной адаптивностью.
+          </p>
+         </article>
+         <article class="mb-40" id="sass">
+          <h2>
+           Sass API
+           <a aria-label="Ссылка на раздел" href="#sass">
+            #
+           </a>
+          </h2>
+          <p>
+           Карты
+           <code>
+            $breakpoints
+           </code>
+           ,
+           <code>
+            $steps
+           </code>
+           ,
+           <code>
+            $rates
+           </code>
+           и
+           <code>
+            $colors
+           </code>
+           используются во время генерации. Миксины доступны в общей цепочке импортов Claw.
+          </p>
+          <div class="code-block" data-code-block="">
+           <pre><code>@include breakpoint("lg") {
+        .example { display: block; }
+    }
+    
+    @include break-up("lg") {
+        .example { display: flex; }
+    }</code></pre>
+          </div>
+          <h3>
+           Генерация собственной утилиты
+          </h3>
+          <div class="code-block" data-code-block="">
+           <pre><code>@include utility-variants using ($bp) {
+        .example#{$bp}-center {
+            text-align: center !important;
+        }
+    }</code></pre>
+          </div>
+          <p>
+           Подключайте пользовательские генераторы после объявления карт и миксинов. Пример создаёт базовый класс example-center и его responsive-варианты.
+          </p>
+         </article>
+         <article class="mb-40" id="tokens">
+          <h2>
+           Root-токены
+           <a aria-label="Ссылка на раздел" href="#tokens">
+            #
+           </a>
+          </h2>
+          <div class="table-wrapper">
+           <table class="w-100">
+            <thead>
+             <tr>
+              <th class="p-8 text-left border border-grey-blue">
+               Токен
+              </th>
+              <th class="p-8 text-left border border-grey-blue">
+               Назначение
+              </th>
+             </tr>
+            </thead>
+            <tbody>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --primary
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Основной цвет #b52a33
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --primary-alpha-25
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Полупрозрачный основной цвет
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --default-body-color
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Фон страницы
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --default-text-color
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Цвет текста
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --surface-border
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Граница поверхности
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --body-font-size
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Базовый размер текста
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --container-width
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Максимальная ширина контейнера
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --btn-size
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Размер кнопки
+              </td>
+             </tr>
+             <tr>
+              <td class="p-8 border border-grey-blue">
+               <code>
+                --card-padding-x / --card-padding-y
+               </code>
+              </td>
+              <td class="p-8 border border-grey-blue">
+               Отступы карточек
+              </td>
+             </tr>
+            </tbody>
+           </table>
+          </div>
+          <div class="code-block" data-code-block="">
+           <pre><code>.example {
+        color: var(--default-text-color);
+        border: 1px solid var(--primary);
+    }</code></pre>
+          </div>
+         </article>
+         <article class="mb-40" id="javascript">
+          <h2>
+           JavaScript API
+           <a aria-label="Ссылка на раздел" href="#javascript">
+            #
+           </a>
+          </h2>
+          <h3>
+           Modal
+          </h3>
+          <p>
+           В обновлённом Modal.js экспорт по умолчанию — готовый экземпляр, также доступный через window.modal. Открытие и закрытие доступны по идентификатору или DOM-элементу.
+          </p>
+          <div class="code-block" data-code-block="">
+           <pre><code>import modal from './class/Modal';
+    
+    modal.create({
+        id: 'example',
+        title: 'Пример',
+        description: 'Описание окна',
+        content: '&lt;p&gt;Содержимое&lt;/p&gt;',
+        className: 'modal-min',
+        showImmediately: false
+    });
+    modal.open('example');
+    modal.close('example');</code></pre>
+          </div>
+          <p>
+           Путь импорта приведён относительно src/js/app.js. В title и content передавайте только доверенный HTML.
+          </p>
+          <button class="btn btn-primary" data-modal-class="modal-min" data-modal-content="&lt;p&gt;Окно создано существующим классом Modal.&lt;/p&gt;" data-modal-description="Динамически созданное окно" data-modal-generate="utility-api-demo" data-modal-title="Пример API" type="button">
+           Открыть пример
+          </button>
+          <div class="code-block" data-code-block="">
+           <pre><code>document.addEventListener('modal:opened', (event) =&gt; {
+        console.log(event.target.dataset.modalId);
+    });</code></pre>
+          </div>
+          <h3>
+           Dropdown
+          </h3>
+          <p>
+           Класс принимает селектор или DOM-элемент и объект параметров. app.js уже инициализирует существующие триггеры. Для нового, ещё не инициализированного элемента можно создать экземпляр вручную.
+          </p>
+          <div class="code-block" data-code-block="">
+           <pre><code>import Dropdown from './class/Dropdown';
+    const dropdown = new Dropdown(trigger, { method: 'hover' });
+    dropdown.open();
+    dropdown.close();</code></pre>
+          </div>
+          <p>
+           Menu и Header подключаются общим app.js; повторная инициализация на странице не нужна.
+          </p>
+         </article>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк">
+                        <img src="/logo.svg" alt="logo" />
+                    </a>
+                    <span class="t1-bold">
+                        Клешня
+                    </span>
+                </div>
+
+                <div
+                    class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw Github">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-github"></use>
+                        </svg>
+                        <span>
+                            Claw GitHub
+                        </span>
+                    </a>
+                </div>
+
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
+                        title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-telegram"></use>
+                        </svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
+                        title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-vk"></use>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- copyright -->
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer"
+                        title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- modals -->
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        Обратная связь
+                    </div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-cross"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Если есть вопросы, мы готовы ответить на все. Свяжитесь с нами любым удобным для Вас способом.
+                    </p>
+
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Сообщество в Телеграмм"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-telegram"></use>
+                            </svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected"
+                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-vk"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- scripts -->
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

@@ -1,55 +1,22 @@
-.gap {
-  @each $gap, $value in $steps {
-    &-#{$gap} {
+// Separate gap scale: 10px is used in uikit.html but not part of spacing steps.
+// auto is invalid for gap/row-gap/column-gap and must not be emitted.
+$gap-steps: map-remove($steps, auto);
+
+@include utility-variants using ($bp) {
+  @each $step, $value in $gap-steps {
+    .gap#{$bp}-#{$step} {
+      --gap: #{$value} !important;
       gap: $value !important;
     }
 
-    &-x {
-      &-#{$gap} {
-        column-gap: $value !important;
-      }
+    .gap-x#{$bp}-#{$step} {
+      --column-gap: #{$value} !important;
+      column-gap: $value !important;
     }
 
-    &-y {
-      &-#{$gap} {
-        row-gap: $value !important;
-      }
-    }
-  }
-
-  @each $breakpoint, $width in $breakpoints {
-    @include break-up($breakpoint) {
-      &-#{$breakpoint} {
-        @each $gap, $value in $steps {
-          &-#{$gap} {
-            gap: $value !important;
-          }
-        }
-      }
-    }
-
-    &-x {
-      @include break-up($breakpoint) {
-        &-#{$breakpoint} {
-          @each $gap, $value in $steps {
-            &-#{$gap} {
-              column-gap: $value !important;
-            }
-          }
-        }
-      }
-    }
-
-    &-y {
-      @include break-up($breakpoint) {
-        &-#{$breakpoint} {
-          @each $gap, $value in $steps {
-            &-#{$gap} {
-              row-gap: $value !important;
-            }
-          }
-        }
-      }
+    .gap-y#{$bp}-#{$step} {
+      --row-gap: #{$value} !important;
+      row-gap: $value !important;
     }
   }
 }

@@ -1,18 +1,37 @@
 // import's all components to the project
-@import "./components/alert";
+@import "./components/animation";
 @import "./components/badge";
+@import "./components/banner";
+@import "./components/breadcrumbs";
 @import "./components/button";
 @import "./components/card";
 @import "./components/checkbox";
-@import "./components/code-block";
 @import "./components/collapse";
+@import "./components/details";
 @import "./components/dropdown";
+@import "./components/effects";
 @import "./components/form";
 @import "./components/icon";
+@import "./components/iframe";
+@import "./components/image";
 @import "./components/input";
-@import "./components/layouts";
 @import "./components/link";
 @import "./components/list";
+@import "./components/notify";
 @import "./components/pagination";
-@import "./components/quote-block";
+@import "./components/print";
+@import "./components/progress";
+@import "./components/range";
+@import "./components/select";
+@import "./components/separator";
+@import "./components/steps";
+@import "./components/suggestions";
+@import "./components/tab";
+@import "./components/table";
 @import "./components/text";
+@import "./components/tooltip";
+
+// Claw documentation components.
+@import "./components/alert";
+@import "./components/code-block";
+@import "./components/quote-block";

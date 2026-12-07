@@ -1,55 +1,18 @@
-.d {
-  &-block {
-    display: block !important;
-  }
+$display-values: (
+  block: block,
+  flex: flex,
+  grid: grid,
+  none: none,
+  inline: inline,
+  inline-block: inline-block,
+  inline-flex: inline-flex,
+  inline-grid: inline-grid
+);
 
-  &-grid {
-    display: grid !important;
-  }
-
-  &-flex {
-    display: flex !important;
-  }
-
-  &-none {
-    display: none !important;
-  }
-
-  &-inline {
-    display: inline !important;
-
-    &-block {
-      display: inline-block !important;
-    }
-  }
-
-  @each $breakpoint, $width in $breakpoints {
-    @include breakpoint($breakpoint) {
-      &-#{$breakpoint} {
-        &-block {
-          display: block !important;
-        }
-
-        &-flex {
-          display: flex !important;
-        }
-
-        &-grid {
-          display: grid !important;
-        }
-
-        &-none {
-          display: none !important;
-        }
-
-        &-inline {
-          display: inline !important;
-
-          &-block {
-            display: inline-block !important;
-          }
-        }
-      }
+@include utility-variants using ($bp) {
+  @each $name, $value in $display-values {
+    .d#{$bp}-#{$name} {
+      display: $value !important;
     }
   }
 }

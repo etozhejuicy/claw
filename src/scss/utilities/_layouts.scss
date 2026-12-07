@@ -1,0 +1,32 @@
+// Legacy flex layouts. Keep for markup such as .layouts.flex-column.
+// The new opt-in .layouts-grid variants live in _layouts-grid.scss.
+$flex-layout-presets: (
+  2: (default: (50%, 2), sm: (100%, 1)),
+  3: (default: (33.3333%, 3), lg: (50%, 2), sm: (100%, 1)),
+  4: (default: (25%, 4), xl: (33.3333%, 3), lg: (50%, 2), sm: (100%, 1)),
+  5: (default: (20%, 5), xxl: (25%, 4), xl: (33.3333%, 3), lg: (50%, 2), sm: (100%, 1))
+);
+
+.layouts {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+@each $name, $variants in $flex-layout-presets {
+  .layouts-#{$name}x {
+    @each $bp, $config in $variants {
+      $column-width: nth($config, 1);
+      $column-count: nth($config, 2);
+
+      @if $bp == default {
+        @include flex-layout($column-width, $column-count, var(--gap, 16px));
+      } @else {
+        @include breakpoint($bp) {
+          @include flex-layout($column-width, $column-count, var(--gap, 16px));
+        }
+      }
+    }
+  }
+}

@@ -2,48 +2,111 @@
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 10px;
+	justify-content: center;
+	gap: 8px;
 
 	&-dot {
-		@include pagination-button;
-		display: block;
-		width: 10px;
-		height: 10px;
-		border-radius: 100%;
-		text-align: center;
-		cursor: pointer;
-		user-select: none;
-		transition:
-			background-color 0.25s ease-in-out,
-			border-color 0.25s ease-in-out,
-			color 0.25s ease-in-out;
-	}
-
-	& .prev,
-	& .next {
-		@include pagination-arrow;
+		@include button;
+		@include button-color(pagination-dot);
+		--btn-size: 8px;
+		@include t1;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 35px;
-		height: 35px;
-		font-size: 12px;
+		width: var(--btn-size);
+		height: var(--btn-size);
+		min-height: var(--btn-size);
+		padding: 0;
+		border-radius: 1000px;
 		text-align: center;
+		cursor: pointer;
+		user-select: none;
+		transform-origin: center;
 		transition:
+			width 0.25s ease-in-out,
+			height 0.25s ease-in-out,
 			background-color 0.25s ease-in-out,
 			border-color 0.25s ease-in-out,
 			color 0.25s ease-in-out;
 
-		& > i {
-			display: flex;
+		&.active {
+			@include button-color(pagination-active);
+			@include t1-bold;
+			width: calc(var(--btn-size) * 5);
 		}
 	}
 
 	&-select {
 		cursor: pointer;
 	}
+
+	&.is-dark {
+		& .pagination-dot {
+			&:not(.active, :active) {
+				background-color: var(--cloud);
+				border-color: var(--cloud);
+
+				&:hover,
+				&.hover {
+					background-color: var(--cloud);
+					border-color: var(--cloud);
+				}
+			}
+		}
+	}
+
+	&.hidden {
+		display: none !important;
+	}
+
+	.navigation:not(.isNumbers) & {
+		& .pagination {
+			& .pagination-dot {
+				&:is(.active) {
+					width: calc(var(--btn-size) * 5);
+				}
+			}
+		}
+	}
 }
 
-.breadcrumbs {
-	@include breadcrumbs;
+.navigation {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+
+	& .prev,
+	& .next {
+		@include button-arrow;
+	}
+
+	&.isNumbers {
+		& .pagination-dot {
+			--btn-size: 28px;
+
+			&:not(.active, .prev, .next) {
+				@include t2;
+			}
+
+			&.active {
+				--btn-size: 36px;
+				width: var(--btn-size);
+			}
+		}
+
+		& .prev,
+		& .next {
+			--btn-size: 32px;
+			width: var(--btn-size);
+			height: var(--btn-size);
+		}
+	}
+
+	&.hidden {
+		display: none !important;
+	}
 }
+
+.pagination > :is(.prev, .next) { @include button-arrow; }

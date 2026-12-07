@@ -1,0 +1,12 @@
+.catalog {
+	&-is {
+		&-open {
+			overflow: hidden;
+
+			&::before {
+				opacity: 1;
+				visibility: visible;
+			}
+		}
+	}
+}

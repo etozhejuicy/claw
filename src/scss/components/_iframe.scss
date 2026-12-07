@@ -1,0 +1,64 @@
+.iframe {
+	width: 100%;
+	height: 100%;
+	border-radius: 8px;
+	overflow: hidden;
+
+	& > iframe {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 8px;
+		overflow: hidden;
+	}
+
+	&.map {
+		display: flex;
+		min-height: 400px;
+
+		& > iframe {
+			height: auto;
+		}
+	}
+
+	&.with-loading {
+		position: relative;
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: var(--background);
+			z-index: 1;
+		}
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			width: 40px;
+			height: 40px;
+			margin: auto;
+			border-radius: 50%;
+			border: 4px solid var(--black);
+			border-top-color: transparent;
+			animation: spin 1s linear infinite;
+			z-index: 2;
+		}
+
+		& > iframe {
+			z-index: 2;
+		}
+	}
+}
+
+.maps {
+	&-info {
+	}
+}

@@ -1,0 +1,42 @@
+.simple-details {
+	position: relative;
+
+	& summary {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 16px;
+		width: fit-content;
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			content: "";
+			display: flex;
+			width: 24px;
+			height: 24px;
+			background: url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjM0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIzNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNOC41OSAxNi4zNGw0LjU4LTQuNTktNC41OC00LjU5TDEwIDUuNzVsNiA2LTYgNnoiLz48L3N2Zz4=")
+				no-repeat 50% 50% / 24px 24px;
+			filter: invert(1);
+			mix-blend-mode: difference;
+			transform: rotate(90deg);
+			transition: transform 0.1s linear;
+		}
+	}
+
+	&[open] {
+		& summary {
+			&::after {
+				transform: rotate(270deg);
+			}
+
+			& ~ * {
+				animation: fadeIn 0.3s ease-in-out;
+			}
+		}
+	}
+}

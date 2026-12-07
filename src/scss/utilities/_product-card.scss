@@ -1,0 +1,163 @@
+@use "./variables" as *;
+
+// Общая компактная раскладка поиска и списка каталога.
+@mixin horizontal($shared-columns: false) {
+	--product-image-size: 96px;
+	position: relative;
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: minmax(0, 1fr) 136px 160px;
+	@if $shared-columns {
+		@supports (grid-template-columns: subgrid) {
+			grid-template-columns: subgrid;
+		}
+	}
+	align-items: center;
+	gap: 12px;
+	min-height: 112px;
+	padding: 8px 12px 8px 0;
+
+	& .card-wrapper {
+		grid-column: 1;
+		grid-row: 1;
+		grid-template-columns: 112px minmax(0, 1fr);
+		align-items: center;
+		gap: 16px;
+		min-width: 0;
+	}
+	& .card-product--top {
+		grid-row: 1;
+		height: var(--product-image-size);
+		min-height: 0;
+		max-height: none;
+		padding: 0;
+	}
+	& .card-product--image {
+		height: var(--product-image-size);
+	}
+	& .slider-block-card .slider {
+		height: var(--product-image-size);
+		margin: 0;
+
+		& .slide {
+			height: var(--product-image-size);
+		}
+		& .pagination {
+			display: none;
+		}
+	}
+	& .card-product--countries {
+		top: auto;
+		bottom: 0;
+		transform: none;
+	}
+	& .card-body {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
+	}
+	& .card-title {
+		gap: 2px;
+		min-width: 0;
+	}
+	& .title {
+		width: 100%;
+	}
+	& .card-actions {
+		display: contents;
+		margin: 0;
+
+		& > button {
+			--btn-size: 32px;
+		}
+		& > :is(.product-add-button, .out-of-stock-button, .counter) {
+			grid-column: 3;
+			grid-row: 1;
+			justify-self: end;
+		}
+	}
+	& .card-price--wrapper {
+		position: relative;
+		display: grid;
+		grid-template-columns: max-content max-content;
+		align-items: center;
+		justify-content: start;
+		gap: 2px 8px;
+		grid-column: 2;
+		grid-row: 1;
+	}
+	& .card-price {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		font-size: 18px;
+		color: var(--navy);
+	}
+	& .card-old-price {
+		grid-column: 1;
+		grid-row: 2;
+	}
+	& :is(.product-price-discount, .live-search-discount) {
+		position: static;
+		grid-column: 2;
+		grid-row: 2;
+		@include t2;
+		padding: 2px 4px;
+	}
+	&.out-of-stock .card-price--wrapper {
+		display: grid;
+		color: var(--grey);
+	}
+	&.out-of-stock .card-actions > .out-of-stock-button {
+		width: auto;
+	}
+	&.out-of-stock .card-price {
+		color: var(--grey);
+	}
+	&.out-of-stock :is(.card-old-price, .product-price-discount, .live-search-discount) {
+		display: none;
+	}
+}
+
+// Мобильная раскладка поиска; каталог на этих экранах использует плитку.
+@mixin horizontal-mobile {
+	--product-image-size: 112px;
+	grid-template-columns: 108px minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) auto;
+	gap: 4px 12px;
+	padding-right: 4px;
+
+	@include breakpoint("sm") {
+		grid-template-columns: 96px minmax(0, 1fr);
+		column-gap: 8px;
+	}
+	& .card-wrapper {
+		display: contents;
+	}
+	& .card-product--top {
+		grid-column: 1;
+		grid-row: 1 / -1;
+	}
+	& .card-body {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: start;
+	}
+	& .card-actions {
+		display: flex;
+		grid-column: 2;
+		grid-row: 2;
+		width: auto;
+		min-width: 0;
+	}
+	& .card-price--wrapper {
+		grid-column: auto;
+		grid-row: auto;
+	}
+	&.out-of-stock .card-price--wrapper {
+		display: none;
+	}
+	&.out-of-stock .card-actions > .out-of-stock-button {
+		width: 100%;
+	}
+}

@@ -1,22 +1,3 @@
-:root {
-  --alert-padding-x: 1rem;
-  --alert-padding-y: 1rem;
-  --alert-font-family: $font-family;
-  --alert-font-size: $font-size;
-  --alert-background-color: color-mix(
-        in srgb,
-        var(--default-body-color) 35%,
-        var(--default-text-color) 20%
-      );
-  --alert-color: var(--default-text-color);
-  --alert-border-color: color-mix(
-        in srgb,
-        var(--default-text-color) 35%,
-        var(--default-body-color) 20%
-      );
-  --alert-border-radius: 1rem;
-}
-
 .alert {
   position: relative;
   display: inline-block;
@@ -32,18 +13,18 @@
   border-radius: var(--alert-border-radius);
   transition: 0.25s ease-in-out;
 
-  @each $color, $value in $colors {
+  @each $value, $color in $colors {
     &-#{$value} {
       --alert-background-color: color-mix(
         in srgb,
-        var(--#{$value}) 35%,
-        var(--default-body-color) 20%
+        var(--#{$value}) 12%,
+        var(--default-body-color) 88%
       );
       --alert-color: var(--default-text-color);
       --alert-border-color: color-mix(
         in srgb,
-        var(--#{$value}) 35%,
-        var(--default-text-color) 20%
+        var(--#{$value}) 12%,
+        var(--default-text-color) 88%
       );
     }
   }

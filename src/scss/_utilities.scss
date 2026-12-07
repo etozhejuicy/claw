@@ -1,20 +1,33 @@
-// import's all utilities to the project
-@import "./utilities/reset"; // first step setup reset styles for project
-@import "./utilities/variables"; // second step to setup for all work
-
+// 1. Foundation: reset, fonts, design tokens, shared Sass mixins.
+@import "./utilities/reset";
+@import "./utilities/fonts";
+@import "./utilities/variables";
+@import "./utilities/root";
+@import "./utilities/utility-responsive";
+@import "./utilities/functions";
 @import "./utilities/animation";
-@import "./utilities/background";
-@import "./utilities/border";
+
+// 2. Layout and positioning helpers.
 @import "./utilities/container";
 @import "./utilities/display";
-@import "./utilities/gap";
-@import "./utilities/grid";
-@import "./utilities/flex";
-@import "./utilities/layout";
-@import "./utilities/margin";
-@import "./utilities/order";
-@import "./utilities/overflow";
-@import "./utilities/padding";
 @import "./utilities/position";
-@import "./utilities/radius";
+@import "./utilities/zindex"; // legacy min-width variant semantics
+@import "./utilities/flex";
+@import "./utilities/grid";
+@import "./utilities/layouts";      // existing flex layouts, preserved
+@import "./utilities/layouts-grid"; // new opt-in grid layouts
+
+@import "./utilities/layout";
+@import "./utilities/order";
+
+// 3. Spacing and sizing: one spacing source for both margin and padding.
+@import "./utilities/spacing";
+@import "./utilities/gap";
 @import "./utilities/size";
+@import "./utilities/overflow";
+
+// 4. Appearance.
+@import "./utilities/background";
+@import "./utilities/border";
+@import "./utilities/radius";
+@import "./utilities/shadow";

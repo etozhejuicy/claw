@@ -1,25 +1,13 @@
-.position {
-  @each $position, $value in $positions {
-    &-#{$value} {
+@include utility-variants using ($bp) {
+  @each $name, $value in $positions {
+    .position#{$bp}-#{$name} {
       position: $value !important;
     }
   }
-
-  @each $breakpoint, $width in $breakpoints {
-    @include break-up($breakpoint) {
-      &-#{$breakpoint} {
-        @each $position, $value in $positions {
-          &-#{$value} {
-            position: $value !important;
-          }
-        }
-      }
-    }
-  }
 }
 
-.sticky {
-  &-top {
-    top: 90px;
-  }
+.sticky-bottom {
+  bottom: 0;
 }
+
+.sticky-top { top: 90px; }

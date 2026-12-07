@@ -1,0 +1,9 @@
+.table {
+  &-wrapper {
+    @include webkit_scrollbar;
+    position: relative;
+    z-index: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}

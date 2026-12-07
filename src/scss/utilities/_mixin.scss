@@ -1,86 +1,66 @@
-@use "sass:color";
 @use "sass:map";
+@use "sass:meta";
+@use "sass:list";
 
 // breakpoints system
 @mixin breakpoint($breakpoint) {
-  @if map.has-key($breakpoints, $breakpoint) {
-    $value: map.get($breakpoints, $breakpoint);
+  @if map-has-key($breakpoints, $breakpoint) {
+    $value: map-get($breakpoints, $breakpoint);
 
     @if $value ==0 {
       @content;
-    }
-
-    @else {
+    } @else {
       @media (max-width: ($value - 0.02px)) {
         @content;
       }
     }
-  }
-
-  @else {
+  } @else {
     @warn "Неизвестный брейкпоинт: #{$breakpoint}";
   }
 }
 
 @mixin break-up($breakpoint) {
-  @if map.has-key($breakpoints, $breakpoint) {
-    $value: map.get($breakpoints, $breakpoint);
+  @if map-has-key($breakpoints, $breakpoint) {
+    $value: map-get($breakpoints, $breakpoint);
 
     @if $value ==0 {
       @content;
-    }
-
-    @else {
+    } @else {
       @media (min-width: ($value)) {
         @content;
       }
     }
-  }
-
-  @else {
+  } @else {
     @warn "Неизвестный брейкпоинт: #{$breakpoint}";
   }
 }
 
 @mixin break-interval($breakpoint1, $breakpoint2) {
-  @if map.has-key($breakpoints, $breakpoint1) and map.has-key($breakpoints, $breakpoint2) {
-    $value1: map.get($breakpoints, $breakpoint1);
-    $value2: map.get($breakpoints, $breakpoint2);
+  @if map-has-key($breakpoints, $breakpoint1) and map-has-key($breakpoints, $breakpoint2) {
+    $value1: map-get($breakpoints, $breakpoint1);
+    $value2: map-get($breakpoints, $breakpoint2);
 
     @if $value1 ==0 {
       @media (max-width: ($value2 - 0.02px)) {
         @content;
       }
-    }
-
-    @else if $value2 ==0 {
+    } @else if $value2 ==0 {
       @warn "Некорректный диапазон: второй брейкпоинт не может быть '0' при заданном первом";
-    }
-
-    @else {
+    } @else {
       @media (min-width: $value1) and (max-width: ($value2 - 0.02px)) {
         @content;
       }
     }
-  }
-
-  @else {
-    @if not map.has-key($breakpoints, $breakpoint1) {
-      @warn "Неизвестный брейкпоинт: #{$breakpoint1}";
-    }
-
-    @else {
-      @warn "Неизвестный брейкпоинт: #{$breakpoint2}";
-    }
+  } @else {
+    $missing: if(not map-has-key($breakpoints, $breakpoint1), $breakpoint1, $breakpoint2);
+    @warn "Неизвестный брейкпоинт: #{$missing}";
   }
 }
 
 @mixin custom-breakpoint($breakpoint) {
   @if $breakpoint ==0 {
     @content;
-  }
-
-  @else {
+  } @else {
     @media (max-width: ($breakpoint - 0.02px)) {
       @content;
     }
@@ -90,9 +70,7 @@
 @mixin custom-break-up($breakpoint) {
   @if $breakpoint ==0 {
     @content;
-  }
-
-  @else {
+  } @else {
     @media (min-width: ($breakpoint)) {
       @content;
     }
@@ -104,34 +82,12 @@
     @media (max-width: ($breakpoint2 - 0.02px)) {
       @content;
     }
-  }
-
-  @else if $breakpoint2 ==0 {
+  } @else if $breakpoint2 ==0 {
     @warn "Некорректный диапазон: второй брейкпоинт не может быть '0' при заданном первом";
-  }
-
-  @else {
+  } @else {
     @media (min-width: $breakpoint1) and (max-width: ($breakpoint2 - 0.02px)) {
       @content;
     }
-  }
-}
-
-// light-dark
-@mixin light-theme {
-  :root {
-    --default-body-color: var(--white);
-    --default-text-color: var(--black);
-  }
-}
-
-// dark-theme
-@mixin dark-theme {
-  :root {
-    --default-body-color: var(--black);
-    --default-text-color: var(--white);
-    --primary: #ca353f;
-    --red: #ca353f;
   }
 }
 
@@ -176,36 +132,14 @@
   }
 }
 
-@mixin h5 {
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 115%;
-
-  @include breakpoint("lg") {
-    font-size: 14px;
-  }
-}
-
 @mixin paragraph {
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 135%;
-
-  @include breakpoint("lg") {
-    font-size: 14px;
-  }
+  font-size: var(--body-font-size);
+  line-height: 130%;
 }
 
 @mixin paragraph-small {
-  font-style: normal;
-  font-weight: 400;
-  font-size: 14px;
+  font-size: var(--body-font-size-sm);
   line-height: 135%;
-
-  @include breakpoint("lg") {
-    font-size: 12px;
-  }
 }
 
 @mixin t1 {
@@ -221,10 +155,77 @@
   @include paragraph-small;
 }
 
+@mixin t2-bold {
+  @include paragraph-small;
+  font-weight: 700;
+}
+
+@mixin text-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  text-decoration: none;
+
+  & span {
+    text-decoration-skip-ink: none;
+    text-underline-offset: 2px;
+    text-decoration: underline;
+  }
+
+  &:hover {
+    & span {
+      text-decoration: none;
+    }
+  }
+
+  &:not(:has(span)) {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  & i {
+    display: flex;
+  }
+
+  &[disabled],
+  &.disabled {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
 // scrollbar
 @mixin webkit_scrollbar {
   @supports (-moz-appearance: none) {
-    scrollbar-color: var(--black) var(--light-grey);
+    scrollbar-color: var(--primary) var(--secondary);
+    scrollbar-width: thin;
+  }
+
+  &::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--surface);
+    border-radius: 1000px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 1000px;
+  }
+}
+
+@mixin webkit_scrollbar_colored($track-color, $thumb-color) {
+  @supports (-moz-appearance: none) {
+    scrollbar-color: $thumb-color $track-color;
     scrollbar-width: thin;
   }
 
@@ -234,27 +235,28 @@
   }
 
   &::-webkit-scrollbar-track {
-    background: var(--light-grey);
-    border-radius: 8px;
+    background: $track-color;
+    border-radius: 1000px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: var(--black);
-    border-radius: 8px;
+    background: $thumb-color;
+    border-radius: 1000px;
   }
 }
 
 // flex-layout
 @mixin flex-layout($elem-width, $elem-count, $gap) {
+  --layout-gap: #{$gap};
   display: flex;
   flex-direction: row;
   align-items: stretch;
   flex-wrap: wrap;
-  gap: $gap;
+  gap: var(--layout-gap);
 
-  &>* {
-    flex: 1 0 calc($elem-width - ($gap * ($elem-count - 1) / $elem-count));
-    max-width: calc($elem-width - ($gap * ($elem-count - 1) / $elem-count));
+  & > * {
+    flex: 1 1 calc($elem-width - (var(--layout-gap) * ($elem-count - 1) / $elem-count));
+    max-width: calc($elem-width - (var(--layout-gap) * ($elem-count - 1) / $elem-count)) !important;
     width: 100%;
   }
 }
@@ -266,33 +268,35 @@
   display: flex;
   flex-direction: row;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  flex-wrap: nowrap;
+  gap: 16px;
+  margin-top: 24px;
+  @include webkit_scrollbar;
+  scrollbar-width: none;
+  overflow-x: auto;
+  overflow-y: hidden;
 
-  @include breakpoint("md") {
-    margin-top: 0;
-    margin-bottom: 16px;
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
   }
 
-  &>a {
-    color: var(--white) !important;
-    white-space: nowrap;
-
-    &:hover {
-      text-decoration: none !important;
-    }
+  @include breakpoint("lg") {
+    margin-top: 16px;
   }
 
-  &>span {
+  & > a {
     white-space: nowrap;
   }
 
-  &>* {
+  & > span {
+    white-space: nowrap;
+  }
+
+  & > * {
     pointer-events: all;
-    @include paragraph;
-    color: var(--white);
+    @include t2;
+    color: var(--grey);
 
     &:nth-child(even) {
       position: relative;
@@ -301,15 +305,10 @@
       align-items: center;
       align-self: center;
       justify-content: center;
-      width: 8px;
-      font-size: 12px;
-
-      @include breakpoint("md") {
-        font-size: 10px;
-      }
+      width: 4px;
 
       &::before {
-        content: "/";
+        content: "|";
         font-style: normal !important;
         font-weight: normal !important;
         font-variant: normal !important;
@@ -320,30 +319,1289 @@
         -moz-osx-font-smoothing: grayscale;
       }
     }
+
+    &:last-child {
+      color: var(--black);
+    }
   }
 }
 
-// button
+// The appearance layer contains all button state selectors ONCE.
+// Components and themes only set --btn-* tokens; they never replicate selectors.
+@mixin button-appearance {
+  color: var(--btn-fg, var(--white));
+  border-color: var(--btn-border, var(--primary));
+  background: var(--btn-bg, var(--primary));
+  background-size: var(--btn-bg-size, auto);
+  background-position: var(--btn-bg-position, center);
+  background-repeat: var(--btn-bg-repeat, repeat);
+
+  &:where(:hover, .hover) {
+    color: var(--btn-fg-hover, var(--btn-fg, var(--white)));
+    border-color: var(--btn-border-hover, var(--btn-border, var(--primary)));
+    background: var(--btn-bg-hover, var(--btn-bg, var(--primary)));
+    background-size: var(--btn-bg-size-hover, var(--btn-bg-size, auto));
+    background-position: var(--btn-bg-position-hover, var(--btn-bg-position, center));
+    background-repeat: var(--btn-bg-repeat-hover, var(--btn-bg-repeat, repeat));
+    text-decoration: none;
+  }
+
+  &:where(:active, .active, .open, [aria-pressed="true"], :has(input:checked)) {
+    color: var(--btn-fg-active, var(--btn-fg, var(--white)));
+    border-color: var(--btn-border-active, var(--btn-border, var(--primary)));
+    background: var(--btn-bg-active, var(--btn-bg, var(--primary)));
+    background-size: var(--btn-bg-size-active, var(--btn-bg-size, auto));
+    background-position: var(--btn-bg-position-active, var(--btn-bg-position, center));
+    background-repeat: var(--btn-bg-repeat-active, var(--btn-bg-repeat, repeat));
+  }
+
+  // Focus is not the same as a pressed/active state.
+  &:where(:focus-visible, .focus) {
+    outline: var(--btn-ring-width, 2px) solid var(--btn-ring-focus, var(--btn-border, var(--primary)));
+    outline-offset: var(--btn-ring-offset, 2px);
+  }
+
+  // Keep disabled last so forced .hover/.active cannot override it.
+  &:where(:disabled, .disabled, [aria-disabled="true"]) {
+    color: var(--btn-fg-disabled, var(--btn-fg, var(--white)));
+    border-color: var(--btn-border-disabled, var(--btn-border, var(--primary)));
+    background: var(--btn-bg-disabled, var(--btn-bg, var(--primary)));
+    background-size: var(--btn-bg-size-disabled, var(--btn-bg-size, auto));
+    background-position: var(--btn-bg-position-disabled, var(--btn-bg-position, center));
+    background-repeat: var(--btn-bg-repeat-disabled, var(--btn-bg-repeat, repeat));
+    opacity: var(--btn-disabled-opacity, 0.5);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}
+
+// Named Sass theme OR an inline state map; emits ONLY CSS custom properties.
+// @include button-color(green);
+// @include button-color((base: (bg: red, fg: white), hover: (bg: maroon)));
+@mixin button-color($theme: primary) {
+  $states: $theme;
+
+  @if meta.type-of($theme) != "map" {
+    @if not map.has-key($button-themes, $theme) {
+      @error "Unknown button theme: #{$theme}";
+    }
+
+    $states: map.get($button-themes, $theme);
+  }
+
+  // The structural `button()` initially loads the primary theme.
+  // Explicit themes therefore reset omitted *state* tokens to `initial`:
+  // CSS var() then safely falls back to the new base theme, not to primary.
+  $allowed-tokens: (bg, fg, border, ring, bg-size, bg-position, bg-repeat);
+
+  @each $state, $tokens in $states {
+    @if not list.index((base, hover, active, focus, disabled), $state) {
+      @error "Unsupported button state: #{$state}";
+    }
+
+    @if meta.type-of($tokens) != "map" {
+      @error "Button state '#{$state}' must contain a Sass map";
+    }
+
+    @each $token, $value in $tokens {
+      @if not list.index($allowed-tokens, $token) {
+        @error "Unsupported button token: #{$token}";
+      }
+
+      $suffix: if($state ==base, "", "-#{$state}");
+      --btn-#{$token}#{$suffix}: #{$value};
+    }
+  }
+
+  @each $state in (hover, active, disabled) {
+    $tokens: map.get($states, $state);
+
+    @each $token in (bg, fg, border, bg-size, bg-position, bg-repeat) {
+      @if $tokens ==null or not map.has-key($tokens, $token) {
+        --btn-#{$token}-#{$state}: initial;
+      }
+    }
+  }
+
+  $focus: map.get($states, focus);
+
+  @if $focus ==null or not map.has-key($focus, ring) {
+    --btn-ring-focus: initial;
+  }
+}
+
+// Structural base. No hard-coded theme colors or generated variant selectors.
+@mixin button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: var(--btn-size, 50px);
+  padding: var(--btn-padding-y, 10px) var(--btn-padding-x, 24px);
+  font-family: var(--body-font-family);
+  font-weight: var(--btn-fw, 400);
+  line-height: 135%;
+  font-size: var(--btn-font-size, var(--body-font-size, 18px));
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  text-transform: none;
+  border-radius: var(--btn-radius, 100px);
+  border: var(--btn-border-width, 1px) solid;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: 0.25s ease-in-out;
+
+  @include button-color(primary);
+  @include button-appearance;
+
+  &.hidden,
+  &[hidden] {
+    display: none;
+  }
+
+  & > svg,
+  & > i {
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    vertical-align: middle;
+    transition: 0.25s ease-in-out;
+  }
+
+  & > svg {
+    width: var(--btn-icon-size);
+    height: var(--btn-icon-size);
+    object-fit: contain;
+  }
+
+  &.aspected {
+    --btn-padding-x: 4px;
+    --btn-padding-y: 4px;
+    width: var(--btn-size);
+    height: var(--btn-size);
+  }
+
+  & > input:is([type="checkbox"], [type="radio"]) {
+    position: absolute;
+    opacity: 0;
+  }
+
+  & .counter-items {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 4px;
+    background-color: var(--primary-light);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+
+    &[data-cart-items="0"],
+    &[data-compare-items="0"],
+    &[data-favorite-items="0"] {
+      display: none;
+    }
+  }
+}
+
+@mixin button-aspected($padding: 4px, $size: var(--btn-size)) {
+  --btn-padding-x: #{$padding};
+  --btn-padding-y: #{$padding};
+  padding: $padding;
+  width: $size;
+  height: $size;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; // чтобы не сжималась во flex-контейнере
+}
+
+// Keep the old mixin name as an opt-in wrapper for existing components.
 @mixin button-outline {
-  color: var(--primary);
-  border-color: var(--primary);
-  background-color: transparent;
+  @include button-color(outline);
+}
+
+@mixin button-link {
+  --btn-padding-x: 0;
+  --btn-padding-y: 0;
+  border-radius: 8px;
+  border: none;
+  border-color: unset;
+  background-color: unset;
+  color: currentColor;
+  text-align: left;
+  touch-action: manipulation;
 
   &.hover,
   &:hover {
-    color: var(--white);
-    border-color: var(--primary);
-    background-color: var(--primary);
+    color: currentColor;
+    border-color: unset;
+    background-color: unset;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
   }
 
   &:focus:active,
   &.focus,
-  &.active {
-    background-color: color.adjust($primary, $lightness: -5%);
-    border-color: color.adjust($primary, $lightness: -5%);
-    color: var(--white);
+  &.active,
+  &.open {
+    color: currentColor;
+    background-color: unset;
+    border-color: unset;
+  }
+
+  &.disabled,
+  &:disabled {
+    border-color: unset;
+    background-color: unset;
+    opacity: 0.5;
+    box-shadow: unset;
+    cursor: not-allowed;
+    text-decoration: none;
   }
 }
+
+@mixin button-simple-link {
+  --btn-bg: transparent;
+  --btn-bg-hover: transparent;
+  --btn-bg-active: transparent;
+  --btn-border: transparent;
+  --btn-border-hover: transparent;
+  --btn-border-active: transparent;
+  --btn-fg: var(initial, currentColor);
+  --btn-size: 0;
+  --btn-padding-x: 0;
+  --btn-padding-y: 0;
+  border-width: 0;
+  font: inherit;
+  white-space: normal;
+}
+
+@mixin button-arrow {
+  @include button;
+  @include button-color(navigation);
+  --btn-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  padding: 0;
+  border-radius: 100%;
+  @include t2;
+  transform-origin: center;
+  transition:
+    width 0.25s ease-in-out,
+    height 0.25s ease-in-out,
+    background-color 0.25s ease-in-out,
+    border-color 0.25s ease-in-out,
+    color 0.25s ease-in-out;
+
+  & > i {
+    display: flex;
+  }
+}
+
+// tabs
+@mixin tab-active {
+  display: block;
+  animation: appear 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+@mixin tab {
+  // display: none;
+  scroll-margin-block-start: 80px;
+  transition: 0.25s ease-in-out;
+  transform-origin: top center;
+
+  &:not(.active) {
+    display: none;
+  }
+
+  &.active,
+  &:has(input:checked) {
+    @include tab-active;
+  }
+}
+
+@mixin tabs-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 8px;
+
+  @include breakpoint("lg") {
+    gap: 0 4px;
+  }
+}
+
+@mixin tab-nav-button {
+  --btn-size: 32px;
+  --btn-padding-x: 8px;
+  --btn-padding-y: 8px;
+  flex: 0 0 32px;
+  height: var(--btn-size);
+  min-width: 0;
+
+  &[hidden] {
+    display: none !important;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+// pagination
+@mixin pagination-button {
+  @include t2;
+  touch-action: manipulation;
+}
+
+@mixin pagination-button-number {
+  background-color: var(--white);
+  color: var(--black);
+  border: 1px solid;
+  border-color: var(--white);
+  touch-action: manipulation;
+
+  &:hover:not(:active, .active) {
+    background-color: var(--white);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  &.active,
+  &:active {
+    background-color: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+  }
+}
+
+@mixin pagination-arrow {
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid;
+  border-color: transparent;
+  touch-action: manipulation;
+
+  &:hover:not(:active, .active) {
+    background-color: var(--grey);
+    color: var(--white);
+    border-color: var(--grey);
+  }
+
+  &.active,
+  &:active {
+    background-color: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+}
+
+// Палитра может быть задана на отдельном поле или на всей группе полей.
+@mixin field-colors(
+  $background: null,
+  $border: null,
+  $color: null,
+  $hover-border: null,
+  $focus-border: null,
+  $placeholder: null
+) {
+  @each $token,
+    $value
+      in (
+        bg: $background,
+        border: $border,
+        fg: $color,
+        border-hover: $hover-border,
+        border-focus: $focus-border,
+        placeholder: $placeholder
+      )
+  {
+    @if $value != null {
+      --field-#{$token}: #{$value};
+    }
+  }
+}
+
+@mixin field-dark {
+  @include field-colors(
+    $background: color-mix(in srgb, var(--primary-light) 4%, var(--navy)),
+    $border: var(--primary-light),
+    $color: var(--white),
+    $hover-border: var(--primary-light),
+    $focus-border: var(--primary-light),
+    $placeholder: var(--grey)
+  );
+}
+
+// Для применения отдельных свойств передавайте null остальным параметрам.
+@mixin field-appearance($background: transparent, $border: var(--graphite), $color: var(--black), $as-button: false) {
+  @each $property, $token,
+    $fallback in ((background-color, bg, $background), (border-color, border, $border), (color, fg, $color))
+  {
+    @if $fallback != null {
+      $target: if($as-button, "--btn-#{$token}", $property);
+      #{$target}: var(--field-#{$token}, #{$fallback});
+    }
+  }
+}
+
+@mixin field-border-states($property: border-color, $hover: var(--black), $focus: var(--primary)) {
+  @include break-up("lg") {
+    &:hover {
+      #{$property}: var(--field-border-hover, #{$hover});
+    }
+  }
+
+  &:focus {
+    #{$property}: var(--field-border-focus, #{$focus});
+    @content;
+  }
+}
+
+// Триггер CustomSelect использует тот же размер и палитру, что и текстовое поле.
+@mixin field-trigger {
+  @include field-appearance($as-button: true);
+  --btn-size: var(--input-size, 50px);
+  --btn-padding-x: var(--input-padding-x);
+  --btn-padding-y: var(--input-padding-y);
+  --btn-bg-hover: var(--btn-bg);
+  --btn-bg-active: var(--btn-bg);
+  --btn-border-hover: var(--btn-border);
+  --btn-border-active: var(--field-border-focus, var(--primary));
+  justify-content: space-between;
+  @include t1;
+  @include field-border-states(--btn-border-hover) {
+    --btn-border: var(--btn-border-active);
+  }
+}
+
+// inputs
+@mixin input {
+  @include t1;
+  display: inline;
+  width: 100%;
+  min-height: var(--input-size, 50px);
+  padding: var(--input-padding-y) var(--input-padding-x);
+  font-family: var(--body-font-family);
+  border-radius: 8px;
+  border: 1px solid;
+  @include field-appearance(var(--surface), var(--surface-border), var(--surface-text));
+  vertical-align: middle;
+  outline: none;
+  touch-action: manipulation;
+  transition: 0.25s ease-in-out;
+
+  &::placeholder {
+    color: var(--field-placeholder, color-mix(in srgb, var(--surface-text) 65%, var(--surface)));
+    transition: 0.25s ease-in-out;
+  }
+
+  @include field-border-states($hover: var(--surface-text)) {
+    color: var(--field-fg, var(--surface-text));
+
+    &::placeholder {
+      color: transparent;
+      transition: 0.25s ease-in-out;
+    }
+  }
+
+  &:is(:placeholder-shown) {
+    color: var(--grey);
+  }
+
+  &:not(:placeholder-shown) {
+    color: var(--field-fg, var(--surface-text));
+  }
+
+  &:user-invalid {
+    background-color: color-mix(in srgb, var(--error) 15%, transparent);
+    color: var(--error);
+    border-color: var(--error);
+
+    &::placeholder {
+      color: color-mix(in srgb, var(--error) 90%, var(--white) 100%);
+    }
+  }
+
+  // &:user-valid {
+  //   border-color: var(--primary);
+  // }
+
+  &.error,
+  &::spelling-error {
+    color: var(--error);
+    border-color: var(--error);
+  }
+
+  &:read-only,
+  &[readonly] {
+    color: var(--field-fg, var(--surface-text));
+    border-color: var(--cloud);
+    opacity: 0.85;
+    cursor: default;
+
+    &:is([type="checkbox"], [type="radio"]) {
+      opacity: 0;
+    }
+
+    // color: var(--cloud);
+    // border-color: var(--cloud);
+    // cursor: default;
+  }
+
+  &:disabled,
+  &[disabled] {
+    background-color: rgba(114, 132, 148, 0.35) !important;
+    border-color: rgba(114, 132, 148, 0.125) !important;
+    box-shadow: none;
+    opacity: 0.55;
+    cursor: not-allowed;
+
+    &:is([type="checkbox"], [type="radio"]) {
+      opacity: 0;
+    }
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@mixin input-counter {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid;
+  border-color: var(--cloud);
+  @include t1-bold;
+  touch-action: manipulation;
+
+  &:hover {
+    @include break-up("lg") {
+      border-color: var(--black);
+    }
+  }
+
+  &:focus {
+    color: var(--black);
+    border-color: var(--lime);
+
+    &::placeholder {
+      color: transparent;
+      transition: 0.25s ease-in-out;
+    }
+  }
+
+  &:user-invalid {
+    border-color: var(--error);
+  }
+
+  &.error,
+  &::spelling-error {
+    border-color: var(--error);
+  }
+
+  &:read-only,
+  &[readonly] {
+    border-color: var(--cloud);
+  }
+
+  &:disabled,
+  &[disabled] {
+    border-color: rgba(114, 132, 148, 0.125) !important;
+  }
+}
+
+@mixin range-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--range-thumb-size);
+  height: var(--range-thumb-size);
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+@mixin input-card-counter {
+  --btn-padding-x: var(--btn-size, 24px);
+  --btn-padding-y: 2px;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border: none;
+  border-width: var(--btn-border-width);
+  color: var(--primary);
+  @include t1-bold;
+  touch-action: manipulation;
+
+  &:not(:placeholder-shown) {
+    color: var(--navy);
+  }
+
+  &:hover {
+    border-color: var(--navy);
+  }
+
+  &:focus {
+    color: var(--black);
+    border-color: var(--black);
+
+    &::placeholder {
+      color: transparent;
+      transition: 0.25s ease-in-out;
+    }
+  }
+
+  &:user-invalid {
+    border-color: var(--error);
+  }
+
+  &.error,
+  &::spelling-error {
+    border-color: var(--error);
+  }
+
+  &:read-only,
+  &[readonly] {
+    border-color: var(--cloud);
+  }
+
+  &:disabled,
+  &[disabled] {
+    border-color: rgba(114, 132, 148, 0.125) !important;
+  }
+}
+
+// dropdown
+@mixin dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  bottom: auto;
+  z-index: 1020;
+  @include t1;
+  @include webkit_scrollbar;
+  display: block;
+  height: fit-content;
+  padding: var(--dropdown-padding-y, 12px) var(--dropdown-padding-x, 16px);
+  color: var(--surface-text);
+  border-radius: 15px;
+  border: 1px solid;
+  border-color: var(--surface-border);
+  background-color: var(--surface);
+  outline: none;
+  box-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.1);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(0, -24px);
+  transition: 0.25s ease-in-out;
+
+  &.open,
+  &.dropdown-wrapper--visible {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@mixin dropdown-trigger {
+  // justify-content: space-between;
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+  @include t2;
+  --btn-padding-y: 4px;
+  --btn-padding-x: 8px;
+  --btn-size: 32px;
+  gap: 16px;
+  touch-action: manipulation;
+
+  &::after {
+    content: "";
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em; height: 1em; background-color: currentColor;
+    -webkit-mask: var(--icon-chevron-down-mask) center / contain no-repeat;
+    mask: var(--icon-chevron-down-mask) center / contain no-repeat;
+    color: currentColor;
+    transform-origin: center;
+    transform: none;
+    transition: 0.25s ease-in-out;
+  }
+
+  &.dropdown-trigger--active,
+  &[aria-expanded="true"],
+  .open & {
+    &::after {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+@mixin dropdown-trigger-searchable {
+  &::before {
+    content: "⌕";
+    display: inline-block;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    color: currentColor;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@mixin dropdown-search-trigger {
+  width: calc(100% - 40px);
+  border-color: transparent;
+  padding: 5px 15px;
+  padding-right: 0 !important;
+  background-color: transparent;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+
+  @include breakpoint("xl") {
+    padding-right: 35px;
+  }
+
+  @include breakpoint("lg") {
+    padding: 5px 10px;
+  }
+}
+
+// select
+@mixin select {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+@mixin select-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  max-width: 30px;
+  padding: 0 5px;
+  border-radius: 1000px;
+  background-color: var(--lime);
+  color: var(--white);
+  font-size: 12px;
+  text-align: center;
+
+  @include break-up("lg") {
+    height: 20px;
+  }
+}
+
+@mixin select-trigger {
+  @include t1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: fit-content;
+  height: var(--btn-size);
+  padding: var(--btn-padding-y) 12px var(--btn-padding-y);
+  font-family: var(--body-font-family);
+  border-radius: 8px;
+  border: 1px solid;
+  @include field-appearance($background: var(--white), $border: var(--white), $color: var(--black-light));
+  outline: none;
+  user-select: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: 0.25s ease-in-out;
+
+  @include field-border-states($hover: var(--field-border, var(--white)), $focus: var(--field-border, var(--white)));
+}
+
+@mixin select-legacy {
+  @include select-trigger;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-clip: padding-box;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctitle%3Echevron-big-down%3C/title%3E%3Cpath fill='%23728494' d='M3.515 8.465L12 16.95l8.485-8.485L19.07 7.05L12 14.122L4.929 7.05L3.515 8.465Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 36px;
+  touch-action: manipulation;
+
+  &::-ms-expand {
+    display: none;
+  }
+
+  &:open {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23728494' d='M20.485 15.535L12 7.05l-8.485 8.485L4.93 16.95L12 9.878l7.071 7.072l1.414-1.415Z'/%3E%3C/svg%3E");
+  }
+}
+
+// badges
+@mixin badge {
+  --btn-size: 24px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  height: var(--btn-size);
+  padding: 4px 8px;
+  border-radius: 1000px;
+  @include t2;
+  color: var(--white);
+  background-color: var(--black);
+  vertical-align: middle;
+  user-select: none;
+  white-space: nowrap;
+  transition: 0.25s ease-in-out;
+
+  &.hidden,
+  &[hidden] {
+    display: none;
+  }
+
+  & > i,
+  & > svg {
+    display: flex;
+    align-items: center;
+    width: var(--btn-icon-size);
+    height: var(--btn-icon-size);
+    pointer-events: none;
+    vertical-align: middle;
+    transition: 0.25s ease-in-out;
+  }
+
+  & > svg {
+    object-fit: contain;
+  }
+}
+
+// card
+@mixin card {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--card-padding-y, 16px) var(--card-padding-x, 16px);
+  background-color: var(--card-background-color, var(--surface));
+  border: 1px solid var(--card-border-color, var(--surface-border));
+  border-radius: var(--card-border-radius, 16px);
+  color: var(--card-color, var(--surface-text));
+  transition: 0.25s ease-in-out;
+  @include breakpoint("sm") {
+    --card-padding-x: 8px;
+    --card-padding-y: 8px;
+  }
+  &:hover { text-decoration: none; }
+}
+
+// navigations
+@mixin header-nav {
+  @include breakpoint("lg") {
+    width: 100%;
+    padding: 10px;
+    border-top: 1px solid;
+    border-color: var(--cloud);
+    text-decoration: none;
+
+    &:last-of-type {
+      border-bottom: 1px solid;
+      border-color: var(--cloud);
+    }
+  }
+
+  & span {
+    &:first-of-type {
+      display: inline;
+
+      @include breakpoint("xxl") {
+        display: none;
+      }
+
+      @include breakpoint("lg") {
+        display: inline;
+      }
+    }
+
+    &:last-of-type {
+      display: none;
+
+      @include breakpoint("xxl") {
+        display: inline;
+      }
+
+      @include breakpoint("lg") {
+        display: none;
+      }
+    }
+  }
+}
+
+@mixin list-expanded {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & a:not([class]) {
+    text-decoration: none;
+  }
+
+  & li {
+    width: 100%;
+
+    & a {
+      display: block;
+      width: 100%;
+      text-decoration: none !important;
+
+      &:hover {
+        text-decoration: underline !important;
+      }
+    }
+  }
+
+  & > li {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 8px 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &.drop-list {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      // padding: 0;
+
+      & > a {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex: 1;
+
+        // removed from touch events
+        // &::after {
+        // 	content: "\0042";
+        // 	display: inline-block;
+        // 	font-family: "prorealty";
+        // 	font-style: normal;
+        // 	font-weight: normal;
+        // 	line-height: 1;
+        // 	-webkit-font-smoothing: antialiased;
+        // 	-moz-osx-font-smoothing: grayscale;
+        // 	transform-origin: center;
+        // 	transform: rotate(0deg);
+        // 	transition: 0.4s ease;
+        // }
+      }
+
+      & ul {
+        width: 100%;
+        max-height: 0;
+        padding-top: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-20px);
+        transition: 0.4s ease;
+      }
+
+      & input[type="checkbox"] {
+        & + label {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-top: -2px;
+          padding: 5px;
+
+          & i {
+            display: flex;
+            transform-origin: center;
+            transform: rotate(0deg);
+            transition: 0.4s ease;
+          }
+
+          &::before,
+          &::after {
+            display: none;
+          }
+        }
+
+        &:checked {
+          & + label {
+            & i {
+              transform: rotate(180deg);
+            }
+          }
+
+          & ~ ul {
+            max-height: 1000px;
+            padding-top: 8px;
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+          }
+        }
+      }
+
+      // removed from :hover
+      // &:hover {
+      // 	&>a {
+      // 		&::after {
+      // 			transform: rotate(180deg);
+      // 		}
+      // 	}
+
+      // 	& ul {
+      // 		max-height: 1000px;
+      // 		opacity: 1;
+      // 		pointer-events: all;
+      // 		transform: translateY(0);
+      // 	}
+      // }
+    }
+
+    & ul {
+      margin: 0;
+      list-style: none;
+      // padding-top: 8px;
+      padding-left: 16px;
+
+      & li {
+        margin: 0;
+        padding: 8px 0;
+
+        // &:first-child {
+        // 	padding-top: 0;
+        // }
+
+        // &:last-child {
+        // 	padding-bottom: 0;
+        // }
+      }
+    }
+  }
+}
+
+// collapse
+@mixin collapse {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: fit-content;
+
+  & [data-collapse-toggle] {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    user-select: none;
+    cursor: pointer;
+
+    &::after {
+      content: "⌄";
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      // font-family: "agrozap";
+      font-size: smaller;
+      color: var(--primary);
+      margin-left: auto;
+      transform-origin: center;
+      transform: none;
+      transition: 0.25s ease-in-out;
+    }
+
+    &.active {
+      &::after {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &-header {
+    padding: 8px 0;
+
+    & i {
+      display: flex;
+    }
+
+    & > * {
+      margin: 0;
+    }
+  }
+
+  &-content {
+    width: 100%;
+    height: auto;
+    opacity: 1;
+    overflow: hidden;
+    transition:
+      height 0.25s ease-in-out,
+      opacity 0.25s ease-in-out;
+
+    &.collapsed {
+      height: 0px;
+      opacity: 0;
+    }
+
+    &[data-collapse-preview].collapsed {
+      // height: var(--collapse-preview-height, 0px);
+      opacity: 1;
+    }
+  }
+}
+
+// effects
+@mixin masked-left {
+  mask-image: linear-gradient(to right, rgb(0, 0, 0, 0) 0%, rgba(0, 0, 0) 2%, rgba(0, 0, 0) 98%, rgb(0, 0, 0) 100%);
+}
+
+@mixin masked-right {
+  mask-image: linear-gradient(to right, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 2%, rgba(0, 0, 0) 98%, rgb(0, 0, 0, 0) 100%);
+}
+
+@mixin masked-x {
+  mask-image: linear-gradient(to right, rgb(0, 0, 0, 0) 0%, rgba(0, 0, 0) 2%, rgba(0, 0, 0) 98%, rgb(0, 0, 0, 0) 100%);
+}
+
+// dark header elements
+@mixin dark-header-elements {
+  --header-bg: var(--navy);
+  --header-fg: var(--white);
+  --header-accent: var(--primary-light);
+  --header-control-bg: transparent;
+  --header-control-hover-bg: transparent;
+  --header-control-fg: var(--white);
+  --header-control-border: var(--primary-light);
+  --header-search-radius: 0;
+  --header-placeholder: rgba(255, 255, 255, 0.5);
+  --header-divider: rgba(181, 42, 51, 0.15);
+  --header-catalog-shadow: 0px 1px 21px -8px var(--primary-light), inset 0px 1px 21px -8px var(--primary-light);
+
+  & .logo-dark {
+    display: none;
+  }
+
+  & .logo-light {
+    display: block;
+  }
+}
+
+// light header elements
+@mixin light-header-elements {
+  --header-bg: var(--white);
+  --header-fg: var(--black);
+  --header-accent: var(--primary);
+  --header-control-bg: var(--ice);
+  --header-control-hover-bg: var(--cloud);
+  --header-control-fg: var(--grey);
+  --header-control-border: transparent;
+  --header-search-radius: 8px;
+  --header-placeholder: var(--grey);
+  --header-divider: rgba(181, 42, 51, 0.2);
+  --header-catalog-shadow: none;
+
+  & .logo-dark {
+    display: block;
+  }
+
+  & .logo-light {
+    display: none;
+  }
+}
+
+// dark footer elements
+@mixin dark-footer-elements {
+  --footer-bg: var(--navy);
+  --footer-fg: var(--white);
+  --footer-accent: var(--primary-light);
+  --footer-divider: rgba(181, 42, 51, 0.15);
+  --footer-rating-fg: var(--grey);
+
+  & .logo-dark {
+    display: none;
+  }
+
+  & .logo-light {
+    display: block;
+  }
+}
+
+// light footer elements
+@mixin light-footer-elements {
+  --footer-bg: var(--white);
+  --footer-fg: var(--black);
+  --footer-accent: var(--primary);
+  --footer-divider: rgba(181, 42, 51, 0.2);
+  --footer-rating-fg: var(--graphite);
+
+  & .logo-dark {
+    display: block;
+  }
+
+  & .logo-light {
+    display: none;
+  }
+}
+
+
+@mixin h5 {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 115%;
+
+  @include breakpoint("lg") {
+    font-size: 14px;
+  }
+}
+
 
 @mixin button-icon {
   display: flex;
@@ -374,146 +1632,6 @@
   }
 }
 
-@mixin button-color($fill, $color) {
-  color: $color;
-  border-color: $fill;
-  background-color: $fill;
-
-  &.hover,
-  &:hover {
-    @if $fill ==$white or $fill ==$light-grey {
-      color: $white;
-      border-color: $primary;
-      background-color: $primary;
-    }
-
-    @else {
-      color: $color;
-      border-color: color.adjust($fill, $lightness: 5%);
-      background-color: color.adjust($fill, $lightness: 5%);
-    }
-  }
-
-  &:focus:active,
-  &.focus,
-  &.active {
-    @if $fill ==$white or $fill ==$light-grey {
-      color: $white;
-      border-color: $black;
-      background-color: $black;
-    }
-
-    @else {
-      background-color: color.adjust($fill, $lightness: -5%);
-      border-color: color.adjust($fill, $lightness: -5%);
-      color: $color;
-    }
-  }
-}
-
-@mixin button-outline-color($fill, $color, $hover-fill, $hover-color) {
-  color: $color;
-  border-color: $fill;
-  background-color: transparent;
-
-  &.hover,
-  &:hover {
-    @if $fill ==$white or $fill ==$light-grey {
-      color: $black;
-      border-color: $white;
-      background-color: $white;
-    }
-
-    @else {
-      color: $hover-color;
-      border-color: $hover-fill;
-      background-color: $hover-fill;
-    }
-  }
-
-  &:focus:active,
-  &.focus,
-  &.active {
-    background-color: color.adjust($hover-fill, $lightness: -5%);
-    border-color: color.adjust($hover-fill, $lightness: -5%);
-    color: $hover-color;
-  }
-}
-
-// pagination
-@mixin pagination-button {
-  background-color: var(--grey-blue);
-  border: 1px solid;
-  border-color: var(--grey-blue);
-
-  &:hover:not(:active, .active) {
-    background-color: var(--black-50);
-    border-color: var(--black-50);
-  }
-
-  &.active,
-  &:active {
-    background-color: var(--primary);
-    border-color: var(--primary);
-  }
-}
-
-@mixin pagination-button-number {
-  background-color: var(--white);
-  color: var(--black);
-  border: 1px solid;
-  border-color: var(--black-50);
-
-  &:hover:not(:active, .active) {
-    background-color: var(--white);
-    color: var(--primary);
-    border-color: var(--primary);
-  }
-
-  &.active,
-  &:active {
-    background-color: var(--primary);
-    color: var(--white);
-    border-color: var(--primary);
-  }
-}
-
-@mixin pagination-arrow {
-  padding: 0 8px;
-  background-color: var(--white);
-  color: var(--primary);
-  border: 1px solid;
-  border-color: var(--white);
-
-  &:hover:not(:active, .active) {
-    background-color: var(--primary);
-    color: var(--white);
-    border-color: var(--primary);
-  }
-
-  &.active,
-  &:active {
-    background-color: color.adjust($primary, $lightness: -5%);
-    color: var(--white);
-    border-color: color.adjust($primary, $lightness: -5%);
-  }
-}
-
-// inputs
-@mixin input {
-  @include paragraph;
-  display: inline;
-  width: 100%;
-  padding: var(--input-padding-y) var(--input-padding-x);
-  font-family: $font-family;
-  color: var(--input-color);
-  border-radius: var(--input-border-radius);
-  border: var(--input-border-width) var(--input-border-style) var(--input-border-color);
-  background-color: var(--input-background-color);
-  outline: none;
-  resize: var(--input-resize-direction);
-  transition: 0.25s ease-in-out;
-}
 
 @mixin input-file {
   position: relative;
@@ -570,7 +1688,7 @@
     transition: background-color 0.25s ease-in-out;
 
     &.drag-over {
-      background-color: rgba(255, 121, 20, 0.2);
+      background-color: color-mix(in srgb, var(--primary) 20%, transparent);
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
       border-color: var(--primary);
     }
@@ -667,154 +1785,5 @@
     padding: 6px;
     user-select: none;
     cursor: pointer;
-  }
-}
-
-// badges
-@mixin badge {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  width: fit-content;
-  min-height: 35px;
-  padding: 5px 10px;
-  border: none;
-  border-radius: 1000px;
-  font-size: 16px;
-  line-height: 100%;
-  color: $default-body-color;
-  background-color: $default-text-color;
-  vertical-align: middle;
-  user-select: none;
-  white-space: nowrap;
-  transition: 0.25s ease-in-out;
-
-  @include breakpoint("lg") {
-    font-size: 14px;
-  }
-
-  & i {
-    display: flex;
-    font-size: small;
-  }
-
-  &>svg {
-    display: flex;
-    width: 16px;
-    height: 16px;
-
-    @include breakpoint("lg") {
-      width: 14px;
-      height: 14px;
-    }
-  }
-}
-
-// card
-@mixin card {
-  position: relative;
-  z-index: 1;
-  display: block;
-  max-width: 100%;
-  padding: var(--card-padding-y) var(--card-padding-x);
-  background-color: var(--card-background-color);
-  border: 1px solid;
-  border-color: var(--card-border-color);
-  border-radius: var(--card-border-radius);
-  font-family: var(--card-font-family);
-  font-size: var(--card-font-size);
-  color: var(--card-color);
-  transition: 0.25s ease-in-out;
-
-  & .card-header {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    justify-content: space-between;
-  }
-}
-
-// collapse
-@mixin collapse {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: fit-content;
-  padding: 15px;
-  background-color: var(--white);
-  border-radius: 10px;
-  overflow: hidden;
-
-  & [data-collapse-toggle] {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 0;
-    user-select: none;
-    cursor: pointer;
-
-    &::after {
-      content: "\0047";
-      font-family: "mig" !important;
-      font-style: normal !important;
-      font-weight: normal !important;
-      font-variant: normal !important;
-      text-transform: none !important;
-      display: flex;
-      align-items: center;
-      // align-self: center;
-      justify-content: center;
-      margin-left: auto;
-      padding: 6px;
-      font-size: 14px;
-      speak: none;
-      line-height: 1;
-      color: var(--primary);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transform: rotate(0deg);
-      transform-origin: center;
-      transition: 0.25s ease-in-out;
-
-      @include breakpoint("lg") {
-        font-size: 10px;
-      }
-    }
-
-    &.active {
-      &::after {
-        transform: rotate(180deg);
-      }
-    }
-  }
-
-  &-header {
-    & i {
-      display: flex;
-    }
-
-    &>* {
-      margin: 0;
-    }
-  }
-
-  &-content {
-    width: 100%;
-    max-height: 100%;
-    padding: 10px 0 0;
-    opacity: 1;
-    overflow: hidden;
-    transition: 0.25s ease-in-out;
-
-    &.collapsed {
-      max-height: 0px;
-      opacity: 0;
-      padding: 0;
-    }
   }
 }

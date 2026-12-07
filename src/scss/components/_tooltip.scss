@@ -1,0 +1,53 @@
+[data-tooltip] {
+	position: relative;
+	z-index: 120;
+	cursor: pointer;
+
+	&::before {
+		vertical-align: middle;
+	}
+
+	&::after {
+		opacity: 0;
+		pointer-events: none;
+		visibility: hidden;
+	}
+
+	&::after {
+		content: attr(data-tooltip);
+		@include t2;
+		position: absolute;
+		top: 0;
+		left: 50%;
+		margin-bottom: 5px;
+		padding: 10px;
+		width: 180px;
+		border-radius: 10px;
+		background-color: var(--black);
+		color: var(--white);
+		text-align: center;
+		white-space: normal;
+		transform: translate(-50%, -100%);
+	}
+
+	&:hover {
+		z-index: 10000;
+
+		&::after {
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+
+	&[data-tooltip-position="bottom,right"] {
+		&::after {
+			top: 100%;
+			left: auto;
+			right: 0;
+			bottom: -100%;
+			height: fit-content;
+			margin-top: 5px;
+			transform: translate(0, 0);
+		}
+	}
+}

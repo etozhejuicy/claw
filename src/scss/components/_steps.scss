@@ -1,0 +1,33 @@
+.steps {
+	&-title {
+		&:empty {
+			display: none !important;
+		}
+	}
+
+	&-error {
+		color: var(--error);
+
+		&[hidden] {
+			display: none !important;
+		}
+	}
+
+	&-demo {
+		&-note {
+			display: none;
+		}
+	}
+}
+.step {
+	&[hidden] {
+		display: none !important;
+	}
+	&:not(.active) {
+		display: none;
+	}
+}
+
+[data-steps-demo] .steps-demo-note {
+	display: block;
+}

@@ -123,7 +123,7 @@
 
                     <!-- Дополнительные кнопки -->
                     <div class="header-actions">
-                        <button type="button" class="btn-primary w-sm-100" data-modal-open="modal-application"
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
                             data-modal-title="Обратная связь">
                             Обратная связь
                         </button>
@@ -133,7 +133,7 @@
 
 
                 <!-- Кнопка вызова меню -->
-                <button type="button" class="btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
                     <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                         <use xlink:href="/sprite.svg#icon-menu"></use>
                     </svg>
@@ -181,14 +181,13 @@
 
                             <p>
                                 Выпадающие списки (Dropdowns) — это переключаемые контекстные панели для отображения
-                                списков ссылок и другого контента. Они активируются по клику, а не по наведению, что
-                                является осознанным дизайнерским решением[reference:3].
+                                списков ссылок и другого контента. В текущей реализации Claw они открываются при наведении, а на сенсорных устройствах — при касании.
                             </p>
 
                             <div class="dropdown w-fit">
-                                <button type="button" class="dropdown-trigger" aria-label="Ещё"
+                                <button type="button" class="btn dropdown-trigger" aria-label="Ещё"
                                     aria-haspopup="menu">Ещё</button>
-                                <div class="dropdown-wrapper mt-4">
+                                <div class="dropdown-wrapper">
                                     <ul class="m-0">
                                         <li>
                                             <a href="#">Действие</a>
@@ -206,8 +205,8 @@
                             <div class="code-block" data-code-block>
                                 <code>
                                     &lt;div class="dropdown w-fit"&gt;
-                                        &lt;button type="button" class="dropdown-trigger" aria-label="Ещё" aria-haspopup="menu"&gt;Ещё&lt;/button&gt;
-                                        &lt;div class="dropdown-wrapper mt-4"&gt;
+                                        &lt;button type="button" class="btn dropdown-trigger" aria-label="Ещё" aria-haspopup="menu"&gt;Ещё&lt;/button&gt;
+                                        &lt;div class="dropdown-wrapper"&gt;
                                             &lt;ul class="m-0"&gt;
                                                 &lt;li&gt;&lt;a href="#"&gt;Действие&lt;/a&gt;&lt;/li&gt;
                                                 &lt;li&gt;&lt;a href="#"&gt;Другое действие&lt;/a&gt;&lt;/li&gt;
@@ -231,9 +230,9 @@
 
                             <div class="d-flex flex-row flex-wrap gap-20 mb-20">
                                 <div class="dropdown w-fit">
-                                    <button type="button" class="dropdown-trigger btn"
+                                    <button type="button" class="btn dropdown-trigger"
                                         aria-haspopup="menu">Обычная</button>
-                                    <div class="dropdown-wrapper mt-4">
+                                    <div class="dropdown-wrapper">
                                         <ul class="m-0">
                                             <li><a href="#">Действие</a></li>
                                             <li><a href="#">Другое действие</a></li>
@@ -244,7 +243,7 @@
                                 <div class="dropdown w-fit">
                                     <button type="button" class="dropdown-trigger btn btn-primary"
                                         aria-haspopup="menu">Primary</button>
-                                    <div class="dropdown-wrapper mt-4">
+                                    <div class="dropdown-wrapper">
                                         <ul class="m-0">
                                             <li><a href="#">Действие</a></li>
                                             <li><a href="#">Другое действие</a></li>
@@ -255,7 +254,7 @@
                                 <div class="dropdown w-fit">
                                     <button type="button" class="dropdown-trigger btn btn-cyan"
                                         aria-haspopup="menu">Cyan</button>
-                                    <div class="dropdown-wrapper mt-4">
+                                    <div class="dropdown-wrapper">
                                         <ul class="m-0">
                                             <li><a href="#">Действие</a></li>
                                             <li><a href="#">Другое действие</a></li>
@@ -266,7 +265,7 @@
                                 <div class="dropdown w-fit">
                                     <button type="button" class="dropdown-trigger btn btn-green"
                                         aria-haspopup="menu">Green</button>
-                                    <div class="dropdown-wrapper mt-4">
+                                    <div class="dropdown-wrapper">
                                         <ul class="m-0">
                                             <li><a href="#">Действие</a></li>
                                             <li><a href="#">Другое действие</a></li>
@@ -302,13 +301,13 @@
                             </p>
 
                             <div class="d-flex flex-row flex-wrap gap-20">
-                                <div class="btn-group">
+                                <div class="btn-group dropdown">
                                     <button type="button" class="btn btn-primary">Действие</button>
                                     <button type="button" class="dropdown-trigger btn btn-primary dropdown-toggle-split"
                                         aria-haspopup="menu">
                                         <span class="visually-hidden">Переключить выпадающий список</span>
                                     </button>
-                                    <div class="dropdown-wrapper mt-4">
+                                    <div class="dropdown-wrapper">
                                         <ul class="m-0">
                                             <li><a href="#">Действие</a></li>
                                             <li><a href="#">Другое действие</a></li>
@@ -320,12 +319,12 @@
 
                             <div class="code-block" data-code-block>
                                 <code>
-                                    &lt;div class="btn-group"&gt;
+                                    &lt;div class="btn-group dropdown"&gt;
                                         &lt;button type="button" class="btn btn-primary"&gt;Действие&lt;/button&gt;
                                         &lt;button type="button" class="dropdown-trigger btn btn-primary dropdown-toggle-split" aria-haspopup="menu"&gt;
                                             &lt;span class="visually-hidden"&gt;Переключить выпадающий список&lt;/span&gt;
                                         &lt;/button&gt;
-                                        &lt;div class="dropdown-wrapper mt-4"&gt;
+                                        &lt;div class="dropdown-wrapper"&gt;
                                             &lt;ul class="m-0"&gt;
                                                 &lt;li&gt;&lt;a href="#"&gt;Действие&lt;/a&gt;&lt;/li&gt;
                                                 &lt;li&gt;&lt;a href="#"&gt;Другое действие&lt;/a&gt;&lt;/li&gt;
@@ -407,7 +406,7 @@
                     <div class="modal-title">
                         Обратная связь
                     </div>
-                    <button class="btn-primary btn-close aspected" data-modal-close>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
                         <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                             <use xlink:href="/sprite.svg#icon-cross"></use>
                         </svg>

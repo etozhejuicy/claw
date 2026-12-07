@@ -1,14 +1,145 @@
-.slider {
+:where(html.layout-commerce) .slider-group {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: 100%;
+	min-width: 0;
+
+	@at-root :where(html.layout-commerce) .hero .slider-group {
+		gap: 0;
+
+		// extend .slider-block-hero
+		& .slider-block-categories {
+			& .slider {
+				@include custom-break-interval(1000px, 1700px) {
+					width: 96%;
+					padding: 0;
+				}
+
+				z-index: 2;
+
+				@include breakpoint("sm") {
+					padding: 0 24px 12px;
+
+					& .card-category {
+						align-items: flex-start;
+
+						& > img {
+							align-self: center;
+							width: 100%;
+							height: 112px;
+						}
+
+						& > span {
+							font-weight: 400;
+							line-height: 1.25;
+							overflow-wrap: anywhere;
+						}
+					}
+				}
+			}
+
+			& .slider-button {
+				@include breakpoint("sm") {
+					--btn-bg: transparent;
+					--btn-fg: var(--primary-light);
+					--btn-border: transparent;
+					--btn-bg-hover: transparent;
+					--btn-fg-hover: var(--primary-light);
+					--btn-border-hover: transparent;
+
+					&[aria-disabled="true"] {
+						visibility: hidden;
+					}
+				}
+
+				&.prev,
+				&.next {
+					position: absolute;
+					top: 50%;
+					z-index: 10;
+
+					@include breakpoint("sm") {
+						top: 56px;
+					}
+				}
+
+				&.prev {
+					left: 16px;
+
+					@include break-up("lg") {
+						left: 0;
+					}
+
+					@include break-up("sm") {
+						transform: translate(-50%, -50%);
+					}
+
+					@include breakpoint("sm") {
+						left: 8px;
+						transform: translateY(-50%);
+					}
+				}
+
+				&.next {
+					right: 16px;
+
+					@include break-up("lg") {
+						right: 0;
+					}
+
+					@include break-up("sm") {
+						transform: translate(50%, -50%);
+					}
+
+					@include breakpoint("sm") {
+						right: 4px;
+						transform: translateY(-50%);
+					}
+				}
+			}
+
+			&::before {
+				content: "";
+				position: absolute;
+				top: 50%;
+				left: 0;
+				z-index: -1;
+				width: 100%;
+				height: 0;
+				box-shadow: 0px 4px 59px 53px #031019;
+				user-select: none;
+				pointer-events: none;
+				transform: translateY(-50%);
+
+				@include breakpoint("sm") {
+					content: none;
+				}
+
+				@include break-up("sm") {
+					z-index: 1;
+					transform: translateY(-80px);
+				}
+			}
+		}
+	}
+}
+
+:where(html.layout-commerce) .slider {
 	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
-	gap: 20px;
+	gap: 16px;
 	width: 100%;
 	height: 100%;
 	margin: auto;
 	user-select: none;
 	-webkit-user-drag: none;
+
+	&[hidden] {
+		display: none;
+	}
 
 	&[data-orientation="vertical"] {
 		& .slides {
@@ -79,14 +210,10 @@
 		max-width: 100%;
 		margin-right: var(--slides-gap);
 		display: flex;
-		// align-items: center;
-		// justify-content: center;
+		justify-content: center;
+		align-items: center;
 		border-radius: 4px;
 		user-select: none;
-
-		&>.card {
-			height: 100%;
-		}
 
 		&:last-of-type {
 			margin-right: 0;
@@ -96,65 +223,38 @@
 			position: relative;
 		}
 
-		&>picture {
+		& > picture {
 			width: 100%;
 			height: 100%;
 			pointer-events: none;
 			user-select: none;
 			overflow: hidden;
 
-			&>* {
+			& > * {
 				width: 100%;
 				height: 100%;
 				object-fit: cover;
 				object-position: center;
 			}
 		}
-	}
 
-	&-button {
-		@include pagination-arrow;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 35px;
-		height: 35px;
-		font-size: 12px;
-		text-align: center;
-		transition:
-			background-color 0.25s ease-in-out,
-			border-color 0.25s ease-in-out,
-			color 0.25s ease-in-out;
-
-		&>i {
+		&-content {
+			position: relative;
+			z-index: 2;
 			display: flex;
-		}
-	}
-
-	& .navigation {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: 10px;
-
-		&.isMain,
-		&.isPartners {
-			& .slider {
-				&-button {
-					@include button-color($primary, $white);
-
-					@include breakpoint("sm") {
-						@include button-color($white, $primary);
-					}
-				}
-			}
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			flex: 1;
+			padding: 10px 50px;
 		}
 	}
 
 	& .scrollbar {
 		position: relative;
 		height: 3px;
-		background: var(--light-grey);
+		background: var(--background);
 		border-radius: 8px;
 		pointer-events: none;
 		overflow: hidden;
@@ -169,16 +269,37 @@
 			transition: 0.25s ease-in-out;
 		}
 	}
+
+	&-card {
+		position: relative;
+		z-index: 1;
+	}
+
+	&-button {
+		@include button-arrow;
+
+		& i,
+		& svg {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	}
 }
 
 // slider-block
-.slider-block {
+:where(html.layout-commerce) .slider-block {
 	position: relative;
 	overflow: hidden;
 
+	// fix for overflow
+	& .slides {
+		padding-top: 2px;
+		padding-bottom: 2px;
+	}
+
 	&-centered {
 		& .slider-button {
-
 			&.prev,
 			&.next {
 				position: absolute;
@@ -203,155 +324,14 @@
 				}
 			}
 		}
-
-		&.nav-centered {
-			@include break-up("lg") {
-				overflow: visible;
-
-				& .masked {
-					max-width: calc(100% - 40px);
-					margin-left: 20px;
-				}
-
-				& .navigation {
-					position: unset;
-					top: unset;
-					left: unset;
-					right: unset;
-					bottom: 0;
-					margin-top: -21.5px;
-					transform: unset;
-				}
-
-				& .slider-button {
-					position: absolute;
-					top: 50%;
-					z-index: 10;
-					transform: translate(0, calc(-1 * 50% + 21.5px));
-
-					&.prev {
-						left: -20px;
-
-						@include breakpoint("lg") {
-							left: 0;
-						}
-					}
-
-					&.next {
-						right: -20px;
-
-						@include breakpoint("lg") {
-							right: 0;
-						}
-					}
-				}
-			}
-
-			@include break-up("lg") {
-				& .masked {
-					max-width: unset;
-					margin-left: unset;
-				}
-			}
-		}
-	}
-
-	&-top {
-		& .navigation {
-			position: absolute;
-			top: 0;
-			right: 0;
-			transform: translateY(2.5%);
-
-			@include breakpoint("lg") {
-				position: relative;
-				top: unset;
-				left: unset;
-				right: unset;
-				bottom: unset;
-				justify-content: center;
-				transform: none;
-			}
-		}
-
-		&.nav-centered {
-			@include break-up("xxl") {
-				overflow: visible;
-
-				& .masked {
-					max-width: calc(100% - 40px);
-					margin-left: 20px;
-				}
-
-				& .navigation {
-					position: unset;
-					top: unset;
-					left: unset;
-					right: unset;
-					bottom: 0;
-					margin-top: 20px;
-					// margin-top: -21.5px;
-					transform: unset;
-				}
-
-				& .slider-button {
-					position: absolute;
-					top: 50%;
-					z-index: 10;
-					transform: translate(0, calc(-1 * 50% + 21.5px));
-
-					&.prev {
-						left: -20px;
-
-						@include breakpoint("lg") {
-							left: 0;
-						}
-					}
-
-					&.next {
-						right: -20px;
-
-						@include breakpoint("lg") {
-							right: 0;
-						}
-					}
-				}
-			}
-
-			@include break-up("lg") {
-				& .masked {
-					max-width: unset;
-					margin-left: unset;
-				}
-			}
-		}
 	}
 
 	&-cover {
+		display: flex;
+		flex-direction: column;
+
 		& .slider {
-			border-radius: 15px;
 			overflow: hidden;
-
-			@include breakpoint("sm") {
-				min-height: 375px;
-			}
-
-			&:is([data-thumbnail-slider-id]) {
-				&::before {
-					content: "";
-					position: absolute;
-					top: 0;
-					left: 0;
-					z-index: 2;
-					width: 100%;
-					height: 100%;
-					background: linear-gradient(180deg,
-							rgba(43, 47, 53, 0) 0%,
-							#2b2f35 100%);
-					pointer-events: none;
-					user-select: none;
-				}
-			}
 
 			& .slides {
 				z-index: 1;
@@ -361,96 +341,454 @@
 				}
 
 				& .slide {
-					&>a {
+					aspect-ratio: 1 / 1;
+
+					& > a {
+						position: relative;
 						width: 100%;
 						height: 100%;
+						overflow: hidden;
 
-						& img,
-						& picture {
+						&::before {
+							content: "";
+							position: absolute;
+							top: 0;
+							left: 0;
+							z-index: -1;
 							width: 100%;
 							height: 100%;
-							object-fit: cover;
+							background-image: var(--bg-image, none);
+							background-size: cover;
+							background-position: center;
+							background-repeat: no-repeat;
+							filter: blur(10px) brightness(1) opacity(0.45);
+							transform: scale(1.1);
+						}
+
+						& picture {
+							position: relative;
+							width: 100%;
+							height: 100%;
+						}
+
+						& img {
+							object-fit: contain;
 							object-position: center;
 						}
 					}
+				}
+			}
+
+			& .slider-button {
+				--btn-size: 40px;
+				--btn-padding-x: 4px;
+				--btn-padding-y: 4px;
+				--btn-padding-x: var(--btn-padding-y);
+				width: var(--btn-size);
+				height: var(--btn-size);
+				backdrop-filter: blur(8px);
+
+				@include breakpoint("lg") {
+					--btn-size: 32px;
+				}
+
+				& i {
+					display: flex;
+					align-items: center;
+					justify-content: center;
 				}
 			}
 		}
 	}
 
 	&-thumbnail {
+		padding: 16px 32px;
+		opacity: 0;
+		animation: 1s fadeInThumbSlider 0.25s ease forwards;
+		transform-origin: bottom center;
+
 		& .slide {
-			box-shadow: 0 0 0 1px var(--white);
-			border-radius: 5px;
-			aspect-ratio: 16 / 9;
+			aspect-ratio: 1 / 1;
+			border: 2px solid var(--white);
+			border-radius: 8px;
+			background-color: var(--white);
+			@include t2;
+			text-align: center;
 			transition: 0.25s ease-in-out;
+			cursor: pointer;
+			overflow: hidden;
 
 			&:hover {
-				box-shadow: 0 0 0 3px var(--white);
+				border-color: var(--primary);
 			}
 
 			&.active {
-				box-shadow: 0 0 0 3px var(--primary);
+				border-color: var(--green);
 			}
 
-			&>a {
+			& img,
+			& picture {
 				width: 100%;
 				height: 100%;
-				border-radius: 5px;
-				overflow: hidden;
-
-				& img,
-				& picture {
-					width: 100%;
-					height: 100%;
-					object-fit: cover;
-					object-position: center;
-				}
+				object-fit: cover;
+				object-position: center;
 			}
 		}
 	}
 
-	&-mini {
+	&-hero {
 		& .slider {
-			& .slides {
-				& .slide {
-					&>a {
-						display: flex;
-						flex-direction: column;
-						width: 100%;
+			z-index: 2;
+			gap: 0;
+			margin: 0;
+			padding-bottom: 16px;
+			overflow: hidden;
+
+			& .slide {
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				align-items: stretch;
+				justify-content: center;
+				// mask-image: linear-gradient(to bottom, rgba(0, 0, 0) 0%, rgba(0, 0, 0) 95%, rgb(0, 0, 0, 0) 100%);
+				overflow: hidden;
+
+				@include break-up("sm") {
+					min-height: 545px;
+				}
+
+				@include breakpoint("sm") {
+					justify-content: flex-start;
+				}
+
+				& .container {
+					display: flex;
+					flex-direction: column;
+					align-items: flex-start;
+					justify-content: flex-start;
+					height: 100%;
+				}
+
+				& .slider-picture {
+					position: absolute;
+					top: 50%;
+					left: 50%;
+					z-index: 1;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					width: 100%;
+					height: 100%;
+					pointer-events: none;
+					user-select: none;
+					transform: translate(-50%, -50%);
+
+					@include breakpoint("sm") {
+						top: 72px;
+						left: 0;
+						height: var(--hero-image-height);
+						transform: none;
+						mask-image: linear-gradient(transparent, #000 16%, #000 74%, transparent 94%);
+					}
+
+					& > * {
+						max-width: 100%;
 						height: 100%;
+						max-height: 545px;
+						object-fit: cover;
+						object-position: center;
+
+						@include breakpoint("sm") {
+							// width: 100%;
+							object-position: 65% center;
+						}
+
+						@include break-up("xxl") {
+							mask-image: linear-gradient(
+								to right,
+								rgb(0, 0, 0, 0) 0%,
+								rgba(0, 0, 0) 2%,
+								rgba(0, 0, 0) 98%,
+								rgb(0, 0, 0, 0) 100%
+							);
+						}
+					}
+				}
+
+				& .slider-card {
+					position: relative;
+					z-index: 3;
+					display: flex;
+					flex-direction: column;
+					align-items: flex-start;
+					width: 100%;
+					height: 100%;
+					padding: 54px 0 32px;
+					color: var(--white);
+
+					@include break-up("sm") {
+						width: fit-content;
+						// max-width: 460px;
+						min-width: 520px;
+						max-width: 670px;
+						// height: auto;
+					}
+
+					@include break-up("lg") {
+						height: 100%;
+					}
+
+					@include breakpoint("lg") {
+						// padding: 32px 0 48px;
+						padding: 32px 0 92px;
+					}
+
+					@include breakpoint("sm") {
+						min-height: calc(var(--hero-image-height) + 56px);
+						padding: 16px 16px 8px;
+
+						& .description,
+						& .content {
+							display: none !important;
+						}
+					}
+
+					& > .slider-card--main {
+						position: relative;
+
+						@include breakpoint("sm") {
+							max-width: 360px;
+						}
+
+						&::before {
+							@include break-up("sm") {
+								content: "";
+								position: absolute;
+								top: 1%;
+								left: -10%;
+								z-index: -1;
+								width: 80%;
+								height: 80%;
+								background: #000d17;
+								box-shadow: 0px 4px 59px 53px #000d17;
+								filter: blur(10px);
+							}
+
+							@include break-interval("sm", "lg") {
+								top: -19%;
+								left: -30%;
+							}
+						}
+					}
+
+					& .title {
+						@include breakpoint("lg") {
+							max-width: 400px;
+						}
+
+						@include breakpoint("sm") {
+							margin: 0;
+							line-height: 1.2;
+						}
+					}
+
+					& .description {
+						@include h4;
+					}
+
+					& .content {
+						@include breakpoint("lg") {
+							max-width: 360px;
+						}
+					}
+
+					& > a,
+					& > .btn {
+						margin-top: 72px;
+
+						@include breakpoint("lg") {
+							margin-top: auto;
+						}
 					}
 				}
 			}
 		}
 
 		& .slider-button {
-			position: absolute;
-			top: 50%;
-			z-index: 1;
-			transform: translateY(-50%);
+			display: none !important;
+		}
 
-			@include breakpoint("lg") {
-				--btn-size: 20px;
-				top: 10px;
-				width: 20px;
-				height: 20px;
-				transform: translateY(0);
+		& .pagination {
+			z-index: 3;
+			justify-content: center;
+
+			@include break-up("sm") {
+				margin-top: -80px;
 			}
 
-			&.prev {
-				left: 5px;
+			@include breakpoint("sm") {
+				gap: 6px;
 
-				@include breakpoint("lg") {
-					left: auto;
-					right: 40px;
+				&.is-dark .pagination-dot:not(.active) {
+					background: transparent;
+					border: 2px solid var(--primary-light);
 				}
 			}
 
-			&.next {
-				right: 10px;
+			&-dot {
+				&.active {
+					background-color: var(--primary-light);
+					border-color: var(--primary-light);
+				}
+			}
+		}
 
-				@include breakpoint("lg") {}
+		& .hero-overlay {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 50%;
+			z-index: 4;
+			display: flex;
+			justify-content: flex-end;
+			align-items: flex-start;
+			padding-top: 54px;
+			transform: translateX(-50%);
+			pointer-events: none;
+
+			@include breakpoint("lg") {
+				display: none;
+			}
+		}
+
+		& .hero-advantages {
+			position: relative;
+			z-index: 1;
+			display: block;
+			max-width: 210px;
+			padding: 16px;
+			background-color: #021e2ff2;
+			border: 1px solid;
+			border-color: var(--primary-alpha-25);
+			border-radius: 16px;
+			color: var(--white);
+			backdrop-filter: blur(8px);
+			transition: 0.25s ease-in-out;
+
+			& ul {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				justify-content: center;
+				gap: 8px;
+				padding: 0;
+				margin: 0;
+				list-style: none;
+
+				& li {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					justify-content: flex-start;
+					gap: 8px;
+
+					@include t2;
+
+					& img {
+						display: flex;
+						align-items: center;
+						justify-content: center;
+						width: 100%;
+						height: auto;
+						max-width: 40px;
+						max-height: 32px;
+						object-fit: contain;
+					}
+				}
+			}
+		}
+	}
+
+	&-categories {
+		overflow: visible;
+
+		& .slider {
+			& .masked {
+				overflow: hidden;
+			}
+
+			& .slides {
+				& .slide {
+					display: block;
+					overflow: hidden;
+				}
+			}
+		}
+		& .slider-button {
+			--btn-size: 32px;
+			--btn-bg: var(--navy);
+			--btn-border: var(--primary);
+			--btn-bg-hover: var(--primary-light);
+			--btn-fg-hover: var(--black);
+			--btn-border-hover: var(--primary-light);
+			--btn-bg-active: var(--primary);
+			--btn-fg-active: var(--white);
+			--btn-border-active: var(--primary);
+		}
+	}
+
+	&-products {
+		& > .slider > .masked > .slides {
+			& > .slide {
+				& > * {
+					width: 100%;
+					height: 100%;
+				}
+			}
+		}
+
+		& .slider-button {
+			--btn-size: 32px;
+
+			&.next {
+				right: 0;
+				transform: translateX(50%);
+			}
+
+			&.prev {
+				left: 0;
+				transform: translateX(-50%);
+			}
+		}
+	}
+
+	&-card {
+		width: 100%;
+
+		&:has(.slider[data-swipe-enabled="false"]) {
+			pointer-events: none;
+
+			& .pagination {
+				pointer-events: auto;
+			}
+
+			& a {
+				pointer-events: all;
+				touch-action: pan-y;
+			}
+		}
+
+		& .slider {
+			gap: 12px;
+			height: auto;
+			margin: 0;
+
+			& .slide {
+				height: var(--card-photo-size, 180px);
+			}
+
+			& .pagination {
+				flex-wrap: wrap;
 			}
 		}
 	}

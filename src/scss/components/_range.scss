@@ -1,0 +1,48 @@
+.form-range[data-range-track] {
+	--range-thumb-size: 16px;
+	--range-from: 0%;
+	--range-to: 100%;
+	position: relative;
+	display: grid;
+	align-items: center;
+	min-height: 28px;
+	cursor: pointer;
+	touch-action: pan-y;
+
+	&::before {
+		content: "";
+		grid-area: 1 / 1;
+		margin-inline: calc(var(--range-thumb-size) / 2);
+		height: 5px;
+		border-radius: 8px;
+		background: linear-gradient(to right, var(--ice) var(--range-from),
+			var(--primary) var(--range-from) var(--range-to), var(--ice) var(--range-to));
+	}
+
+	& > input[type="range"] {
+		grid-area: 1 / 1;
+		appearance: none;
+		width: 100%;
+		height: 24px;
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		pointer-events: none;
+
+		&::-webkit-slider-thumb {
+			@include range-thumb;
+		}
+
+		&::-moz-range-thumb {
+			@include range-thumb;
+		}
+
+		&:focus-visible {
+			z-index: 1;
+			outline: 2px solid var(--primary);
+			outline-offset: 2px;
+		}
+	}
+}

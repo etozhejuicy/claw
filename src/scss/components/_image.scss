@@ -1,0 +1,33 @@
+.image {
+	display: block;
+	& * {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		overflow: hidden;
+	}
+
+	&-9 {
+		&x12 {
+			aspect-ratio: 9 / 12;
+		}
+	}
+
+	&-16 {
+		&x9 {
+			aspect-ratio: 16 / 9;
+		}
+	}
+
+	&-21 {
+		&x9 {
+			aspect-ratio: 21 / 9;
+		}
+	}
+
+	&-1 {
+		&x1 {
+			aspect-ratio: 1 / 1;
+		}
+	}
+}

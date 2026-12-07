@@ -6,17 +6,7 @@
 			display: inline-flex;
 			vertical-align: middle;
 		}
-
-		& svg {
-			display: inline-flex;
-			vertical-align: center;
-			max-width: $font-size;
-			max-height: $font-size;
-			object-fit: contain;
-		}
 	}
 }
 
-[id] {
-	scroll-margin-block-start: 3em;
-}
+[id] { scroll-margin-block-start: 6rem; }

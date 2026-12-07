@@ -1,77 +1,17 @@
-.w {
-  @each $rate, $value in $rates {
-    &-#{$rate} {
-      width: $value !important;
-    }
-  }
+$size-properties: (
+  w: width,
+  mw: max-width,
+  h: height,
+  mh: max-height
+);
 
-  @each $breakpoint, $width in $breakpoints {
-    @include breakpoint($breakpoint) {
-      &-#{$breakpoint} {
-        @each $rate, $value in $rates {
-          &-#{$rate} {
-            width: $value !important;
-          }
-        }
-      }
-    }
-  }
-}
-
-.mw {
-  @each $rate, $value in $rates {
-    &-#{$rate} {
-      max-width: $value !important;
-    }
-  }
-
-  @each $breakpoint, $width in $breakpoints {
-    @include breakpoint($breakpoint) {
-      &-#{$breakpoint} {
-        @each $rate, $value in $rates {
-          &-#{$rate} {
-            max-width: $value !important;
-          }
-        }
-      }
-    }
-  }
-}
-
-.h {
-  @each $rate, $value in $rates {
-    &-#{$rate} {
-      height: $value !important;
-    }
-  }
-
-  @each $breakpoint, $height in $breakpoints {
-    @include breakpoint($breakpoint) {
-      &-#{$breakpoint} {
-        @each $rate, $value in $rates {
-          &-#{$rate} {
-            height: $value !important;
-          }
-        }
-      }
-    }
-  }
-}
-
-.mh {
-  @each $rate, $value in $rates {
-    &-#{$rate} {
-      max-height: $value !important;
-    }
-  }
-
-  @each $breakpoint, $height in $breakpoints {
-    @include breakpoint($breakpoint) {
-      &-#{$breakpoint} {
-        @each $rate, $value in $rates {
-          &-#{$rate} {
-            max-height: $value !important;
-          }
+@include utility-variants using ($bp) {
+  @each $name, $property in $size-properties {
+    @each $rate, $value in $rates {
+      // max-width/height:auto is not a valid declaration.
+      @if ($property != max-width and $property != max-height) or $rate != auto {
+        .#{$name}#{$bp}-#{$rate} {
+          #{$property}: $value !important;
         }
       }
     }

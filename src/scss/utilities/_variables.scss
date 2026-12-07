@@ -1,216 +1,126 @@
-@use "sass:map";
-
 // import's colors
 @import "./colors";
+
+// Button palettes are available to the shared button mixins.
+@import "./button-themes";
+
 
 // import's mixins
 @import "./mixin";
 
-// breakpoints
 $breakpoints: (
-  "xxxl": 1600px,
-  "xxl": 1440px,
-  "xl": 1200px,
-  "lg": 1000px,
-  "md": 720px,
-  "sm": 576px,
-  "xs": 0,
+	"xxxl": 1600px,
+	"xxl": 1440px,
+	"xl": 1200px,
+	"lg": 1000px,
+	"md": 720px,
+	"sm": 576px,
+	"xs": 0
 );
 
-// steps
-$gutter: 4;
-$steps-count: 25;
-
-$steps: (
-  auto: auto,
-  0: 0,
-);
-
+// Preserve Claw's 4px spacing scale and add documented intermediate values.
+$gutter: 4 !default;
+$steps-count: 25 !default;
+$steps: (auto: auto, 0: 0px, 10: 10px, 25: 25px, 30: 30px);
 @for $i from 1 through $steps-count {
-  $key: $i * $gutter;
-  $value: #{$key}px;
-  $steps: map.merge(
-    $steps,
-    (
-      $key: $value,
-    )
-  );
+  $step: $i * $gutter;
+  $steps: map-merge($steps, ($step: $step * 1px));
 }
 
-// columns
-$columns-count: 12;
-
-$columns: (
-  auto: auto,
-  0: 0,
-);
-
-@for $i from 1 through $columns-count {
-  $key: $i;
-  $value: #{$key}fr;
-  $columns: map.merge(
-    $columns,
-    (
-      $key: $value,
-    )
-  );
-}
-
-// rows
-$rows-count: 12;
-
-$rows: (
-  auto: auto,
-  0: 0,
-);
-
-@for $i from 1 through $rows-count {
-  $key: $i;
-  $value: #{$key}fr;
-  $rows: map.merge(
-    $rows,
-    (
-      $key: $value,
-    )
-  );
-}
-
-// rates
-$rates-gutter: 4;
-$rates-count: 25;
-
-$rates: (
-  auto: auto,
-  fit: fit-content,
-  fill: fill-available,
-  0: 0,
-);
-
+$rates-gutter: 4 !default;
+$rates-count: 25 !default;
+$rates: (auto: auto, fit: fit-content, fill: stretch, 0: 0%);
 @for $i from 1 through $rates-count {
-  $key: $i * $rates-gutter;
-  $value: $key * 1%;
-  $rates: map.merge(
-    $rates,
-    (
-      $key: $value,
-    )
-  );
+  $rate: $i * $rates-gutter;
+  $rates: map-merge($rates, ($rate: $rate * 1%));
 }
+@for $i from 1 through 10 {
+  $rates: map-merge($rates, ($i * 10: $i * 10%));
+}
+
+$radiuses: (0: 0px, pill: 1000px);
+@for $i from 1 through 25 {
+  $radius: $i * 4;
+  $radiuses: map-merge($radiuses, ($radius: $radius * 1px));
+}
+
+$positions: (
+	absolute: absolute,
+	fixed: fixed,
+	sticky: sticky,
+	relative: relative
+);
+
+$font-weights: (
+	"400": 400,
+	"500": 500,
+	"600": 600,
+	"700": 700,
+	"light": 400,
+	"medium": 500,
+	"bold": 700
+);
 
 // border-width
 $border-width-count: 12;
 
 $border-widths: (
-  auto: auto,
-  0: 0,
+	auto: auto,
+	0: 0
 );
 
 @for $i from 1 through $border-width-count {
-  $key: $i;
-  $value: #{$key}px;
-  $border-widths: map.merge(
-    $border-widths,
-    (
-      $key: $value,
-    )
-  );
+	$key: $i;
+	$value: $i * 1px;
+	$border-widths: map-merge(
+		$border-widths,
+		(
+			$key: $value
+		)
+	);
 }
 
 // border-styles
 $border-styles: (
-  solid: solid,
-  dashed: dashed,
-  dotted: dotted,
-  none: none,
+	solid: solid,
+	dashed: dashed,
+	dotted: dotted,
+	none: none
 );
 
-// radius
-$radiuses-gutter: 4;
-$radiuses-count: 25;
-
-$radiuses: (
-  auto: auto,
-  pill: 1000px,
+// overflows
+$overflow-directions: (
+	overflow: overflow,
+	overflow-x: overflow-x,
+	overflow-y: overflow-y
 );
 
-@for $i from 1 through $radiuses-count {
-  $key: $i * $radiuses-gutter;
-  $value: $key * 1px;
-  $radiuses: map.merge(
-    $radiuses,
-    (
-      $key: $value,
-    )
-  );
-}
-
-// position
-$positions: (
-  absolute: absolute,
-  fixed: fixed,
-  sticky: sticky,
-  relative: relative,
-);
-
-// overflow
 $overflows: (
-  auto: auto,
-  scroll: scroll,
-  hidden: hidden,
-  clip: clip,
-  revert: revert,
-  unset: unset,
-  visible: visible,
+	auto: auto,
+	hidden: hidden,
+	visible: visible,
+	scroll: scroll,
+	clip: clip,
+	unset: unset,
+	revert: revert
 );
 
-// font-size
-$font-size: 16px;
-
-@include breakpoint("lg") {
-  $font-size: 14px;
-}
-
-:root {
-  --font-size: 14px;
-
-  @include break-up("lg") {
-    --font-size: 16px;
-  }
-}
-
-// font-weight
-$font-weights: (
-  "400": 400,
-  "500": 500,
-  "700": 700,
-  "light": 400,
-  "medium": 500,
-  "bold": 700,
+// texts
+$text-aligns: (
+	left: left,
+	center: center,
+	right: right
 );
 
-// font-family
-$font-family:
-  system-ui,
-  -apple-system,
-  "Segoe UI",
-  Roboto,
-  "Helvetica Neue",
-  "Noto Sans",
-  "Liberation Sans",
-  Arial,
-  sans-serif,
-  "Apple Color Emoji",
-  "Segoe UI Emoji",
-  "Segoe UI Symbol",
-  "Noto Color Emoji";
+$text-decorations: (
+	none: none,
+	underline: underline
+);
 
-/* 
-Что предстоит разработать в ближайшем будущем:
-
-- Создать несколько :root-частей для выбора тематики стилей
-- Несколько разных :root-частей можно будет легко собирать в темы и манипулировать ими
-- Например, в config.scss возможно переключить на одну из стандартных тем для скруглений, теней, палитры цветов и т.д.
-- Это создаст быстрый старт для разработки простых проектов и лендингов
-- Разработчику будет доступно гибкое изменение параметров закруглений, теней, палитры цветов и т.д.
-- Возможность создавать свою тему для фреймворка с поддержкой темной цветовой схемы 
-*/
+// Legacy map exports for consumers; grid generation now uses repeat() rather than nfr.
+$columns-count: 12 !default;
+$rows-count: 12 !default;
+$columns: (auto: auto, 0: 0);
+$rows: (auto: auto, 0: 0);
+@for $i from 1 through $columns-count { $columns: map-merge($columns, ($i: $i * 1fr)); }
+@for $i from 1 through $rows-count { $rows: map-merge($rows, ($i: $i * 1fr)); }

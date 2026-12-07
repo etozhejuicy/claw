@@ -1,0 +1,52 @@
+// Unified margin/padding generator. This file is the only source of m*/p* selectors.
+// The config is compile-time Sass data; no runtime state or generated padding-auto.
+@use "sass:list";
+
+$spacing-properties: (
+  "m": margin,
+  "p": padding
+);
+
+// Cascade order is deliberate: shorthand -> axes -> individual sides.
+$spacing-directions: (
+  "": null,
+  "x": (left, right),
+  "y": (top, bottom),
+  "t": (top,),
+  "r": (right,),
+  "b": (bottom,),
+  "l": (left,)
+);
+
+// Limit the additional selector count. Extend with keys from $steps as required.
+$negative-margin-steps: (4, 8, 16, 24, 32) !default;
+
+@mixin spacing-declarations($property, $sides, $value) {
+  @if $sides == null {
+    #{$property}: $value !important;
+  } @else {
+    @each $side in $sides {
+      #{$property}-#{$side}: $value !important;
+    }
+  }
+}
+
+@include utility-variants using ($bp) {
+  @each $prefix, $property in $spacing-properties {
+    @each $direction, $sides in $spacing-directions {
+      @each $step, $value in $steps {
+        @if $property == margin or $step != auto {
+          .#{$prefix}#{$direction}#{$bp}-#{$step} {
+            @include spacing-declarations($property, $sides, $value);
+          }
+
+          @if $property == margin and list.index($negative-margin-steps, $step) {
+            .#{$prefix}#{$direction}#{$bp}-n#{$step} {
+              @include spacing-declarations($property, $sides, $value * -1);
+            }
+          }
+        }
+      }
+    }
+  }
+}

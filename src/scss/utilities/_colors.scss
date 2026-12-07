@@ -1,70 +1,36 @@
-$dark-theme: false;
-
-$white: #ffffff;
-$light-grey: #ecf0f1;
-$grey-blue: #bdc3c7;
-$primary: #b52a33;
-$red: #c13a43;
-$yellow: #f1c40f;
-$orange: #f39c12;
-$black: #1d1d1d;
-$blue: #3498db;
-$cyan: #00BCD4;
-$green: #2ecc71;
-$purple: #9b59b6;
-$error: #b94141;
-$default-body-color: $white;
-$default-text-color: $black;
-$default-primary-color: $primary;
-
+// Public color utility registry. Actual color values live in _root.scss.
+// Keep the map shape for utility generators and existing Sass consumers.
 $colors: (
-  $white: "white",
-  $light-grey: "light-grey",
-  $grey-blue: "grey-blue",
-  $primary: "primary",
-  $red: "red",
-  $yellow: "yellow",
-  $orange: "orange",
-  $blue: "blue",
-  $cyan: "cyan",
-  $black: "black",
-  $green: "green",
-  $purple: "purple",
-  $error: "error",
+  "white": var(--white),
+  "black": var(--black),
+  "primary": var(--primary),
+  "primary-light": var(--primary-light),
+  "primary-dark": var(--primary-dark),
+  "primary-hover": var(--primary-hover),
+  "primary-soft": var(--primary-soft),
+  "secondary": var(--secondary),
+  "light-grey": var(--light-grey),
+  "grey-blue": var(--grey-blue),
+  "red": var(--red),
+  "yellow": var(--yellow),
+  "orange": var(--orange),
+  "blue": var(--blue),
+  "cyan": var(--cyan),
+  "green": var(--green),
+  "purple": var(--purple),
+  "error": var(--error),
+  "ice": var(--ice),
+  "cloud": var(--cloud),
+  "teal": var(--teal),
+  "light-blue": var(--light-blue),
+  "graphite": var(--graphite),
+  "grey": var(--grey),
+  "marble": var(--marble),
+  "navy": var(--navy),
+  "lime": var(--lime),
+  "dark-green": var(--dark-green),
+  "dark-grey": var(--dark-grey),
+  "black-light": var(--black-light),
+  "background": var(--background),
+  "transparent": var(--transparent),
 );
-
-// $color-palettes: (
-//   "default": (
-//     "primary": $primary,
-//     "background": $white,
-//     "text": $black,
-//   ),
-//   "dark": (
-//     "primary": $primary,
-//     "background": $black,
-//     "text": $white,
-//   ),
-// );
-
-:root {
-  --white: #ffffff;
-  --light-grey: #ecf0f1;
-  --grey-blue: #bdc3c7;
-  --primary: #b52a33;
-  --red: #c13a43;
-  --black: #1d1d1d;
-  --yellow: #f1c40f;
-  --orange: #f39c12;
-  --blue: #3498db;
-  --cyan: #00BCD4;
-  --green: #2ecc71;
-  --purple: #9b59b6;
-  --error: #b94141;
-  --default-body-color: var(--white);
-  --default-text-color: var(--black);
-  --default-primary-color: var(--primary);
-}
-
-$default-body-color: var(--default-body-color);
-$default-text-color: var(--default-text-color);
-$default-primary-color: var(--default-primary-color);

@@ -1,0 +1,16 @@
+@media print {
+	.header,
+	.footer,
+	.aside,
+	.modal,
+	.banner,
+	.breadcrumbs,
+	.wr-cookie-cookie-bar,
+	.cookies,
+	.cookie,
+	.not-print,
+	.slider-button,
+	.slider-block-thumbnail {
+		display: none !important;
+	}
+}

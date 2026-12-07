@@ -1,222 +1,145 @@
-:root {
-  --btn-size: 40px;
-  --btn-padding-y: 12px;
-  --btn-padding-x: 24px;
-  --btn-font-family: $font-family;
-  --btn-font-size: $font-size;
-  --btn-background-color: color-mix(
-    in srgb,
-    var(--default-body-color) 100%,
-    var(--default-text-color) 10%
-  );
-  --btn-color: var(--default-text-color);
-  --btn-border-color: color-mix(
-    in srgb,
-    var(--default-body-color) 100%,
-    var(--default-text-color) 10%
-  );
-
-  @include break-up("lg") {
-    --btn-padding-y: 16px;
-    --btn-padding-x: 25px;
-  }
-}
+// Button base and state selectors come from `@mixin button`.
+// Named palettes live in utilities/_button-themes.scss; variants set only
+// --btn-* custom properties, so each state selector is generated just once.
+// Usage: <button class="btn-green"> or <a class="btn btn-green">.
 
 .btn,
 button {
-  @include paragraph;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--btn-padding-y) var(--btn-padding-x);
-  color: var(--btn-color);
-  line-height: 1;
-  font-weight: 700;
-  font-family: var(--btn-font-family);
-  font-size: var(--btn-font-size);
-  text-align: center;
-  text-decoration: none !important;
-  vertical-align: middle;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  text-transform: none;
-  border-radius: 100px;
-  border: 1px solid;
-  border-color: var(--btn-border-color);
-  background-color: var(--btn-background-color);
-  white-space: nowrap;
-  transition: 0.25s ease-in-out;
+	@include button;
+	@include button-color(neutral);
 
-  & * {
-    pointer-events: none;
-    user-select: none;
-  }
+	&-sm {
+		--btn-size: 32px;
+		--btn-padding-x: 8px;
+		--btn-padding-y: 4px;
+	}
 
-  &:hover,
-  &.hover {
-    --btn-background-color: color-mix(
-      in srgb,
-      var(--default-body-color) 100%,
-      var(--default-text-color) 5%
-    );
-    --btn-border-color: color-mix(
-      in srgb,
-      var(--default-body-color) 100%,
-      var(--default-text-color) 5%
-    );
-    --btn-color: var(--default-text-color);
-  }
+	&-xs {
+		--btn-size: 28px;
+		--btn-padding-x: 4px;
+		--btn-padding-y: 4px;
+		@include t2;
+	}
 
-  &:focus:active,
-  &.focus,
-  &.active {
-    --btn-background-color: color-mix(
-      in srgb,
-      var(--default-body-color) 100%,
-      var(--default-text-color) 20%
-    );
-    --btn-border-color: color-mix(
-      in srgb,
-      var(--default-body-color) 100%,
-      var(--default-text-color) 20%
-    );
-    --btn-color: var(--default-text-color);
-  }
+	&-glow {
+		box-shadow: 0px 1px 21px -8px var(--btn-bg);
+	}
 
-  &.disabled,
-  &:disabled {
-    --btn-background-color: color-mix(
-      in srgb,
-      var(--default-body-color) 60%,
-      var(--default-text-color) 20%
-    );
-    --btn-color: color-mix(
-      in srgb,
-      var(--default-text-color) 60%,
-      var(--default-body-color) 20%
-    );
-    --btn-border-color: color-mix(
-      in srgb,
-      var(--default-body-color) 60%,
-      var(--default-text-color) 20%
-    );
-    cursor: not-allowed;
+	&-simple {
+		&-link {
+			@include button-simple-link;
+		}
+	}
 
-    &:hover,
-    &.hover,
-    &:focus:active,
-    &:focus,
-    &.focus,
-    &.active {
-      --btn-background-color: color-mix(
-        in srgb,
-        var(--default-body-color) 60%,
-        var(--default-text-color) 20%
-      );
-      --btn-color: color-mix(
-        in srgb,
-        var(--default-text-color) 60%,
-        var(--default-body-color) 20%
-      );
-      --btn-border-color: color-mix(
-        in srgb,
-        var(--default-body-color) 60%,
-        var(--default-text-color) 20%
-      );
-    }
-  }
+	&-close {
+		--btn-size: 32px;
+		flex: 0 0 var(--btn-size);
+		// align-self: flex-start;
+		z-index: 10;
+		margin-left: auto;
+		@include button-color(ice);
 
-  &.hidden,
-  &:hidden {
-    display: none;
-  }
+		& i {
+			display: flex;
+		}
+	}
 
-  & > i,
-  & > svg {
-    vertical-align: text-bottom;
-    transition:
-      transform 0.25s ease-in-out,
-      color 0.05s ease-in-out;
-  }
+	&-col {
+		--btn-icon-size: 32px;
+		--btn-padding-x: 4px;
+		--btn-padding-y: 4px;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		@include t2;
 
-  & > svg {
-    max-height: 100%;
-    object-fit: contain;
-  }
+		& > i {
+			position: relative;
+			font-size: 24px;
 
-  &.aspected {
-    --btn-padding-x: 5px;
-    --btn-padding-y: 5px;
-    --btn-padding-x: var(--btn-padding-y);
-    width: var(--btn-size);
-    height: var(--btn-size);
-  }
+			@include breakpoint("lg") {
+				font-size: 18px;
+			}
+		}
 
-  &-icon {
-    @include button-icon;
-  }
+		& .btn-name {
+			@include t2;
+			max-width: 80px;
+			text-overflow: ellipsis;
+			overflow: hidden;
+		}
+	}
 
-  &-close {
-    & > i,
-    & > svg {
-      transform: rotate(0deg);
-    }
+	&-account,
+	&-cart,
+	&-favorite {
+		--btn-bg: transparent;
+		--btn-fg: var(--navy);
+		--btn-border: transparent;
+		--btn-bg-hover: transparent;
+		--btn-fg-hover: var(--graphite);
+		--btn-border-hover: transparent;
+		--btn-bg-active: var(--cloud);
+		--btn-fg-active: var(--graphite);
+		--btn-border-active: var(--cloud);
+	}
 
-    &:hover {
-      & > i,
-      & > svg {
-        transform: rotate(180deg);
-      }
-    }
-  }
+	&-catalog {
+		--btn-border: var(--primary-light) !important;
+		--btn-border-hover: var(--primary-light) !important;
+		--btn-border-active: var(--primary-light) !important;
+		box-shadow:
+			0px 1px 21px -8px var(--primary-light),
+			inset 0px 1px 21px -8px var(--primary-light);
+	}
 
-  &-burger {
-    & i,
-    & svg {
-      display: flex;
-    }
-  }
+	&-back {
+		--btn-size: 38px;
+		--btn-padding-x: 0;
+		--btn-padding-y: 0;
+	}
 
-  // use color pallet
-  @each $color, $value in $colors {
-    &-#{$value} {
-      --btn-background-color: var(--#{$value});
-      --btn-color: var(--white);
-      --btn-border-color: var(--#{$value});
+	&[data-share="whatsapp"],
+	&.whatsapp {
+		@include button-color(whatsapp);
+	}
 
-      &:hover,
-      &.hover {
-        --btn-background-color: color-mix(
-          in srgb,
-          var(--#{$value}) 100%,
-          var(--default-body-color) 20%
-        );
-        --btn-border-color: color-mix(
-          in srgb,
-          var(--#{$value}) 100%,
-          var(--default-body-color) 20%
-        );
-        --btn-color: var(--white);
-      }
+	&[data-share="vk"],
+	&.vk {
+		@include button-color(vk);
+	}
 
-      &:focus:active,
-      &.focus,
-      &.active {
-        --btn-background-color: color-mix(
-          in srgb,
-          var(--#{$value}) 100%,
-          var(--default-text-color) 20%
-        );
-        --btn-border-color: color-mix(
-          in srgb,
-          var(--#{$value}) 100%,
-          var(--default-text-color) 20%
-        );
-        --btn-color: var(--white);
-      }
-    }
-  }
+	&[data-share="telegram"],
+	&.tg {
+		@include button-color(telegram);
+	}
+
+	&[data-share="max"],
+	&.max {
+		@include button-color(max);
+		// Gradient is a background-image; `box-shadow: linear-gradient()` is invalid.
+		border-width: 0;
+	}
 }
+
+// Class names already used by uikit.html and production templates.
+// The map is the single source of truth for available button palettes.
+@each $theme in $button-public-themes {
+	.btn-#{$theme} {
+		@include button-color($theme);
+	}
+}
+
+.btn-icon { @include button-icon; }
+.btn-burger > svg, .btn-burger > i { display: flex; }
+.btn-close > :is(svg, i) { transition: transform 0.25s ease; }
+.btn-close:hover > :is(svg, i) { transform: rotate(180deg); }
+.btn-group { position: relative; display: inline-flex; align-items: stretch; }
+.btn-group > .btn:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+.btn-group > .dropdown-toggle-split { border-start-start-radius: 0; border-end-start-radius: 0; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+:where(html.layout-commerce) { --btn-radius: 8px; }

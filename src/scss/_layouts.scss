@@ -1,6 +1,15 @@
 // import's all layouts to the project
 @import "./layouts/footer";
 @import "./layouts/header";
+@import "./layouts/navbar";
 @import "./layouts/menu";
+@import "./layouts/catalog";
 @import "./layouts/modal";
+@import "./layouts/account-menu";
 @import "./layouts/slider";
+
+// Claw site layouts (default); commerce layout opt-in: html.layout-commerce.
+@import "./layouts/claw-header";
+@import "./layouts/claw-footer";
+@import "./layouts/claw-menu";
+@import "./layouts/claw-slider";

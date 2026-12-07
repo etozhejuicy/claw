@@ -1,0 +1,149 @@
+// Claw global design tokens.
+// Theme overrides: ../_config.scss. Component state overrides remain local.
+// Import only through app.scss / _utilities.scss.
+:root {
+  color-scheme: light;
+  // Global palette and legacy color roles.
+  --white: #ffffff;
+  --black: #1d1d1d;
+  --primary: #b52a33;
+  --primary-light: #d66c73;
+  --primary-dark: #8c2027;
+  --primary-hover: #a1252d;
+  --primary-soft: #f9e9ea;
+  --secondary: var(--primary-soft);
+  --light-grey: #ecf0f1;
+  --grey-blue: #bdc3c7;
+  --red: #c13a43;
+  --yellow: #f1c40f;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --cyan: #00bcd4;
+  --green: #2ecc71;
+  --purple: #9b59b6;
+  --error: #b94141;
+  --ice: #f0f4f7;
+  --cloud: var(--primary-soft);
+  --teal: var(--primary);
+  --light-blue: var(--primary-light);
+  --graphite: #484a51;
+  --grey: #6d7178;
+  --marble: #e4ebee;
+  --navy: #001322;
+  --lime: #77ca25;
+  --dark-green: #07790c;
+  --dark-grey: #41454c;
+  --black-light: #303238;
+  --background: #f5f5f5;
+  --transparent: transparent;
+  --theme-color: var(--primary);
+  --primary-alpha-25: color-mix(in srgb, var(--primary) 25%, transparent);
+  --primary-alpha-12-5: color-mix(in srgb, var(--primary) 12.5%, transparent);
+  --default-body-color: var(--white);
+  --default-text-color: var(--black);
+  --default-primary-color: var(--primary);
+  --link-color: var(--primary);
+  --surface: var(--default-body-color);
+  --surface-text: var(--default-text-color);
+  --surface-border: color-mix(in srgb, var(--surface-text) 20%, var(--surface));
+  --black-50: color-mix(in srgb, var(--surface-text) 50%, var(--surface));
+  --black-80: color-mix(in srgb, var(--surface-text) 80%, var(--surface));
+  --color-grey: var(--grey);
+  --hero-image-height: 360px;
+
+  // Typography
+  --font-size: var(--body-font-size);
+
+  --body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --body-font-size: 16px;
+  --body-font-size-sm: 14px;
+
+  --title-font-family: var(--body-font-family);
+
+  // Container and controls
+  --container-width: 1600px;
+
+  --btn-size: 40px;
+  --btn-padding-y: 8px;
+  --btn-padding-x: 24px;
+  --btn-border-width: 1px;
+  --btn-icon-size: calc(var(--body-font-size) + 6px);
+
+  --input-size: 50px;
+  --input-padding-x: 12px;
+  --input-padding-y: 8px;
+
+  --checkbox-size: 16px;
+
+  --menu-link-color: var(--black-light);
+  --menu-dropdown-color: var(--white);
+
+  --slides-gap: 8px;
+  --scrollbar-size: 8px;
+
+  --header-size: 135px;
+  --header-scrolled-size: 89px;
+
+  // Navbar
+  --navbar-height: 62px;
+
+  // Alerts
+  --alert-padding-x: 1rem;
+  --alert-padding-y: 1rem;
+  --alert-font-family: var(--body-font-family);
+  --alert-font-size: var(--body-font-size);
+  --alert-background-color: color-mix(in srgb, var(--surface-text) 8%, var(--surface) 92%);
+  --alert-color: var(--default-text-color);
+  --alert-border-color: color-mix(in srgb, var(--surface-text) 25%, var(--surface) 75%);
+  --alert-border-radius: 1rem;
+
+  // Cards
+  --card-padding-x: 16px;
+  --card-padding-y: 16px;
+
+  // Code and quote blocks
+  --block-margin: 1em;
+  --block-padding: 1em;
+  --code-font-family: "Consolas", "Monaco", "Lucida Console", monospace;
+  --code-after-color: var(--primary);
+
+  // Quote blocks
+  --quote-after-color: var(--primary);
+
+  // Borders and separators
+  --border-style: solid;
+  --border-width: 1px;
+  --border-color: var(--marble);
+
+  // Page layout
+  --layout-gap: 20px;
+
+  // Checkbox SVG shapes (color is applied in the component).
+  --checkbox-checkmark-mask: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18.527 5.46459C19.0549 4.88491 19.9539 4.84176 20.5347 5.36853C21.1153 5.89551 21.1585 6.7931 20.6309 7.3729L11.518 17.3809C10.7513 18.2228 9.41847 18.2032 8.67677 17.3393L3.34224 11.1258C2.83157 10.531 2.90022 9.63508 3.49582 9.1251C4.09161 8.61526 4.98893 8.68379 5.49974 9.27843L10.1367 14.6791L18.527 5.46459Z' fill='black'/%3E%3C/svg%3E%0A");
+  --radio-checkbox-mask: url("data:image/svg+xml,%3Csvg width='14' height='13' viewBox='0 0 14 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.5 0.5H1.75C1.05964 0.5 0.5 1.05964 0.5 1.75V10.5C0.5 11.1904 1.05964 11.75 1.75 11.75H10.5C11.1904 11.75 11.75 11.1904 11.75 10.5V1.75C11.75 1.05964 11.1904 0.5 10.5 0.5Z' fill='black' stroke='black' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+  --radio-checkbox-check: url("data:image/svg+xml,%3Csvg width='14' height='13' viewBox='0 0 14 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4.25 5.5L6.125 7.375L12.375 1.125' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+
+  // Icon assets are maintained separately from design tokens.
+  @include icon-root-tokens;
+
+  @media (max-width: 1199.98px) {
+    --btn-size: 40px;
+    --btn-padding-y: 8px;
+    --btn-padding-x: 16px;
+
+    --header-size: 138px;
+    --header-scrolled-size: 138px;
+
+    --input-size: 40px;
+  }
+
+  @include breakpoint("lg") {
+    --body-font-size: 14px;
+    --body-font-size-sm: 12px;
+  }
+
+  @media (max-width: 575.98px) {
+    --header-size: 138px;
+    --header-scrolled-size: 138px;
+  }
+}

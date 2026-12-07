@@ -1,42 +1,10 @@
-.overflow {
-  @each $overflow, $value in $overflows {
-    &-#{$value} {
-      overflow: $value !important;
-    }
-
-    &-x {
-      &-#{$value} {
-        overflow-x: $value !important;
-      }
-    }
-
-    &-y {
-      &-#{$value} {
-        overflow-y: $value !important;
-      }
-    }
-  }
-
-  @each $breakpoint, $width in $breakpoints {
-    @include break-up($breakpoint) {
-      &-#{$breakpoint} {
-        @each $overflow, $value in $overflows {
-          &-#{$value} {
-            overflow: $value !important;
-          }
-
-          &-x {
-            &-#{$value} {
-              overflow-x: $value !important;
-            }
-          }
-
-          &-y {
-            &-#{$value} {
-              overflow-y: $value !important;
-            }
-          }
-        }
+// Replaces src/scss/utilities/_overflow.scss.
+// Keeps legacy selectors: overflow-hidden, overflow-x-lg-auto, etc.
+@include utility-variants using ($bp) {
+  @each $property, $prefix in $overflow-directions {
+    @each $name, $value in $overflows {
+      .#{$prefix}#{$bp}-#{$name} {
+        #{$property}: $value !important;
       }
     }
   }

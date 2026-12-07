@@ -1,17 +1,14 @@
-$dark-theme: false;
-
-@mixin dark-mode {
-  @if $dark-theme {
-    @include dark-theme;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    @include dark-theme;
-  }
+// Theme configuration. The brand color stays #b52a33 in both modes.
+$dark-theme: false !default;
+@mixin claw-dark-theme {
+  color-scheme: dark;
+  --default-body-color: var(--black);
+  --default-text-color: var(--white);
+  --link-color: var(--primary-light);
+  --surface-border: color-mix(in srgb, var(--surface-text) 24%, var(--surface));
 }
-
-html.dark {
-  @include dark-theme;
+@if $dark-theme { :root:not(.light) { @include claw-dark-theme; } }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) { @include claw-dark-theme; }
 }
-
-@include dark-mode;
+html.dark { @include claw-dark-theme; }

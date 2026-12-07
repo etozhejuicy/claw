@@ -1,3 +1,6 @@
+// Vendor styles
+@import "./vendor/glightbox";
+
 // utilities
 @import "./utilities";
 
@@ -29,8 +32,8 @@ body {
 	flex-direction: column;
 	min-height: 100vh;
 	margin: 0;
-	font-family: $font-family;
-	font-size: $font-size;
+	font-family: var(--body-font-family);
+	font-size: var(--body-font-size);
 	@include paragraph;
 	background-color: var(--default-body-color);
 	color: var(--default-text-color);
@@ -93,3 +96,13 @@ section {
 		}
 	}
 }
+// Donor navbar is opt-in and does not affect Claw pages without the component.
+html.layout-commerce:has(.navbar) body {
+  @include breakpoint("xl") { padding-bottom: var(--navbar-height); }
+}
+html.layout-commerce::before {
+  content: ""; position: fixed; inset: 0; z-index: 5;
+  background-color: rgba(0, 0, 0, 0.5); opacity: 0; visibility: hidden;
+  transition: 0.25s ease-in-out; pointer-events: none;
+}
+html.layout-commerce.mobile-search-active::before { opacity: 1; visibility: visible; }

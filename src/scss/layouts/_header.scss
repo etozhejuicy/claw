@@ -1,92 +1,501 @@
-.header {
-	position: sticky;
-	top: 0;
-	left: 0;
-	z-index: 10;
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-	padding: 20px 0;
-	background-color: transparent;
-	border-bottom: 1px solid color-mix(in srgb, var(--default-text-color) 15%, transparent);
-	transition: 0.25s ease-in-out;
+:where(html.layout-commerce) .header {
+	--header-top-height: 46px;
+	--header-main-height: 88px;
 
-	@include breakpoint("lg") {
-		margin-top: unset;
-		padding: 10px 0;
+	position: relative;
+	z-index: 5;
+	width: 100%;
+	background-color: var(--header-bg);
+	color: var(--header-fg);
+	border-bottom: 1px solid var(--header-divider);
+
+	@include breakpoint("xl") {
+		--header-top-height: 72px;
+		--header-main-height: 66px;
+		// Сохраняем панель над затемнением до завершения закрытия.
+		transition: z-index 0s 0.4s;
 	}
 
-	&.scrolled {
-		padding: 10px 0;
-		background-color: color-mix(in srgb, var(--default-body-color) 85%, transparent);
-		backdrop-filter: blur(4px);
+	@include breakpoint("sm") {
+		--header-top-height: 74px;
+		--header-main-height: 64px;
+	}
+
+	&.menu-is-open {
+		@include breakpoint("xl") {
+			z-index: 6;
+			transition-delay: 0s;
+
+			& .header-logo,
+			& .header-address,
+			& .header-user,
+			& .header-actions,
+			& .header-searching {
+				z-index: 6;
+			}
+		}
+	}
+
+	// Разделитель между навигацией и основной строкой.
+	&::after {
+		content: "";
+		position: absolute;
+		top: var(--header-top-height);
+		left: 0;
+		right: 0;
+		height: 1px;
+		background-color: var(--header-divider);
+		pointer-events: none;
 	}
 
 	&-inner {
-		position: relative;
-		display: flex;
-		flex-direction: row;
+		display: grid;
+		grid-template-columns: 184px 174px minmax(0, 1fr) max-content;
+		grid-template-rows: var(--header-top-height) var(--header-main-height);
+		grid-template-areas:
+			"address address menu menu"
+			"logo searching searching user";
+		column-gap: 24px;
 		align-items: center;
-		gap: 40px;
-		height: 50px;
-
-		@include breakpoint("xxxl") {
-			gap: 30px;
-		}
-
-		@include breakpoint("xxl") {
-			gap: 20px;
-		}
+		min-width: 0;
 
 		@include breakpoint("xl") {
-			gap: 10px;
+			grid-template-columns: 52px minmax(0, 1fr) auto;
+			grid-template-areas:
+				"actions logo user"
+				"searching searching searching";
+			column-gap: 8px;
+		}
+
+		@include breakpoint("sm") {
+			grid-template-columns: 48px minmax(0, 1fr) auto;
+			column-gap: 4px;
 		}
 	}
 
 	&-logo {
-		position: relative;
-		z-index: 1;
+		grid-area: logo;
 		display: flex;
 		align-items: center;
-		justify-content: center;
-		width: 50px;
-		height: 50px;
-		flex: 0 0 50px;
-		transition: 0.25s ease-in-out;
-		transform-origin: center;
-		transform: rotate(0deg);
+		width: 184px;
+		height: 49px;
+		min-width: 0;
 
-		&>* {
-			width: 100%;
-			height: 100%;
-			object-fit: contain;
-			object-position: center;
+		@include breakpoint("xl") {
+			justify-content: center;
+			width: 176px;
+			height: 46px;
+			margin: 0 auto;
 		}
 
-		&:hover {
-			transform: rotate(35deg);
+		// Узкие экраны: логотип по центру всей шапки.
+		@include breakpoint("sm") {
+			grid-area: unset;
+			position: absolute;
+			top: calc(var(--header-top-height) / 2);
+			left: 50%;
+			width: min(184px, 42vw);
+			transform: translate(-50%, -50%);
+		}
+
+		@include custom-breakpoint(360px) {
+			width: 36vw;
+		}
+
+		& img {
+			display: block;
+			max-width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	&-address {
+		position: relative;
+		grid-area: address;
+		display: inline;
+		gap: 8px;
+		min-width: 0;
+		white-space: nowrap;
+		font-size: 14px;
+
+		@include custom-break-interval(1200px, 1280px) {
+			width: min(100%, 18vw);
+			text-overflow: ellipsis;
+			overflow: hidden;
+		}
+
+		@include breakpoint("xl") {
+			display: none;
+		}
+
+		&::before {
+			content: "•";
+			color: var(--lime);
+		}
+
+		& a {
+			color: inherit;
+		}
+	}
+
+	& .menu {
+		grid-area: menu;
+		min-width: 0;
+		justify-content: flex-end;
+
+		@include breakpoint("xl") {
+			justify-content: flex-start;
+		}
+	}
+
+	&-contacts {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		flex: 0 0 auto;
+		margin-left: auto;
+
+		@include breakpoint("xl") {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 16px;
+			margin-top: auto;
+			margin-left: 0;
+			width: 100%;
+		}
+	}
+
+	&-phone {
+		white-space: nowrap;
+	}
+
+	&-email,
+	&-hours,
+	&-social {
+		display: none;
+
+		@include breakpoint("xl") {
+			display: flex;
+		}
+	}
+
+	&-social {
+		@include breakpoint("xl") {
+			gap: 8px;
+		}
+	}
+
+	&-searching {
+		grid-area: searching;
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		min-width: 0;
+
+		@include break-up("xl") {
+			margin-left: 16px;
+		}
+
+		@include breakpoint("xl") {
+			gap: 8px;
+		}
+
+		& :is(.btn-catalog, .header-overlay-back) {
+			--btn-padding-x: 12px;
+			--btn-bg: var(--header-control-bg);
+			--btn-fg: var(--header-control-fg);
+			--btn-border: var(--header-control-border) !important;
+			--btn-bg-hover: var(--header-control-hover-bg);
+			--btn-fg-hover: var(--header-accent);
+			--btn-border-hover: var(--header-control-border) !important;
+			--btn-bg-active: var(--header-control-hover-bg);
+			--btn-fg-active: var(--header-accent);
+			--btn-border-active: var(--header-control-border) !important;
+			--btn-ring-focus: var(--header-accent);
+			flex: 0 0 auto;
+			box-shadow: var(--header-catalog-shadow);
+		}
+
+		& .btn-catalog {
+			min-width: 184px;
+
+			@include breakpoint("sm") {
+				--btn-size: 42px;
+				--btn-padding-x: 12px;
+				gap: 16px;
+				min-width: 130px;
+			}
+		}
+
+		& .header-overlay-back {
+			--btn-padding-x: 0;
+		}
+	}
+
+	&-overlay-back {
+		display: none;
+		--btn-size: 42px;
+		width: 42px;
+	}
+
+	&-search-bar {
+		display: contents;
+	}
+
+	&-search {
+		flex: 1 1 0%;
+		min-width: 0;
+
+		&.form-field {
+			&::before {
+				content: "";
+				display: inline-block;
+				width: 1em; height: 1em; background-color: currentColor;
+    -webkit-mask: var(--icon-search-mask) center / contain no-repeat;
+    mask: var(--icon-search-mask) center / contain no-repeat;
+				font-style: normal;
+				font-weight: normal;
+				line-height: 1;
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+				color: var(--header-fg);
+			}
+
+			@include break-up("md") {
+				&::after {
+					content: "Например, уплотнение 50-60-10";
+					display: inline-block;
+					font-style: normal;
+					font-weight: normal;
+					line-height: 1;
+					color: currentColor;
+					-webkit-font-smoothing: antialiased;
+					-moz-osx-font-smoothing: grayscale;
+				}
+
+				&:has(input:focus, input:not(:placeholder-shown)) {
+					&::after {
+						opacity: 0;
+					}
+				}
+			}
+		}
+
+		&>input {
+			width: 100%;
+			min-width: 0;
+			color: var(--header-fg);
+			background-color: var(--header-control-bg);
+			border: 0;
+			border-bottom: 1px solid var(--header-control-border);
+			border-radius: var(--header-search-radius);
+
+			&:focus,
+			&:not(:placeholder-shown) {
+				color: var(--header-fg);
+			}
+
+			&::placeholder {
+				color: var(--header-placeholder);
+			}
+
+			&:focus {
+				background-color: var(--header-control-hover-bg);
+			}
+		}
+	}
+
+	&-user {
+		grid-area: user;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 8px;
+		min-width: 0;
+
+		@include breakpoint("sm") {
+			gap: 4px;
+		}
+
+		& .btn {
+			--btn-size: 50px;
+			--btn-bg: transparent;
+			--btn-fg: var(--header-fg);
+			--btn-border: transparent;
+			--btn-bg-hover: transparent;
+			--btn-fg-hover: var(--header-accent);
+			--btn-border-hover: transparent;
+			--btn-bg-active: transparent;
+			--btn-fg-active: var(--header-accent);
+			--btn-border-active: transparent;
+			--btn-ring-focus: var(--header-accent);
+
+			@include button-aspected;
+
+			@include breakpoint("xl") {
+				--btn-size: 48px;
+			}
+
+			@include breakpoint("sm") {
+				--btn-size: 42px;
+			}
+		}
+
+		& .counter-items {
+			@include breakpoint("xl") {
+				top: -4px;
+			}
+		}
+
+		& .header-favorite:not(:first-child),
+		& .header-account {
+			@include breakpoint("xl") {
+				display: none;
+			}
 		}
 	}
 
 	&-actions {
-		@include breakpoint("xxxl") {
-			margin-left: 0;
-		}
+		grid-area: actions;
+		display: none;
+		align-items: center;
 
-		@include breakpoint("lg") {
-			width: 100%;
+		@include breakpoint("xl") {
+			display: flex;
 		}
 	}
 
 	& .btn-burger {
-		flex: 0 0 var(--btn-size);
+		--btn-fg: var(--header-fg);
+		--btn-bg: transparent;
+		--btn-border: transparent;
+		--btn-bg-hover: transparent;
+		--btn-fg-hover: var(--header-accent);
+		--btn-border-hover: transparent;
+		--btn-bg-active: transparent;
+		--btn-fg-active: var(--header-accent);
+		--btn-border-active: transparent;
+		--btn-ring-focus: var(--header-accent);
+		display: none;
 
-		@include break-up("lg") {
+		@include breakpoint("xl") {
+			display: flex;
+			padding: 4px;
+			font-size: 20px;
+		}
+	}
+
+	& .btn-catalog .icon-burger {
+		color: var(--header-accent);
+	}
+
+	&.scrolled {
+		position: sticky;
+		top: 0;
+		left: 0;
+		box-shadow: -8px 0 32px var(--header-divider);
+
+		// @include break-up("xl") {
+		&::after {
 			display: none;
 		}
 
-		@include breakpoint("lg") {
-			margin-left: auto;
+		& .header-inner {
+			--header-top-height: 0;
 		}
+
+		& .header-address,
+		& .menu {
+			display: none;
+		}
+
+		@include breakpoint("xl") {
+
+			& .header-logo,
+			& .header-user,
+			& .header-actions {
+				display: none;
+			}
+		}
+
+		// }
+	}
+
+	&.menu-is-open {
+		& .header {
+
+			&-logo,
+			&-searching,
+			&-user {
+				z-index: 7;
+			}
+		}
+	}
+
+	@include dark-header-elements;
+	// @include light-header-elements;
+
+	// body.is-main-page &,
+	// &.is-dark-header {
+	// 	@include dark-header-elements;
+	// }
+}
+
+// Компактная строка остаётся над активным каталогом или поиском.
+@include breakpoint("xl") {
+	html.layout-commerce:is(.search-is-open) {
+		& .header-searching {
+			gap: 0;
+		}
+	}
+
+	html.layout-commerce:is(.mobile-search-active, .catalog-is-open) {
+		& .header-searching .btn-catalog {
+			display: none;
+		}
+
+		& .header-searching .header-overlay-back {
+			display: inline-flex;
+		}
+
+		& .header {
+			z-index: 30;
+		}
+
+		& .header-logo,
+		& .header-user,
+		& .header-actions {
+			visibility: hidden;
+		}
+
+		& .header-searching {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 31;
+			height: var(--header-main-height);
+			padding: 0 16px;
+			background-color: var(--header-bg);
+
+			@include breakpoint("sm") {
+				padding: 0 8px;
+			}
+		}
+
+	}
+
+	html.layout-commerce:is(.mobile-search-active, .catalog-is-open) .navbar {
+		display: none;
+	}
+
+	html.layout-commerce:is(.mobile-search-active, .catalog-is-open):has(.navbar) body {
+		padding-bottom: 0;
+	}
+
+	html.layout-commerce.mobile-search-active::before {
+		opacity: 1;
+		visibility: visible;
 	}
 }

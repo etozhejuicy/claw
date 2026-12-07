@@ -1,6 +1,5 @@
 ul,
 ol {
-	margin-bottom: 1em;
 	padding-left: 20px;
 
 	& li {
@@ -12,9 +11,13 @@ ol {
 		}
 	}
 
-	&>li {
+	& > li {
 		&::marker {
-			color: $primary;
+			color: var(--theme-color);
 		}
+	}
+
+	&:not([class]) {
+		margin: 1em 0;
 	}
 }

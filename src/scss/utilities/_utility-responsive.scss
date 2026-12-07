@@ -1,0 +1,14 @@
+// Reuses the project's existing $breakpoints and breakpoint() mixin.
+// Passes the selector infix to the caller's @content block.
+// This project uses max-width breakpoints (desktop-first).
+@mixin utility-variants {
+  @content("");
+
+  @each $name, $width in $breakpoints {
+    @if $name != "xs" {
+      @include breakpoint($name) {
+        @content("-#{$name}");
+      }
+    }
+  }
+}

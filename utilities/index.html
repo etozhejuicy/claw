@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <!-- favicon -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- TD -->
+    <title>Утилиты — Клешня — CSS-фреймворк</title>
+    <meta name="description"
+        content="Готовые классы для адаптивной вёрстки без написания дополнительных SCSS-правил." />
+
+    <!-- styles -->
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+
+                <!-- Навигация в шапке -->
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li>
+                            <a href="/install/index.html">
+                                Установка
+                            </a>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю">
+                                <i>▼</i>
+                            </label>
+                            <!-- Здесь добавить иконку chevron-down -->
+                            <ul>
+                                <li>
+                                    <a href="/components/alerts.html">Алерты</a>
+                                </li>
+                                <li>
+                                    <a href="/components/buttons.html">Кнопки</a>
+                                </li>
+                                <li>
+                                    <a href="/components/cards.html">Карточки</a>
+                                </li>
+                                <li>
+                                    <a href="/components/checkboxes.html">Чекбоксы и радио</a>
+                                </li>
+                                <li>
+                                    <a href="/components/dropdowns.html">Выпадающие списки</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="/utilities/index.html" aria-current="page">
+                                Утилиты
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/about/index.html">
+                                О нас
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Контакты в шапке -->
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected"
+                            title="Разработка Клешни в Github" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-github"></use>
+                            </svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
+                            title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-telegram"></use>
+                            </svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
+                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-vk"></use>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Дополнительные кнопки -->
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <!-- Кнопка вызова меню -->
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- main -->
+    <main>
+     <section>
+      <div class="container">
+       <div class="layout layout-left">
+        <aside>
+         <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+          <p class="fw-bold">
+           Содержание
+          </p>
+          <ul>
+           <li>
+            <a aria-current="page" href="./index.html">
+             Утилиты
+            </a>
+           </li>
+           <li>
+            <a href="./api.html">
+             API
+            </a>
+           </li>
+           <li>
+            <a href="#spacing">
+             Отступы
+            </a>
+           </li>
+           <li>
+            <a href="#flex">
+             Flexbox
+            </a>
+           </li>
+           <li>
+            <a href="#grid">
+             CSS Grid
+            </a>
+           </li>
+           <li>
+            <a href="#sizes">
+             Размеры
+            </a>
+           </li>
+           <li>
+            <a href="#appearance">
+             Границы и оформление
+            </a>
+           </li>
+           <li>
+            <a href="#visibility">
+             Отображение
+            </a>
+           </li>
+           <li>
+            <a href="#palette">
+             Палитра
+            </a>
+           </li>
+          </ul>
+         </nav>
+        </aside>
+        <div class="content">
+         <h1>
+          Утилиты
+         </h1>
+         <p class="t1">
+          Готовые классы для адаптивной вёрстки без написания дополнительных SCSS-правил.
+         </p>
+         <article class="mb-40" id="spacing">
+          <h2>
+           Отступы
+           <a aria-label="Ссылка на раздел" href="#spacing">
+            #
+           </a>
+          </h2>
+          <p>
+           Утилиты m и p управляют внешними и внутренними отступами. Числа обозначают пиксели. Для отрицательного margin доступен префикс n.
+          </p>
+          <div class="card p-24">
+           <div class="bg-primary text-white radius-8 p-16 mb-16">
+            p-16, mb-16
+           </div>
+           <div class="bg-primary-soft text-black radius-8 p-8">
+            p-8
+           </div>
+          </div>
+          <div class="code-block" data-code-block="">
+           <pre><code>&lt;div class="card p-24"&gt;
+    &lt;div class="bg-primary text-white radius-8 p-16 mb-16"&gt;p-16, mb-16&lt;/div&gt;
+    &lt;div class="bg-primary-soft text-black radius-8 p-8"&gt;p-8&lt;/div&gt;
+    &lt;/div&gt;</code></pre>
+          </div>
+         </article>
+         <article class="mb-40" id="flex">
+          <h2>
+           Flexbox
+           <a aria-label="Ссылка на раздел" href="#flex">
+            #
+           </a>
+          </h2>
+          <p>
+           Используйте d-flex для включения Flexbox и классы выравнивания для управления элементами.
+          </p>
+          <div class="card d-flex flex-row flex-sm-column align-items-center justify-content-between gap-16">
+           <div class="bg-primary text-white radius-8 p-16">
+            Первый
+           </div>
+           <div class="bg-primary text-white radius-8 p-16">
+            Второй
+           </div>
+           <div class="bg-primary text-white radius-8 p-16">
+            Третий
+           </div>
+          </div>
+          <div class="code-block" data-code-block="">
+           <pre><code>&lt;div class="card d-flex flex-row flex-sm-column align-items-center justify-content-between gap-16"&gt;
+    &lt;div class="bg-primary text-white radius-8 p-16"&gt;Первый&lt;/div&gt;
+    &lt;div class="bg-primary text-white radius-8 p-16"&gt;Второй&lt;/div&gt;
+    &lt;div class="bg-primary text-white radius-8 p-16"&gt;Третий&lt;/div&gt;
+    &lt;/div&gt;</code></pre>
+          </div>
+         </article>
+         <article class="mb-40" id="grid">
+          <h2>
+           CSS Grid
+           <a aria-label="Ссылка на раздел" href="#grid">
+            #
+           </a>
+          </h2>
+          <p>
+           Сетка поддерживает до 12 колонок. Уменьшите количество колонок на узких экранах.
+          </p>
+          <div class="grid grid-cols-3 grid-lg-cols-2 grid-sm-cols-1 gap-16">
+           <div class="card">
+            01
+           </div>
+           <div class="card">
+            02
+           </div>
+           <div class="card">
+            03
+           </div>
+          </div>
+          <div class="code-block" data-code-block="">
+           <pre><code>&lt;div class="grid grid-cols-3 grid-lg-cols-2 grid-sm-cols-1 gap-16"&gt;
+    &lt;div class="card"&gt;01&lt;/div&gt;
+    &lt;div class="card"&gt;02&lt;/div&gt;
+    &lt;div class="card"&gt;03&lt;/div&gt;
+    &lt;/div&gt;</code></pre>
+          </div>
+         </article>
+         <article class="mb-40" id="sizes">
+          <h2>
+           Размеры
+           <a aria-label="Ссылка на раздел" href="#sizes">
+            #
+           </a>
+          </h2>
+          <p>
+           Утилиты ширины и высоты используют проценты. Для центрирования блока используйте mx-auto.
+          </p>
+          <div class="card">
+           <div class="bg-primary text-white w-50 w-sm-100 mx-auto p-12 radius-8 text-center">
+            50% / 100% на мобильном
+           </div>
+          </div>
+          <div class="code-block" data-code-block="">
+           <pre><code>&lt;div class="card"&gt;
+    &lt;div class="bg-primary text-white w-50 w-sm-100 mx-auto p-12 radius-8 text-center"&gt;50% / 100% на мобильном&lt;/div&gt;
+    &lt;/div&gt;</code></pre>
+          </div>
+         </article>
+         <article class="mb-40" id="appearance">
+          <h2>
+           Границы и оформление
+           <a aria-label="Ссылка на раздел" href="#appearance">
+            #
+           </a>
+          </h2>
+          <p>
+           Комбинируйте границы, скругления и тень. Цветовые классы используют root-палитру.
+          </p>
+          <div class="border border-primary border-2 radius-16 shadow p-24">
+           <span class="fw-bold text-primary">
+            border-primary / radius-16 / shadow
+           </span>
+          </div>
+          <div class="code-block" data-code-block="">
+           <pre><code>&lt;div class="border border-primary border-2 radius-16 shadow p-24"&gt;
+    &lt;span class="fw-bold text-primary"&gt;border-primary / radius-16 / shadow&lt;/span&gt;
+    &lt;/div&gt;</code></pre>
+          </div>
+         </article>
+         <article class="mb-40" id="visibility">
+          <h2>
+           Отображение
+           <a aria-label="Ссылка на раздел" href="#visibility">
+            #
+           </a>
+          </h2>
+          <p>
+           Адаптивные классы отображения позволяют переключать видимость элементов.
+          </p>
+          <div class="card">
+           <p class="d-sm-none mb-0">
+            Видно на экранах от 576px.
+           </p>
+           <p class="d-none d-sm-block mb-0">
+            Видно на экранах меньше 576px.
+           </p>
+          </div>
+          <div class="code-block" data-code-block="">
+           <pre><code>&lt;div class="card"&gt;
+    &lt;p class="d-sm-none mb-0"&gt;Видно на экранах от 576px.&lt;/p&gt;
+    &lt;p class="d-none d-sm-block mb-0"&gt;Видно на экранах меньше 576px.&lt;/p&gt;
+    &lt;/div&gt;</code></pre>
+          </div>
+         </article>
+         <article class="mb-40" id="palette">
+          <h2>
+           Палитра
+           <a aria-label="Ссылка на раздел" href="#palette">
+            #
+           </a>
+          </h2>
+          <p>
+           Все цветовые классы используют токены из
+           <code>
+            _root.scss
+           </code>
+           . Основной цвет —
+           <code>
+            #b52a33
+           </code>
+           .
+          </p>
+          <div class="grid grid-cols-4 grid-lg-cols-3 grid-sm-cols-2 gap-12">
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-white border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             white
+            </p>
+            <code class="small">
+             bg-white
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-black border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             black
+            </p>
+            <code class="small">
+             bg-black
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-primary border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             primary
+            </p>
+            <code class="small">
+             bg-primary
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-primary-light border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             primary-light
+            </p>
+            <code class="small">
+             bg-primary-light
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-primary-dark border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             primary-dark
+            </p>
+            <code class="small">
+             bg-primary-dark
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-primary-hover border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             primary-hover
+            </p>
+            <code class="small">
+             bg-primary-hover
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-primary-soft border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             primary-soft
+            </p>
+            <code class="small">
+             bg-primary-soft
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-secondary border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             secondary
+            </p>
+            <code class="small">
+             bg-secondary
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-light-grey border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             light-grey
+            </p>
+            <code class="small">
+             bg-light-grey
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-grey-blue border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             grey-blue
+            </p>
+            <code class="small">
+             bg-grey-blue
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-red border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             red
+            </p>
+            <code class="small">
+             bg-red
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-yellow border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             yellow
+            </p>
+            <code class="small">
+             bg-yellow
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-orange border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             orange
+            </p>
+            <code class="small">
+             bg-orange
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-blue border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             blue
+            </p>
+            <code class="small">
+             bg-blue
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-cyan border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             cyan
+            </p>
+            <code class="small">
+             bg-cyan
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-green border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             green
+            </p>
+            <code class="small">
+             bg-green
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-purple border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             purple
+            </p>
+            <code class="small">
+             bg-purple
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-error border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             error
+            </p>
+            <code class="small">
+             bg-error
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-ice border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             ice
+            </p>
+            <code class="small">
+             bg-ice
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-cloud border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             cloud
+            </p>
+            <code class="small">
+             bg-cloud
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-teal border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             teal
+            </p>
+            <code class="small">
+             bg-teal
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-light-blue border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             light-blue
+            </p>
+            <code class="small">
+             bg-light-blue
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-graphite border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             graphite
+            </p>
+            <code class="small">
+             bg-graphite
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-grey border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             grey
+            </p>
+            <code class="small">
+             bg-grey
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-marble border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             marble
+            </p>
+            <code class="small">
+             bg-marble
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-navy border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             navy
+            </p>
+            <code class="small">
+             bg-navy
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-lime border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             lime
+            </p>
+            <code class="small">
+             bg-lime
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-dark-green border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             dark-green
+            </p>
+            <code class="small">
+             bg-dark-green
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-dark-grey border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             dark-grey
+            </p>
+            <code class="small">
+             bg-dark-grey
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-black-light border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             black-light
+            </p>
+            <code class="small">
+             bg-black-light
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-background border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             background
+            </p>
+            <code class="small">
+             bg-background
+            </code>
+           </div>
+           <div class="card p-8">
+            <div aria-hidden="true" class="bg-transparent border border-grey-blue radius-8 p-24">
+            </div>
+            <p class="small mt-8 mb-0">
+             transparent
+            </p>
+            <code class="small">
+             bg-transparent
+            </code>
+           </div>
+          </div>
+          <div class="d-flex flex-wrap gap-12 mt-16">
+           <a class="btn btn-primary" href="./api.html">
+            Полный справочник API
+           </a>
+          </div>
+         </article>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк">
+                        <img src="/logo.svg" alt="logo" />
+                    </a>
+                    <span class="t1-bold">
+                        Клешня
+                    </span>
+                </div>
+
+                <div
+                    class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw Github">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-github"></use>
+                        </svg>
+                        <span>
+                            Claw GitHub
+                        </span>
+                    </a>
+                </div>
+
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
+                        title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-telegram"></use>
+                        </svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
+                        title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-vk"></use>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- copyright -->
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer"
+                        title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- modals -->
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        Обратная связь
+                    </div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-cross"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Если есть вопросы, мы готовы ответить на все. Свяжитесь с нами любым удобным для Вас способом.
+                    </p>
+
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Сообщество в Телеграмм"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-telegram"></use>
+                            </svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected"
+                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-vk"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- scripts -->
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

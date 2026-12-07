@@ -1,3 +1,17 @@
 .badge {
-	@include badge;
+  @include badge;
+
+  &-type,
+  &-country {
+    background-color: var(--ice);
+    color: var(--black);
+
+    & > img {
+      width: var(--body-font-size-sm);
+      height: var(--body-font-size-sm);
+      object-fit: cover;
+      border-radius: 100%;
+      overflow: hidden;
+    }
+  }
 }

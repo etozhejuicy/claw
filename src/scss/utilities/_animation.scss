@@ -11,15 +11,3 @@
 		transform: scale(100%);
 	}
 }
-
-@keyframes fadeIn {
-	to {
-		opacity: 1;
-	}
-}
-
-@keyframes spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
