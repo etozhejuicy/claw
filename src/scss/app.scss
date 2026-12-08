@@ -70,32 +70,6 @@ section {
 	}
 }
 
-.contacts {
-	&-block {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 5px;
-
-		&>a {
-			display: flex;
-			align-items: flex-start;
-			gap: 5px;
-			text-decoration: none !important;
-
-			& i,
-			& svg {
-				align-self: center;
-			}
-
-			&:hover {
-				& span {
-					text-decoration: underline;
-				}
-			}
-		}
-	}
-}
 // Donor navbar is opt-in and does not affect Claw pages without the component.
 html.layout-commerce:has(.navbar) body {
   @include breakpoint("xl") { padding-bottom: var(--navbar-height); }
