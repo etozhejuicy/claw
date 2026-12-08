@@ -7,9 +7,10 @@
 //
 // Tokens: bg, fg, border, ring, bg-size, bg-position, bg-repeat.
 // States: base, hover, active, focus, disabled.
+// Theme names are strings, never Sass color values.
 // Add a named theme here, then put its name in $button-public-themes below.
 $button-themes: (
-  primary: (
+  "primary": (
     base: (
       bg: var(--primary),
       fg: var(--white),
@@ -27,7 +28,7 @@ $button-themes: (
       ring: var(--primary)
     )
   ),
-  green: (
+  "green": (
     base: (
       bg: var(--green),
       fg: var(--black),
@@ -45,7 +46,7 @@ $button-themes: (
       ring: var(--green)
     )
   ),
-  red: (
+  "red": (
     base: (
       bg: var(--red),
       fg: var(--white),
@@ -63,7 +64,7 @@ $button-themes: (
       ring: var(--red)
     )
   ),
-  cyan: (
+  "cyan": (
     base: (
       bg: var(--cyan),
       fg: var(--black),
@@ -81,7 +82,7 @@ $button-themes: (
       ring: var(--cyan)
     )
   ),
-  graphite: (
+  "graphite": (
     base: (
       bg: var(--graphite),
       fg: var(--white),
@@ -99,7 +100,7 @@ $button-themes: (
       ring: var(--graphite)
     )
   ),
-  navy: (
+  "navy": (
     base: (
       bg: var(--navy),
       fg: var(--white),
@@ -117,7 +118,7 @@ $button-themes: (
       ring: var(--navy)
     )
   ),
-  white: (
+  "white": (
     base: (
       bg: var(--white),
       fg: var(--black),
@@ -135,7 +136,7 @@ $button-themes: (
       ring: var(--primary)
     )
   ),
-  ice: (
+  "ice": (
     base: (
       bg: var(--ice),
       fg: var(--black),
@@ -155,7 +156,7 @@ $button-themes: (
       ring: var(--primary)
     )
   ),
-  outline: (
+  "outline": (
     base: (
       bg: transparent,
       fg: var(--primary),
@@ -172,7 +173,7 @@ $button-themes: (
       ring: var(--primary)
     )
   ),
-  outline-cyan: (
+  "outline-cyan": (
     base: (
       bg: transparent,
       fg: var(--cyan),
@@ -190,7 +191,7 @@ $button-themes: (
       ring: var(--cyan)
     )
   ),
-  outline-red: (
+  "outline-red": (
     base: (
       bg: transparent,
       fg: var(--red),
@@ -208,7 +209,7 @@ $button-themes: (
       ring: var(--red)
     )
   ),
-  outline-graphite: (
+  "outline-graphite": (
     base: (
       bg: transparent,
       fg: var(--graphite),
@@ -228,7 +229,7 @@ $button-themes: (
   ),
 
   // Social buttons (existing `.vk`, `.tg` and data-share selectors).
-  vk: (
+  "vk": (
       base: (
         bg: #0077ff,
         fg: var(--white),
@@ -244,7 +245,7 @@ $button-themes: (
         ring: #0077ff
       )
     ),
-  whatsapp: (
+  "whatsapp": (
     base: (
       bg: #25d366,
       fg: var(--white),
@@ -260,7 +261,7 @@ $button-themes: (
       ring: #25d366
     )
   ),
-  telegram: (
+  "telegram": (
     base: (
       bg: #26a5e4,
       fg: var(--white),
@@ -276,7 +277,7 @@ $button-themes: (
       ring: #26a5e4
     )
   ),
-  max: (
+  "max": (
     base: (
       bg: linear-gradient(
           90deg,
@@ -308,7 +309,7 @@ $button-themes: (
   ),
 
   // Internal component themes: reused by pagination and toast notifications.
-  pagination-dot: (
+  "pagination-dot": (
       base: (
         bg: transparent,
         fg: transparent,
@@ -325,7 +326,7 @@ $button-themes: (
         border: var(--primary)
       )
     ),
-  pagination-active: (
+  "pagination-active": (
     base: (
       bg: var(--primary),
       fg: var(--white),
@@ -342,7 +343,7 @@ $button-themes: (
       border: var(--primary)
     )
   ),
-  navigation: (
+  "navigation": (
     base: (
       bg: transparent,
       fg: var(--primary),
@@ -359,7 +360,7 @@ $button-themes: (
       border: var(--primary)
     )
   ),
-  notify-success: (
+  "notify-success": (
     base: (
       bg: var(--lime),
       fg: var(--white),
@@ -369,7 +370,7 @@ $button-themes: (
       ring: var(--lime)
     )
   ),
-  notify-error: (
+  "notify-error": (
     base: (
       bg: var(--error),
       fg: var(--white),
@@ -383,29 +384,29 @@ $button-themes: (
 
 // Only public themes produce `.btn-*` selectors automatically.
 $button-public-themes: (
-  primary,
-  cyan,
-  graphite,
-  navy,
-  white,
-  red,
-  ice,
-  outline,
-  outline-cyan,
-  outline-graphite,
-  outline-red
+  "primary",
+  "cyan",
+  "graphite",
+  "navy",
+  "white",
+  "red",
+  "ice",
+  "outline",
+  "outline-cyan",
+  "outline-graphite",
+  "outline-red"
 );
 
 // Framework neutral button and additional public Claw colors.
 $button-themes: map.merge($button-themes, (
-  neutral: (
+  "neutral": (
     base: (bg: var(--surface), fg: var(--surface-text), border: var(--surface-border)),
     hover: (bg: color-mix(in srgb, var(--surface) 90%, var(--surface-text))),
     active: (bg: color-mix(in srgb, var(--surface) 80%, var(--surface-text))),
     focus: (ring: var(--primary))
   )
 ));
-@each $name, $foreground in (black: white, blue: black, yellow: black, orange: black, purple: white, light-grey: black, grey-blue: black, primary-dark: white, primary-hover: white, primary-light: black, primary-soft: black, secondary: black, error: white, lime: black, dark-green: white, grey: white, marble: black, cloud: black, teal: white, transparent: black) {
+@each $name, $foreground in ("black": "white", "blue": "black", "yellow": "black", "orange": "black", "purple": "white", "light-grey": "black", "grey-blue": "black", "primary-dark": "white", "primary-hover": "white", "primary-light": "black", "primary-soft": "black", "secondary": "black", "error": "white", "lime": "black", "dark-green": "white", "grey": "white", "marble": "black", "cloud": "black", "teal": "white", "transparent": "black") {
   $color: var(--#{$name});
   $button-themes: map.merge($button-themes, ($name: (
     base: (bg: $color, fg: var(--#{$foreground}), border: $color),
@@ -415,4 +416,4 @@ $button-themes: map.merge($button-themes, (
   )));
   $button-public-themes: append($button-public-themes, $name);
 }
-$button-public-themes: append($button-public-themes, green);
+$button-public-themes: append($button-public-themes, "green");

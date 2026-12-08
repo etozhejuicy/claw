@@ -376,12 +376,26 @@
 }
 
 // Named Sass theme OR an inline state map; emits ONLY CSS custom properties.
-// @include button-color(green);
+// @include button-color("green");
 // @include button-color((base: (bg: red, fg: white), hover: (bg: maroon)));
-@mixin button-color($theme: primary) {
+@mixin button-color($theme: "primary") {
   $states: $theme;
 
   @if meta.type-of($theme) != "map" {
+    // Preserve legacy calls with unquoted CSS color names. The registry
+    // uses canonical string keys so selector/token names stay stable.
+    @if meta.type-of($theme) == "color" {
+      $legacy-names: (
+        cyan: "cyan", grey: "grey", green: "green", red: "red",
+        navy: "navy", white: "white", black: "black", blue: "blue",
+        yellow: "yellow", orange: "orange", purple: "purple",
+        lime: "lime", teal: "teal", transparent: "transparent"
+      );
+      @if map.has-key($legacy-names, $theme) {
+        $theme: map.get($legacy-names, $theme);
+      }
+    }
+
     @if not map.has-key($button-themes, $theme) {
       @error "Unknown button theme: #{$theme}";
     }
@@ -584,7 +598,7 @@
   --btn-border: transparent;
   --btn-border-hover: transparent;
   --btn-border-active: transparent;
-  --btn-fg: var(initial, currentColor);
+  --btn-fg: currentColor;
   --btn-size: 0;
   --btn-padding-x: 0;
   --btn-padding-y: 0;
