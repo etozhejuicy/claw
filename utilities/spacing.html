@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Отступы — Клешня (Claw)</title>
+    <meta name="description" content="Полная документация по утилитам отступов Claw: margin (m-*), padding (p-*), направления, отрицательные значения и адаптивные модификаторы.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html" aria-current="true">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="./index.html">Утилиты</a></li>
+                                <li><a href="./api.html">API</a></li>
+                                <li><a aria-current="page" href="./spacing.html">Отступы</a></li>
+                                <li><a href="./flex.html">Flexbox</a></li>
+                                <li><a href="./borders.html">Границы</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Отступы</h1>
+                        <p class="t1">
+                            Утилиты margin и padding покрывают все направления: общая величина (m/p),
+                            горизонталь/вертикаль (mx/px, my/py), каждая сторона отдельно (mt/p, mr/p, mb/p, ml/p).
+                            Все значения основаны на 4px-сетке.
+                        </p>
+
+                        <article class="mb-40" id="margin">
+                            <h2>Margin <a aria-label="Ссылка на раздел" href="#margin">#</a></h2>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr>
+                                        <th>Класс</th>
+                                        <th>CSS</th>
+                                        <th>Описание</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>m-{n}</code></td><td><code>margin: {n}px !important</code></td><td>Внешний отступ со всех сторон</td></tr>
+                                    <tr><td><code>mx-{n}</code></td><td><code>margin-left/right: {n}px !important</code></td><td>Горизонтальный отступ</td></tr>
+                                    <tr><td><code>my-{n}</code></td><td><code>margin-top/bottom: {n}px !important</code></td><td>Вертикальный отступ</td></tr>
+                                    <tr><td><code>mt-{n}</code></td><td><code>margin-top: {n}px !important</code></td><td>Сверху</td></tr>
+                                    <tr><td><code>mr-{n}</code></td><td><code>margin-right: {n}px !important</code></td><td>Справа</td></tr>
+                                    <tr><td><code>mb-{n}</code></td><td><code>margin-bottom: {n}px !important</code></td><td>Снизу</td></tr>
+                                    <tr><td><code>ml-{n}</code></td><td><code>margin-left: {n}px !important</code></td><td>Слева</td></tr>
+                                    <tr><td><code>mx-auto</code></td><td><code>margin-left: auto; margin-right: auto</code></td><td>Центрирование блока</td></tr>
+                                </tbody>
+                            </table>
+
+                            <h3>Отрицательный margin</h3>
+                            <p>
+                                Для отрицательных значений margin доступен префикс <code>n</code>:
+                            </p>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Класс</th><th>CSS</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>m-n{v}</code></td><td><code>margin: -{v}px !important</code></td></tr>
+                                    <tr><td><code>mt-n{v}</code></td><td><code>margin-top: -{v}px !important</code></td></tr>
+                                    <tr><td><code>mr-n{v}</code></td><td><code>margin-right: -{v}px !important</code></td></tr>
+                                    <tr><td><code>mb-n{v}</code></td><td><code>margin-bottom: -{v}px !important</code></td></tr>
+                                    <tr><td><code>ml-n{v}</code></td><td><code>margin-left: -{v}px !important</code></td></tr>
+                                </tbody>
+                            </table>
+                            <p>Доступные значения отрицательного margin: 4, 8, 16, 24, 32.</p>
+
+                            <h3>Пример</h3>
+                            <div class="card p-24">
+                                <div class="bg-primary-soft p-16 mb-16">
+                                    <div class="bg-primary text-white p-16">mt-16, mb-16, p-16</div>
+                                </div>
+                                <div class="d-flex justify-content-center">
+                                    <div class="bg-cyan text-white p-12 mx-auto" style="width: 200px;">mx-auto</div>
+                                </div>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="card p-24"&gt;
+    &lt;div class="bg-primary-soft p-16 mb-16"&gt;
+        &lt;div class="bg-primary text-white p-16"&gt;p-16, mb-16&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="d-flex justify-content-center"&gt;
+        &lt;div class="bg-cyan text-white p-12 mx-auto"&gt;mx-auto&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="padding">
+                            <h2>Padding <a aria-label="Ссылка на раздел" href="#padding">#</a></h2>
+                            <p>
+                                Синтаксис идентичен margin, но управляет внутренними отступами:
+                            </p>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr>
+                                        <th>Класс</th>
+                                        <th>CSS</th>
+                                        <th>Описание</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>p-{n}</code></td><td><code>padding: {n}px !important</code></td><td>Со всех сторон</td></tr>
+                                    <tr><td><code>px-{n}</code></td><td><code>padding-left/right: {n}px !important</code></td><td>Горизонтальный</td></tr>
+                                    <tr><td><code>py-{n}</code></td><td><code>padding-top/bottom: {n}px !important</code></td><td>Вертикальный</td></tr>
+                                    <tr><td><code>pt-{n}</code></td><td><code>padding-top: {n}px !important</code></td><td>Сверху</td></tr>
+                                    <tr><td><code>pr-{n}</code></td><td><code>padding-right: {n}px !important</code></td><td>Справа</td></tr>
+                                    <tr><td><code>pb-{n}</code></td><td><code>padding-bottom: {n}px !important</code></td><td>Снизу</td></tr>
+                                    <tr><td><code>pl-{n}</code></td><td><code>padding-left: {n}px !important</code></td><td>Слева</td></tr>
+                                </tbody>
+                            </table>
+                            <p>
+                                Отрицательный padding не поддерживается.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="values">
+                            <h2>Доступные значения <a aria-label="Ссылка на раздел" href="#values">#</a></h2>
+                            <p>
+                                SCSS-карта <code>$steps</code> содержит 5 фиксированных значений (auto, 0, 10, 25, 30)
+                                и 25 шагов по 4px. Всего — более 30 значений.
+                            </p>
+                            <div class="card p-16 mb-24">
+                                <p class="small mb-16">Фиксированные значения:</p>
+                                <div class="d-flex flex-wrap gap-8 mb-16">
+                                    <code class="bg-light-grey radius-4 px-8 py-4">0</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">4</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">8</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">10</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">12</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">16</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">20</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">24</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">25</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">28</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">30</code>
+                                    <code class="bg-light-grey radius-4 px-8 py-4">32</code>
+                                </div>
+                                <p class="small mb-16">Полная 4px-сетка (до 100px):</p>
+                                <div class="d-flex flex-wrap gap-4">
+                                    <code class="bg-light-grey radius-4 px-6 py-2">36</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">40</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">44</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">48</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">52</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">56</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">60</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">64</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">68</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">72</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">76</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">80</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">84</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">88</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">92</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">96</code>
+                                    <code class="bg-light-grey radius-4 px-6 py-2">100</code>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="gap">
+                            <h2>Gap <a aria-label="Ссылка на раздел" href="#gap">#</a></h2>
+                            <p>
+                                Утилиты для управления отступами между элементами в flex/grid:
+                            </p>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Класс</th><th>CSS</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>gap-{n}</code></td><td><code>gap: {n}px; --gap: {n}px</code></td></tr>
+                                    <tr><td><code>gap-x-{n}</code></td><td><code>column-gap: {n}px; --column-gap: {n}px</code></td></tr>
+                                    <tr><td><code>gap-y-{n}</code></td><td><code>row-gap: {n}px; --row-gap: {n}px</code></td></tr>
+                                </tbody>
+                            </table>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="d-flex gap-16"&gt;
+    &lt;div class="bg-primary text-white p-16 radius-8"&gt;1&lt;/div&gt;
+    &lt;div class="bg-primary text-white p-16 radius-8"&gt;2&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="responsive">
+                            <h2>Адаптивные модификаторы <a aria-label="Ссылка на раздел" href="#responsive">#</a></h2>
+                            <p>
+                                Все утилиты отступов поддерживают брейкпоинт-модификаторы: <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>, <code>xxxl</code>.
+                                Вставляется между основным префиксом и значением:
+                            </p>
+                            <table class="table">
+                                <thead>
+                                    <tr><th>Класс</th><th>Описание</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>m-lg-16</code></td><td>max-width: 1000px</td></tr>
+                                    <tr><td><code>px-xl-24</code></td><td>max-width: 1200px</td></tr>
+                                    <tr><td><code>pt-sm-8</code></td><td>max-width: 576px</td></tr>
+                                    <tr><td><code>gap-md-24</code></td><td>max-width: 720px</td></tr>
+                                    <tr><td><code>gap-y-lg-16</code></td><td>max-width: 1000px</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="./flex.html">Flexbox</a>
+                            <a class="btn" href="/utilities/index.html">Все утилиты</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Flexbox — Клешня (Claw)</title>
+    <meta name="description" content="Полная документация по Flexbox утилитам Claw: направления, wrap, grow, align-self, align-items, justify-content с адаптивными модификаторами.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html" aria-current="true">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="./index.html">Утилиты</a></li>
+                                <li><a href="./api.html">API</a></li>
+                                <li><a href="./spacing.html">Отступы</a></li>
+                                <li><a aria-current="page" href="./flex.html">Flexbox</a></li>
+                                <li><a href="./borders.html">Границы</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Flexbox</h1>
+                        <p class="t1">
+                            Включите Flexbox через <code>d-flex</code> и управляйте направлением, обёртыванием,
+                            выравниванием и распределением пространства с помощью утилит.
+                        </p>
+
+                        <article class="mb-40" id="enable">
+                            <h2>Включение <a aria-label="Ссылка на раздел" href="#enable">#</a></h2>
+                            <table class="table mb-24">
+                                <thead><tr><th>Класс</th><th>CSS</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>d-flex</code></td><td><code>display: flex</code></td></tr>
+                                    <tr><td><code>d-inline-flex</code></td><td><code>display: inline-flex</code></td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="direction">
+                            <h2>Направление и wrap <a aria-label="Ссылка на раздел" href="#direction">#</a></h2>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Класс</th><th>CSS</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>flex-row</code></td><td><code>flex-direction: row</code></td></tr>
+                                    <tr><td><code>flex-row-reverse</code></td><td><code>flex-direction: row-reverse</code></td></tr>
+                                    <tr><td><code>flex-column</code></td><td><code>flex-direction: column</code></td></tr>
+                                    <tr><td><code>flex-column-reverse</code></td><td><code>flex-direction: column-reverse</code></td></tr>
+                                    <tr><td><code>flex-wrap</code></td><td><code>flex-wrap: wrap</code></td></tr>
+                                    <tr><td><code>flex-nowrap</code></td><td><code>flex-wrap: nowrap</code></td></tr>
+                                </tbody>
+                            </table>
+
+                            <h3>Пример</h3>
+                            <div class="card p-24 mb-24">
+                                <p class="small mb-12 text-muted">flex-row (по умолчанию)</p>
+                                <div class="d-flex flex-row gap-8 mb-16">
+                                    <div class="bg-primary text-white p-8 radius-8">A</div>
+                                    <div class="bg-primary text-white p-8 radius-8">B</div>
+                                    <div class="bg-primary text-white p-8 radius-8">C</div>
+                                </div>
+                                <p class="small mb-12 text-muted">flex-column</p>
+                                <div class="d-flex flex-column gap-8">
+                                    <div class="bg-primary text-white p-8 radius-8">A</div>
+                                    <div class="bg-primary text-white p-8 radius-8">B</div>
+                                    <div class="bg-primary text-white p-8 radius-8">C</div>
+                                </div>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="d-flex flex-row gap-8"&gt;
+    &lt;div&gt;A&lt;/div&gt;
+    &lt;div&gt;B&lt;/div&gt;
+    &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="d-flex flex-column gap-8"&gt;
+    &lt;div&gt;A&lt;/div&gt;
+    &lt;div&gt;B&lt;/div&gt;
+    &lt;div&gt;C&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="grow">
+                            <h2>Grow <a aria-label="Ссылка на раздел" href="#grow">#</a></h2>
+                            <table class="table mb-24">
+                                <thead><tr><th>Класс</th><th>CSS (flex)</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>flex-0</code></td><td><code>0</code></td></tr>
+                                    <tr><td><code>flex-1</code></td><td><code>1</code></td></tr>
+                                    <tr><td><code>flex-1-auto</code></td><td><code>1 0 auto</code></td></tr>
+                                    <tr><td><code>flex-auto</code></td><td><code>auto</code></td></tr>
+                                    <tr><td><code>flex-fill</code></td><td><code>1 0 0%</code></td></tr>
+                                    <tr><td><code>flex-fit</code></td><td><code>1 1 0%</code></td></tr>
+                                    <tr><td><code>flex-unset</code></td><td><code>unset</code></td></tr>
+                                </tbody>
+                            </table>
+                            <div class="card p-24">
+                                <div class="d-flex gap-8 mb-16">
+                                    <div class="bg-primary text-white p-16 radius-8 flex-1">flex-1</div>
+                                    <div class="bg-primary text-white p-16 radius-8 flex-0">flex-0</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="align">
+                            <h2>Выравнивание <a aria-label="Ссылка на раздел" href="#align">#</a></h2>
+                            <div class="grid grid-cols-2 gap-24 mb-24">
+                                <div>
+                                    <h3>align-items</h3>
+                                    <table class="table">
+                                        <thead><tr><th>Класс</th><th>CSS</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>align-items-start</code></td><td><code>flex-start</code></td></tr>
+                                            <tr><td><code>align-items-end</code></td><td><code>flex-end</code></td></tr>
+                                            <tr><td><code>align-items-center</code></td><td><code>center</code></td></tr>
+                                            <tr><td><code>align-items-baseline</code></td><td><code>baseline</code></td></tr>
+                                            <tr><td><code>align-items-stretch</code></td><td><code>stretch</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h3>align-self</h3>
+                                    <table class="table">
+                                        <thead><tr><th>Класс</th><th>CSS</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>align-self-start</code></td><td><code>flex-start</code></td></tr>
+                                            <tr><td><code>align-self-end</code></td><td><code>flex-end</code></td></tr>
+                                            <tr><td><code>align-self-center</code></td><td><code>center</code></td></tr>
+                                            <tr><td><code>align-self-baseline</code></td><td><code>baseline</code></td></tr>
+                                            <tr><td><code>align-self-stretch</code></td><td><code>stretch</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="card p-24 mb-24">
+                                <div class="d-flex align-items-center gap-16" style="min-height: 100px;">
+                                    <div class="bg-cyan text-white p-16 radius-8">Выровнено по центру</div>
+                                    <div class="bg-primary text-white p-8 radius-8">Невысокий</div>
+                                    <div class="bg-purple text-white p-24 radius-8">Высокий</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="justify">
+                            <h2>justify-content <a aria-label="Ссылка на раздел" href="#justify">#</a></h2>
+                            <table class="table mb-24">
+                                <thead><tr><th>Класс</th><th>CSS</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>justify-content-start</code></td><td><code>flex-start</code></td></tr>
+                                    <tr><td><code>justify-content-center</code></td><td><code>center</code></td></tr>
+                                    <tr><td><code>justify-content-end</code></td><td><code>flex-end</code></td></tr>
+                                    <tr><td><code>justify-content-around</code></td><td><code>space-around</code></td></tr>
+                                    <tr><td><code>justify-content-between</code></td><td><code>space-between</code></td></tr>
+                                    <tr><td><code>justify-content-evenly</code></td><td><code>space-evenly</code></td></tr>
+                                    <tr><td><code>justify-content-stretch</code></td><td><code>stretch</code></td></tr>
+                                </tbody>
+                            </table>
+                            <div class="card p-24">
+                                <div class="d-flex justify-content-between gap-8">
+                                    <div class="bg-primary text-white p-16 radius-8">1</div>
+                                    <div class="bg-primary text-white p-16 radius-8">2</div>
+                                    <div class="bg-primary text-white p-16 radius-8">3</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="responsive">
+                            <h2>Адаптивные модификаторы <a aria-label="Ссылка на раздел" href="#responsive">#</a></h2>
+                            <p>Все flex-утилиты поддерживают брейкпоинт-модификаторы:</p>
+                            <table class="table">
+                                <thead>
+                                    <tr><th>Пример</th><th>Описание</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>flex-sm-column</code></td><td>max-width: 576px</td></tr>
+                                    <tr><td><code>align-items-lg-center</code></td><td>max-width: 1000px</td></tr>
+                                    <tr><td><code>justify-content-xl-end</code></td><td>max-width: 1200px</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="./spacing.html">Отступы</a>
+                            <a class="btn" href="/utilities/index.html">Все утилиты</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>
