@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Лейауты — Клешня (Claw)</title>
+    <meta name="description" content="Структура страниц Claw: контейнеры, шапка, подвал, навбар, меню, модальные окна и слайдеры. Двухрежимная система — commerce и default.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a aria-current="page" href="./index.html">Лейауты</a></li>
+                                <li><a href="#overview">Обзор</a></li>
+                                <li><a href="#dual-modes">Два режима</a></li>
+                                <li><a href="#layout-left">Layout-left</a></li>
+                                <li><a href="#layouts-grid">Layouts-grid</a></li>
+                                <li><a href="#page-layouts">Страницы</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Лейауты</h1>
+                        <p class="t1">
+                            Claw предоставляет систему лейаутов для организации структуры страниц.
+                            Лейауты включают контейнеры, сетки, а также готовые компоненты шапки,
+                            подвала, навигации и модальных окон.
+                        </p>
+
+                        <article class="mb-40" id="overview">
+                            <h2>Обзор <a aria-label="Ссылка на раздел" href="#overview">#</a></h2>
+                            <p>
+                                Лейауты Claw разделены на два уровня: базовые утилиты раскладки
+                                (container, grid, layout-left) и готовые компоненты страниц
+                                (header, footer, menu, modal).
+                            </p>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Каталог</th><th>Файлы</th><th>Назначение</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>utilities/_container.scss</code></td><td>1</td><td>Контейнер с адаптивной шириной</td></tr>
+                                    <tr><td><code>utilities/_layout.scss</code></td><td>1</td><td>Сетки layout-left, layout-center, layout-right</td></tr>
+                                    <tr><td><code>utilities/_layouts-grid.scss</code></td><td>1</td><td>Grid-based лейауты 2x–5x</td></tr>
+                                    <tr><td><code>utilities/_layouts.scss</code></td><td>1</td><td>Legacy flex-based лейауты 2x–5x</td></tr>
+                                    <tr><td><code>utilities/_grid.scss</code></td><td>1</td><td>CSS Grid 1×1–12×12</td></tr>
+                                    <tr><td><code>layouts/_header.scss</code></td><td>2</td><td>Шапка (commerce + default)</td></tr>
+                                    <tr><td><code>layouts/_footer.scss</code></td><td>2</td><td>Подвал (commerce + default)</td></tr>
+                                    <tr><td><code>layouts/_menu.scss</code></td><td>2</td><td>Меню каталога</td></tr>
+                                    <tr><td><code>layouts/_modal.scss</code></td><td>1</td><td>Модальное окно</td></tr>
+                                    <tr><td><code>layouts/_navbar.scss</code></td><td>1</td><td>Нижний навбар</td></tr>
+                                    <tr><td><code>layouts/_slider.scss</code></td><td>2</td><td>Слайдер</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="dual-modes">
+                            <h2>Два режима <a aria-label="Ссылка на раздел" href="#dual-modes">#</a></h2>
+                            <p>
+                                Claw поддерживает два режима раскладки через CSS-селектор на элементе <code>html</code>:
+                            </p>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Режим</th><th>Селектор</th><th>Описание</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Default (Claw)</strong></td>
+                                        <td><code>html:not(.layout-commerce)</code></td>
+                                        <td>Классическая структура страницы: header, main, footer</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Commerce</strong></td>
+                                        <td><code>html.layout-commerce</code></td>
+                                        <td>Электронная коммерция: header с корзиной, catalog overlay, navbar, slider</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>
+                                В commerce-режиме <code>body</code> получает нижний отступ на высоту навбара
+                                при наличии <code>.navbar</code>. Оверлей блокировки прокрутки также
+                                доступен через <code>html.layout-commerce::before</code>.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="layout-left">
+                            <h2>Layout-left <a aria-label="Ссылка на раздел" href="#layout-left">#</a></h2>
+                            <p>
+                                Класс <code>.layout layout-left</code> создаёт раскладку
+                                с боковой панелью (aside) слева и контентом справа.
+                                Применяется во всей документации Claw.
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="layout layout-left"&gt;
+    &lt;aside&gt;
+        &lt;nav class="card card-glass position-sticky sticky-top"&gt;
+            &lt;p&gt;Содержание&lt;/p&gt;
+            &lt;ul&gt;...&lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/aside&gt;
+    &lt;div class="content"&gt;
+        &lt;h1&gt;Заголовок&lt;/h1&gt;
+        &lt;article&gt;...&lt;/article&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                            <p>
+                                Альтернативные варианты: <code>.layout-right</code> (aside справа),
+                                <code>.layout-center</code> (центрированный контент).
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="layouts-grid">
+                            <h2>Layouts-grid <a aria-label="Ссылка на раздел" href="#layouts-grid">#</a></h2>
+                            <p>
+                                <code>_layouts-grid.scss</code> определяет оп-in лейауты на основе CSS Grid:
+                            </p>
+                            <table class="table mb-24">
+                                <thead><tr><th>Класс</th><th>Колонки</th><th>Адаптивность</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>.layouts-grid-2x</code></td><td>2</td><td>md → 1 колонка</td></tr>
+                                    <tr><td><code>.layouts-grid-3x</code></td><td>3</td><td>lg → 2, md → 1</td></tr>
+                                    <tr><td><code>.layouts-grid-4x</code></td><td>4</td><td>lg → 2, md → 1</td></tr>
+                                    <tr><td><code>.layouts-grid-5x</code></td><td>5</td><td>lg → 2, md → 1</td></tr>
+                                </tbody>
+                            </table>
+                            <p>
+                                Legacy flex-based <code>_layouts.scss</code> обеспечивает обратную совместимость
+                                с классами <code>.layouts-2x</code> через <code>.layouts-5x</code>.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="page-layouts">
+                            <h2>Компоненты страниц <a aria-label="Ссылка на раздел" href="#page-layouts">#</a></h2>
+
+                            <h3>Header</h3>
+                            <p>
+                                Две версии шапки: классическая Claw-шапка (<code>_claw-header.scss</code>, sticky)
+                                и commerce-шапка (<code>_header.scss</code>, grid-based).
+                                JavaScript-класс <code>Header</code> добавляет класс <code>.scrolled</code>
+                                при прокрутке.
+                            </p>
+
+                            <h3>Footer</h3>
+                            <p>
+                                Commerce-футер (<code>_footer.scss</code>) содержит три секции (top, middle, bottom).
+                                Default-футер (<code>_claw-footer.scss</code>) — минимальная версия.
+                            </p>
+
+                            <h3>Menu</h3>
+                            <p>
+                                Мобильное меню-шторка (<code>_menu.scss</code>) управляется JavaScript-классом <code>Menu</code>.
+                                Активируется через атрибут <code>data-menu</code> на кнопке-триггере.
+                                SVG-иконка меняется между <code>#icon-menu</code> и <code>#icon-cross</code>.
+                            </p>
+
+                            <h3>Modal</h3>
+                            <p>
+                                Модальное окно (<code>_modal.scss</code>) управляется JavaScript-классом <code>Modal</code>.
+                                Поддерживает data-атрибуты <code>data-modal-open</code>, <code>data-modal-close</code>,
+                                <code>data-modal-generate</code>. Автоматически управляет фокусом, блокировкой прокрутки
+                                и клавишами Escape / Tab.
+                            </p>
+
+                            <h3>Navbar</h3>
+                            <p>
+                                Нижний навбар (<code>_navbar.scss</code>) — для desktop (xl+).
+                                Commerce-элемент, показывающий фиксированные действия внизу экрана.
+                            </p>
+
+                            <h3>Slider</h3>
+                            <p>
+                                Слайдер (<code>_slider.scss</code>) — commerce-компонент с hero, продуктами,
+                                категориями и thumbnail-вариантами.
+                            </p>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="/utilities/index.html">Utility-классы</a>
+                            <a class="btn" href="/components/index.html">Компоненты</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Настройка и кастомизация — Клешня (Claw)</title>
+    <meta name="description" content="Настройте root-переменные, измените цветовую схему, переопределите дизайн-токены и расширьте Claw через SCSS.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li>
+                            <a href="/install/index.html" aria-current="true">Установка</a>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="./index.html">Установка</a></li>
+                                <li><a href="./quick-start.html">Quick Start</a></li>
+                                <li><a aria-current="page" href="./customization.html">Настройка</a></li>
+                                <li><a href="./project-structure.html">Структура проекта</a></li>
+                                <li><a href="./help.html">Помощь</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Настройка и кастомизация</h1>
+                        <p class="t1">
+                            Claw позволяет гибко настраивать дизайн без изменения исходного кода фреймворка.
+                            Все токены управляются через CSS custom properties в <code>:root</code> и
+                            Sass-переменные в <code>_variables.scss</code>.
+                        </p>
+
+                        <article class="mb-40" id="root-variables">
+                            <h2>Настройка root-переменных <a aria-label="Ссылка на раздел" href="#root-variables">#</a></h2>
+                            <p>
+                                Файл <code>src/scss/utilities/_root.scss</code> содержит все глобальные дизайн-токены
+                                в виде CSS custom properties. Переопределите нужные значения после импорта Claw для
+                                изменения цветовой схемы, типографики, размеров и отступов.
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>:root {
+    /* Цветовая схема */
+    --primary: #b52a33;
+    --primary-hover: #a1252d;
+    --primary-dark: #8c2027;
+
+    /* Типографика */
+    --body-font-size: 18px;
+    --body-font-size-sm: 16px;
+
+    /* Размеры */
+    --container-width: 1400px;
+    --btn-size: 44px;
+    --btn-padding-y: 12px;
+    --btn-padding-x: 28px;
+
+    /* Отступы */
+    --layout-gap: 24px;
+
+    /* Скругления */
+    --btn-radius: 12px;
+}</code></pre>
+                            </div>
+                            <div class="alert alert-info d-block">
+                                Переопределение <code>:root</code> должно идти после подключения стилей Claw,
+                                иначе значения будут перезаписаны. Для автоматизации используйте отдельный SCSS-файл,
+                                который импортируется после <code>app.scss</code>.
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="color-scheme">
+                            <h2>Изменение цветовой схемы <a aria-label="Ссылка на раздел" href="#color-scheme">#</a></h2>
+                            <p>
+                                В Claw заложена система цветовых палитр из 29 цветов. Основной цвет —
+                                <code>--primary: #b52a33</code>. Цветовые варианты компонентов
+                                генерируются через <code>$button-public-themes</code> и <code>$colors</code> карты.
+                            </p>
+                            <p>
+                                Для добавления нового цвета в палитру:
+                            </p>
+                            <ol>
+                                <li>Добавьте CSS custom property в <code>:root</code> (файл <code>_root.scss</code>):</li>
+                            </ol>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>:root {
+    --brand: #0066cc;
+    --brand-hover: #0052a3;
+}</code></pre>
+                            </div>
+                            <ol start="2">
+                                <li>Добавьте ключ в SCSS-карту цветов <code>$colors</code> (файл <code>_colors.scss</code>):</li>
+                            </ol>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>$colors: (
+    "white": var(--white),
+    /* ... */
+    "brand": var(--brand)
+);</code></pre>
+                            </div>
+                            <ol start="3">
+                                <li>Добавьте тему в <code>$button-themes</code> и <code>$button-public-themes</code> (файл <code>_button-themes.scss</code>):</li>
+                            </ol>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>$button-themes: map.merge($button-themes, (
+    "brand": (
+        base: (bg: var(--brand), fg: var(--white), border: var(--brand)),
+        hover: (bg: var(--brand-hover), border: var(--brand-hover)),
+        active: (bg: var(--brand), border: var(--brand-hover)),
+        focus: (ring: var(--brand))
+    )
+));
+$button-public-themes: append($button-public-themes, "brand");</code></pre>
+                            </div>
+                            <p>
+                                После перекомпиляции SCSS будут доступны классы <code>.bg-brand</code>,
+                                <code>.text-brand</code> и <code>.btn-brand</code>.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="using-scss">
+                            <h2>Использование SCSS <a aria-label="Ссылка на раздел" href="#using-scss">#</a></h2>
+                            <p>
+                                Для подключения Claw как SCSS-зависимости в ваш проект создайте файл
+                                <code>src/scss/custom.scss</code> и импортируйте фреймворк:
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>// src/scss/custom.scss
+@import "claw-css/src/scss/app";
+
+// Переопределение токенов
+:root {
+    --primary: #ff0066;
+}</code></pre>
+                            </div>
+                            <p>
+                                В Claw доступны Sass-миксины для быстрой стилизации:
+                            </p>
+                            <ul>
+                                <li><code>@include button()</code> — базовые стили кнопки</li>
+                                <li><code>@include button-color($theme)</code> — цветовая схема кнопки</li>
+                                <li><code>@include breakpoint($bp)</code> — media query по брейкпоинту</li>
+                                <li><code>@include h1</code>…<code>@include h4</code> — заголовки</li>
+                                <li><code>@include paragraph</code> — основной текст</li>
+                            </ul>
+                        </article>
+
+                        <article class="mb-40" id="design-tokens">
+                            <h2>Переопределение дизайн-токенов <a aria-label="Ссылка на раздел" href="#design-tokens">#</a></h2>
+                            <p>
+                                Дизайн-токены разделены на несколько категорий. Каждая влияет на определённый аспект интерфейса:
+                            </p>
+
+                            <h3>Цвета</h3>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>--primary: #b52a33;           /* Основной цвет */
+--primary-light: #d66c73;      /* Светлый оттенок */
+--primary-dark: #8c2027;       /* Тёмный оттенок */
+--primary-hover: #a1252d;      /* При наведении */
+--primary-soft: #f9e9ea;       /* Мягкий фон */
+--secondary: var(--primary-soft);
+--surface: var(--default-body-color);
+--surface-text: var(--default-text-color);
+--surface-border: color-mix(in srgb, var(--surface-text) 20%, var(--surface));</code></pre>
+                            </div>
+
+                            <h3>Типографика</h3>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>--body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+--body-font-size: 16px;
+--body-font-size-sm: 14px;
+--title-font-family: var(--body-font-family);</code></pre>
+                            </div>
+
+                            <h3>Размеры и отступы</h3>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>--container-width: 1600px;
+--btn-size: 40px;
+--btn-padding-y: 8px;
+--btn-padding-x: 24px;
+--input-size: 50px;
+--layout-gap: 20px;
+--header-size: 135px;</code></pre>
+                            </div>
+
+                            <h3>Скругления и тени</h3>
+                            <p>
+                                Скругления генерируются из SCSS-карты <code>$radiuses</code>. Тени управляются
+                                через утилиту <code>.shadow</code> с фиксированным значением <code>0 8px 20px 0 rgba(0, 0, 0, 0.1)</code>.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="extending">
+                            <h2>Расширение существующих решений <a aria-label="Ссылка на раздел" href="#extending">#</a></h2>
+                            <p>
+                                Для добавления собственных утилит используйте тот же паттерн генерации,
+                                что и в существующих файлах. Миксин <code>@include utility-variants</code>
+                                оборачивает содержимое в медиа-запросы для всех брейкпоинтов:
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>// src/scss/utilities/_custom.scss
+@import "./variables";
+
+.custom-spacing {
+    @include utility-variants {
+        &amp;-* {
+            // Классы генерируются автоматически
+        }
+    }
+}</code></pre>
+                            </div>
+                            <p>
+                                Для создания собственного компонента с поддержкой темы используйте
+                                <code>@include button()</code> как базу и подключите тему через <code>@include button-color($name)</code>.
+                            </p>
+
+                            <div class="d-flex flex-wrap gap-12 mt-16">
+                                <a class="btn btn-primary" href="/utilities/api.html">API утилит</a>
+                                <a class="btn" href="./project-structure.html">Структура проекта</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

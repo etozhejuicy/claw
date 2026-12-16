@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Брейкпоинты — Клешня (Claw)</title>
+    <meta name="description" content="Система адаптивности Claw: 7 брейкпоинтов, desktop-first подход, миксины breakpoint, break-up, break-interval и утилиты с отзывчивыми модификаторами.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="./index.html">Основы</a></li>
+                                <li><a href="./variables.html">Дизайн-токены</a></li>
+                                <li><a href="./colors.html">Цвета</a></li>
+                                <li><a href="./typography.html">Типографика</a></li>
+                                <li><a aria-current="page" href="./breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Брейкпоинты</h1>
+                        <p class="t1">
+                            Claw использует 7 брейкпоинтов в desktop-first (max-width) подходе.
+                            Это означает, что стили по умолчанию применяются к самым большим экранам,
+                            а медиа-запросы уменьшают содержимое для мобильных устройств.
+                        </p>
+
+                        <article class="mb-40" id="breakpoints-table">
+                            <h2>Таблица брейкпоинтов <a aria-label="Ссылка на раздел" href="#breakpoints-table">#</a></h2>
+                            <p>
+                                SCSS-карта <code>$breakpoints</code> в <code>_variables.scss</code> определяет значения:
+                            </p>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Ключ</th>
+                                        <th>Значение</th>
+                                        <th>Media query</th>
+                                        <th>Тип экрана</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>xxxl</code></td>
+                                        <td>1600px</td>
+                                        <td><code>max-width: 1599.98px</code></td>
+                                        <td>Очень большие экраны</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>xxl</code></td>
+                                        <td>1440px</td>
+                                        <td><code>max-width: 1439.98px</code></td>
+                                        <td>Большой десктоп</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>xl</code></td>
+                                        <td>1200px</td>
+                                        <td><code>max-width: 1199.98px</code></td>
+                                        <td>Стандартный десктоп</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>lg</code></td>
+                                        <td>1000px</td>
+                                        <td><code>max-width: 999.98px</code></td>
+                                        <td>Планшет альбомный</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>md</code></td>
+                                        <td>720px</td>
+                                        <td><code>max-width: 719.98px</code></td>
+                                        <td>Планшет книжный</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>sm</code></td>
+                                        <td>576px</td>
+                                        <td><code>max-width: 575.98px</code></td>
+                                        <td>Мобильный широкий</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>xs</code></td>
+                                        <td>0</td>
+                                        <td><code>all</code> (always)</td>
+                                        <td>Мобильный узкий (all)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="desktop-first">
+                            <h2>Desktop-first подход <a aria-label="Ссылка на раздел" href="#desktop-first">#</a></h2>
+                            <p>
+                                В desktop-first подходе стили по умолчанию — самые большие.
+                                Миксин <code>@include breakpoint($bp)</code> создаёт <code>max-width</code> медиа-запрос:
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>/* Стиль по умолчанию — для больших экранов */
+.element {
+    font-size: 20px;
+    width: 100%;
+
+    /* При ширине ≤ 1000px */
+    @include breakpoint("lg") {
+        font-size: 16px;
+        width: 100%; /* может переопределяться */
+    }
+
+    /* При ширине ≤ 576px */
+    @include breakpoint("sm") {
+        font-size: 14px;
+        flex-direction: column;
+    }
+}</code></pre>
+                            </div>
+                            <p>
+                                Для обратного направления (min-width) используйте <code>@include break-up($bp)</code>.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="mixins">
+                            <h2>SCSS-миксины <a aria-label="Ссылка на раздел" href="#mixins">#</a></h2>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Миксин</th><th>Тип</th><th>Описание</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>@include breakpoint($bp)</code></td><td>max-width</td><td>Ограничение сверху до брейкпоинта</td></tr>
+                                    <tr><td><code>@include break-up($bp)</code></td><td>min-width</td><td>Ограничение снизу от брейкпоинта</td></tr>
+                                    <tr><td><code>@include break-interval($bp1, $bp2)</code></td><td>range</td><td>Диапазон между двумя брейкпоинтами</td></tr>
+                                    <tr><td><code>@include custom-breakpoint($px)</code></td><td>max-width</td><td>Произвольный max-width</td></tr>
+                                    <tr><td><code>@include custom-break-up($px)</code></td><td>min-width</td><td>Произвольный min-width</td></tr>
+                                    <tr><td><code>@include custom-break-interval($px1, $px2)</code></td><td>range</td><td>Произвольный диапазон</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="utility-responses">
+                            <h2>Утилиты с адаптивными модификаторами <a aria-label="Ссылка на раздел" href="#utility-responses">#</a></h2>
+                            <p>
+                                Все utility-классы поддерживают брейкпоинт-модификаторы через суффиксы:
+                            </p>
+                            <table class="table">
+                                <thead>
+                                    <tr><th>Без префикса</th><th>sm</th><th>md</th><th>lg</th><th>xl</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>d-block</code></td><td><code>d-sm-block</code></td><td><code>d-md-block</code></td><td><code>d-lg-block</code></td><td><code>d-xl-block</code></td></tr>
+                                    <tr><td><code>d-none</code></td><td><code>d-sm-none</code></td><td><code>d-md-none</code></td><td><code>d-lg-none</code></td><td><code>d-xl-none</code></td></tr>
+                                    <tr><td><code>w-50</code></td><td><code>w-sm-50</code></td><td><code>w-md-50</code></td><td><code>w-lg-50</code></td><td><code>w-xl-50</code></td></tr>
+                                    <tr><td><code>m-16</code></td><td><code>m-sm-16</code></td><td><code>m-md-16</code></td><td><code>m-lg-16</code></td><td><code>m-xl-16</code></td></tr>
+                                    <tr><td><code>grid-cols-3</code></td><td><code>grid-sm-cols-1</code></td><td><code>grid-md-cols-2</code></td><td><code>grid-lg-cols-2</code></td><td>—</td></tr>
+                                </tbody>
+                            </table>
+                            <p>
+                                Модификатор <code>xs</code> не используется — стили по умолчанию для мобильных.
+                            </p>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="/utilities/index.html">Утилиты</a>
+                            <a class="btn" href="./variables.html">Дизайн-токены</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

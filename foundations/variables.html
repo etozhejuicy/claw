@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Дизайн-токены — Клешня (Claw)</title>
+    <meta name="description" content="Полный справочник CSS custom properties в :root Claw: цвета, типографика, размеры, отступы, скругления, тени, z-index и токены компонентов.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="./index.html">Основы</a></li>
+                                <li><a aria-current="page" href="./variables.html">Дизайн-токены</a></li>
+                                <li><a href="./colors.html">Цвета</a></li>
+                                <li><a href="./typography.html">Типографика</a></li>
+                                <li><a href="./breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Дизайн-токены</h1>
+                        <p class="t1">
+                            Все значения Claw определены как CSS custom properties в <code>:root</code>.
+                            Ниже — полный справочник переменных с описанием каждого токена.
+                        </p>
+
+                        <article class="mb-40" id="palette-tokens">
+                            <h2>Цветовая палитра <a aria-label="Ссылка на раздел" href="#palette-tokens">#</a></h2>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Имя переменной</th>
+                                        <th>Значение</th>
+                                        <th>Описание</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>--white</code></td><td style="color:#888;">#ffffff</td><td>Белый</td></tr>
+                                    <tr><td><code>--black</code></td><td style="color:#888;">#1d1d1d</td><td>Основной тёмный</td></tr>
+                                    <tr><td><code>--primary</code></td><td style="color:#b52a33;">#b52a33</td><td>Фирменный цвет Claw</td></tr>
+                                    <tr><td><code>--primary-light</code></td><td style="color:#d66c73;">#d66c73</td><td>Светлый оттенок primary</td></tr>
+                                    <tr><td><code>--primary-dark</code></td><td style="color:#8c2027;">#8c2027</td><td>Тёмный оттенок primary</td></tr>
+                                    <tr><td><code>--primary-hover</code></td><td style="color:#a1252d;">#a1252d</td><td>При наведении</td></tr>
+                                    <tr><td><code>--primary-soft</code></td><td style="color:#f9e9ea;">#f9e9ea</td><td>Мягкий фон</td></tr>
+                                    <tr><td><code>--secondary</code></td><td style="color:#f9e9ea;">var(--primary-soft)</td><td>Вторичный цвет</td></tr>
+                                    <tr><td><code>--light-grey</code></td><td style="color:#888;">#ecf0f1</td><td>Светло-серый</td></tr>
+                                    <tr><td><code>--grey-blue</code></td><td style="color:#888;">#bdc3c7</td><td>Серо-голубой</td></tr>
+                                    <tr><td><code>--red</code></td><td style="color:#888;">#c13a43</td><td>Красный</td></tr>
+                                    <tr><td><code>--yellow</code></td><td style="color:#888;">#f1c40f</td><td>Жёлтый</td></tr>
+                                    <tr><td><code>--orange</code></td><td style="color:#888;">#f39c12</td><td>Оранжевый</td></tr>
+                                    <tr><td><code>--blue</code></td><td style="color:#888;">#3498db</td><td>Синий</td></tr>
+                                    <tr><td><code>--cyan</code></td><td style="color:#888;">#00bcd4</td><td>Голубой</td></tr>
+                                    <tr><td><code>--green</code></td><td style="color:#888;">#2ecc71</td><td>Зелёный</td></tr>
+                                    <tr><td><code>--purple</code></td><td style="color:#888;">#9b59b6</td><td>Фиолетовый</td></tr>
+                                    <tr><td><code>--error</code></td><td style="color:#888;">#b94141</td><td>Цвет ошибки</td></tr>
+                                    <tr><td><code>--ice</code></td><td style="color:#888;">#f0f4f7</td><td>Ледяной</td></tr>
+                                    <tr><td><code>--cloud</code></td><td style="color:#f9e9ea;">var(--primary-soft)</td><td>Облачный</td></tr>
+                                    <tr><td><code>--teal</code></td><td style="color:#b52a33;">var(--primary)</td><td>Бирюзовый (= primary)</td></tr>
+                                    <tr><td><code>--light-blue</code></td><td style="color:#d66c73;">var(--primary-light)</td><td>Светло-голубой</td></tr>
+                                    <tr><td><code>--graphite</code></td><td style="color:#888;">#484a51</td><td>Графитовый</td></tr>
+                                    <tr><td><code>--grey</code></td><td style="color:#888;">#6d7178</td><td>Серый</td></tr>
+                                    <tr><td><code>--marble</code></td><td style="color:#888;">#e4ebee</td><td>Мраморный</td></tr>
+                                    <tr><td><code>--navy</code></td><td style="color:#888;">#001322</td><td>Тёмно-синий</td></tr>
+                                    <tr><td><code>--lime</code></td><td style="color:#888;">#77ca25</td><td>Лаймовый</td></tr>
+                                    <tr><td><code>--dark-green</code></td><td style="color:#888;">#07790c</td><td>Тёмно-зелёный</td></tr>
+                                    <tr><td><code>--dark-grey</code></td><td style="color:#888;">#41454c</td><td>Тёмно-серый</td></tr>
+                                    <tr><td><code>--black-light</code></td><td style="color:#888;">#303238</td><td>Светло-чёрный</td></tr>
+                                    <tr><td><code>--background</code></td><td style="color:#888;">#f5f5f5</td><td>Цвет фона страницы</td></tr>
+                                    <tr><td><code>--transparent</code></td><td style="color:#888;">transparent</td><td>Прозрачный</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="small mt-16">
+                                Цвета <code>--teal</code> и <code>--light-blue</code> ссылаются на <code>--primary</code>
+                                и <code>--primary-light</code> соответственно для согласованности палитры.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="surface-tokens">
+                            <h2>Поверхности и роли <a aria-label="Ссылка на раздел" href="#surface-tokens">#</a></h2>
+                            <table class="table">
+                                <thead>
+                                    <tr><th>Имя</th><th>Описание</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>--default-body-color</code></td><td>Цвет фона body (= --white)</td></tr>
+                                    <tr><td><code>--default-text-color</code></td><td>Основной цвет текста (= --black)</td></tr>
+                                    <tr><td><code>--default-primary-color</code></td><td>Основной цвет (= --primary)</td></tr>
+                                    <tr><td><code>--link-color</code></td><td>Цвет ссылок</td></tr>
+                                    <tr><td><code>--surface</code></td><td>Фон поверхностей (= body color)</td></tr>
+                                    <tr><td><code>--surface-text</code></td><td>Текст на поверхностях</td></tr>
+                                    <tr><td><code>--surface-border</code></td><td>Граница поверхностей (20% opacity)</td></tr>
+                                    <tr><td><code>--black-50</code></td><td>50% прозрачности текста</td></tr>
+                                    <tr><td><code>--black-80</code></td><td>80% прозрачности текста</td></tr>
+                                    <tr><td><code>--theme-color</code></td><td>Тема (= --primary)</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="alpha-tokens">
+                            <h2>Alpha-варианты <a aria-label="Ссылка на раздел" href="#alpha-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--primary-alpha-25</code></td><td>25% от --primary + transparent</td></tr>
+                                    <tr><td><code>--primary-alpha-12-5</code></td><td>12.5% от --primary + transparent</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="typography-tokens">
+                            <h2>Типографика <a aria-label="Ссылка на раздел" href="#typography-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th><th>Описание</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--body-font-family</code></td><td>system-ui stack</td><td>Шрифт основного текста</td></tr>
+                                    <tr><td><code>--body-font-size</code></td><td>16px</td><td>Базовый размер шрифта</td></tr>
+                                    <tr><td><code>--body-font-size-sm</code></td><td>14px</td><td>Маленький размер шрифта</td></tr>
+                                    <tr><td><code>--title-font-family</code></td><td>var(--body-font-family)</td><td>Шрифт заголовков</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="controls-tokens">
+                            <h2>Размеры элементов управления <a aria-label="Ссылка на раздел" href="#controls-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th><th>Назначение</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--container-width</code></td><td>1600px</td><td>Максимальная ширина контейнера</td></tr>
+                                    <tr><td><code>--btn-size</code></td><td>40px</td><td>Минимальный размер кнопки (28px на md)</td></tr>
+                                    <tr><td><code>--btn-padding-y</code></td><td>8px</td><td>Вертикальный padding кнопки</td></tr>
+                                    <tr><td><code>--btn-padding-x</code></td><td>24px (16px md)</td><td>Горизонтальный padding кнопки</td></tr>
+                                    <tr><td><code>--btn-border-width</code></td><td>1px</td><td>Толщина границы кнопки</td></tr>
+                                    <tr><td><code>--btn-icon-size</code></td><td>calc(16px + 6px)</td><td>Размер иконки в кнопке</td></tr>
+                                    <tr><td><code>--input-size</code></td><td>50px (40px md)</td><td>Высота поля ввода</td></tr>
+                                    <tr><td><code>--input-padding-x</code></td><td>12px</td><td>Горизонтальный padding input</td></tr>
+                                    <tr><td><code>--input-padding-y</code></td><td>8px</td><td>Вертикальный padding input</td></tr>
+                                    <tr><td><code>--checkbox-size</code></td><td>16px</td><td>Размер чекбокса</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="layout-tokens">
+                            <h2>Лейаут и отступы <a aria-label="Ссылка на раздел" href="#layout-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th><th>Назначение</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--slides-gap</code></td><td>8px</td><td>Отступ между слайдами</td></tr>
+                                    <tr><td><code>--scrollbar-size</code></td><td>8px</td><td>Ширина скроллбара</td></tr>
+                                    <tr><td><code>--layout-gap</code></td><td>20px</td><td>Базовый отступ лейаута</td></tr>
+                                    <tr><td><code>--header-size</code></td><td>135px (138px mobile)</td><td>Высота шапки</td></tr>
+                                    <tr><td><code>--header-scrolled-size</code></td><td>89px (138px mobile)</td><td>Высота шапки при скролле</td></tr>
+                                    <tr><td><code>--navbar-height</code></td><td>62px</td><td>Высота навбара</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="alert-tokens">
+                            <h2>Алерты <a aria-label="Ссылка на раздел" href="#alert-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--alert-padding-x</code></td><td>1rem</td></tr>
+                                    <tr><td><code>--alert-padding-y</code></td><td>1rem</td></tr>
+                                    <tr><td><code>--alert-font-family</code></td><td>var(--body-font-family)</td></tr>
+                                    <tr><td><code>--alert-font-size</code></td><td>var(--body-font-size)</td></tr>
+                                    <tr><td><code>--alert-background-color</code></td><td>8% текста + 92% поверхности</td></tr>
+                                    <tr><td><code>--alert-color</code></td><td>var(--default-text-color)</td></tr>
+                                    <tr><td><code>--alert-border-color</code></td><td>25% текста + 75% поверхности</td></tr>
+                                    <tr><td><code>--alert-border-radius</code></td><td>1rem</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="component-tokens">
+                            <h2>Компоненты <a aria-label="Ссылка на раздел" href="#component-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th><th>Компонент</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--card-padding-x</code></td><td>16px</td><td>Карточки</td></tr>
+                                    <tr><td><code>--card-padding-y</code></td><td>16px</td><td>Карточки</td></tr>
+                                    <tr><td><code>--block-margin</code></td><td>1em</td><td>Code/Quote блоки</td></tr>
+                                    <tr><td><code>--block-padding</code></td><td>1em</td><td>Code/Quote блоки</td></tr>
+                                    <tr><td><code>--code-font-family</code></td><td>Consolas, Monaco, Lucida Console, monospace</td><td>Code блоки</td></tr>
+                                    <tr><td><code>--code-after-color</code></td><td>var(--primary)</td><td>Code блоки</td></tr>
+                                    <tr><td><code>--quote-after-color</code></td><td>var(--primary)</td><td>Quote блоки</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="border-tokens">
+                            <h2>Границы и разделители <a aria-label="Ссылка на раздел" href="#border-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--border-style</code></td><td>solid</td></tr>
+                                    <tr><td><code>--border-width</code></td><td>1px</td></tr>
+                                    <tr><td><code>--border-color</code></td><td>var(--marble)</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="menu-tokens">
+                            <h2>Меню и навигация <a aria-label="Ссылка на раздел" href="#menu-tokens">#</a></h2>
+                            <table class="table">
+                                <thead><tr><th>Имя</th><th>Значение</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>--menu-link-color</code></td><td>var(--black-light)</td></tr>
+                                    <tr><td><code>--menu-dropdown-color</code></td><td>var(--white)</td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

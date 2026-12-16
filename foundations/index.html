@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Основы дизайн-системы — Клешня (Claw)</title>
+    <meta name="description" content="Ознакомьтесь с основами дизайн-системы Claw: дизайн-токены, цветовая палитра, типографика, отступы, брейкпоинты и управление тёмной темой.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a aria-current="page" href="./index.html">Основы</a></li>
+                                <li><a href="./variables.html">Дизайн-токены</a></li>
+                                <li><a href="./colors.html">Цвета</a></li>
+                                <li><a href="./typography.html">Типографика</a></li>
+                                <li><a href="./breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Основы дизайн-системы</h1>
+                        <p class="t1">
+                            Claw построен на системе дизайн-токенов — единых значений, управляющих цветом, типографикой,
+                            отступами, размерами и адаптивностью. Все токены определены в CSS custom properties
+                            и управляются через Sass-карты.
+                        </p>
+
+                        <article class="mb-40" id="overview">
+                            <h2>Обзор <a aria-label="Ссылка на раздел" href="#overview">#</a></h2>
+                            <p>
+                                Дизайн-система Claw разделяет токены на два уровня:
+                            </p>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr>
+                                        <th>Слой</th>
+                                        <th>Источник</th>
+                                        <th>Время изменения</th>
+                                        <th>Назначение</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Runtime</strong></td>
+                                        <td><code>:root</code> в <code>_root.scss</code></td>
+                                        <td>Браузер</td>
+                                        <td>Глобальные дизайн-токены: цвета, типографика, размеры, отступы</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Compile-time</strong></td>
+                                        <td><code>_variables.scss</code></td>
+                                        <td>Sass</td>
+                                        <td>SCSS-карты для генерации утилитарных классов</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="colors-section">
+                            <h2>Цветовая система <a aria-label="Ссылка на раздел" href="#colors-section">#</a></h2>
+                            <p>
+                                Палитра Claw включает 29 именованных цветов. Основной фирменный цвет —
+                                <code style="color: #b52a33;">#b52a33</code> (переменная <code>--primary</code>).
+                                К каждому цвету определены производные оттенки через <code>color-mix()</code>.
+                            </p>
+                            <div class="grid grid-cols-4 grid-lg-cols-3 grid-md-cols-2 gap-12">
+                                <div class="card p-8 text-center">
+                                    <div class="bg-primary mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--primary</code>
+                                </div>
+                                <div class="card p-8 text-center">
+                                    <div class="bg-green mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--green</code>
+                                </div>
+                                <div class="card p-8 text-center">
+                                    <div class="bg-cyan mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--cyan</code>
+                                </div>
+                                <div class="card p-8 text-center">
+                                    <div class="bg-graphite mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--graphite</code>
+                                </div>
+                                <div class="card p-8 text-center">
+                                    <div class="bg-navy mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--navy</code>
+                                </div>
+                                <div class="card p-8 text-center">
+                                    <div class="bg-yellow mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--yellow</code>
+                                </div>
+                                <div class="card p-8 text-center">
+                                    <div class="bg-orange mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--orange</code>
+                                </div>
+                                <div class="card p-8 text-center">
+                                    <div class="bg-blue mx-auto mb-8" style="width: 48px; height: 48px; border-radius: 8px;"></div>
+                                    <code class="small">--blue</code>
+                                </div>
+                            </div>
+                            <div class="mt-16">
+                                <a class="btn btn-primary" href="./colors.html">Все цвета</a>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="typography-section">
+                            <h2>Типографика <a aria-label="Ссылка на раздел" href="#typography-section">#</a></h2>
+                            <p>
+                                Базовый шрифт — системный стек <code>system-ui</code>. Размеры шрифта масштабируются
+                                через брейкпоинты: на мобильных устройствах используется полный размер,
+                                на экранах от 1000px — уменьшенный.
+                            </p>
+                            <div class="card p-24 mb-24">
+                                <h1 style="font-size: 48px; line-height: 115%; font-weight: 700;">Заголовок H1</h1>
+                                <h2 style="font-size: 32px; line-height: 115%; font-weight: 700;">Заголовок H2</h2>
+                                <h3 style="font-size: 24px; line-height: 115%; font-weight: 600;">Заголовок H3</h3>
+                                <h4 style="font-size: 20px; line-height: 115%; font-weight: 600;">Заголовок H4</h4>
+                                <p class="t1">Основной текст параграфа (16px, 1.3em line-height).</p>
+                                <p class="t2">Маленький текст (14px, 1.35em line-height).</p>
+                            </div>
+                            <div class="mt-16">
+                                <a class="btn btn-primary" href="./typography.html">Подробности типографики</a>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="spacing-section">
+                            <h2>Система отступов <a aria-label="Ссылка на раздел" href="#spacing-section">#</a></h2>
+                            <p>
+                                Отступы базируются на 4px-сетке с 25+ шагами. Дополнительные значения
+                                (10px, 25px, 30px) добавлены для промежуточных контрольных точек.
+                                Утилиты покрывают margin и padding для всех направлений.
+                            </p>
+                            <div class="card p-24">
+                                <div class="d-flex gap-8">
+                                    <div class="bg-primary-soft border border-primary radius-4 p-12 text-center" style="width: 40px;">4px</div>
+                                    <div class="bg-primary-soft border border-primary radius-4 p-12 text-center" style="width: 40px;">8px</div>
+                                    <div class="bg-primary-soft border border-primary radius-4 p-12 text-center" style="width: 40px;">12px</div>
+                                    <div class="bg-primary-soft border border-primary radius-4 p-12 text-center" style="width: 40px;">16px</div>
+                                    <div class="bg-primary-soft border border-primary radius-4 p-12 text-center" style="width: 40px;">20px</div>
+                                    <div class="bg-primary-soft border border-primary radius-4 p-12 text-center" style="width: 40px;">24px</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="breakpoints-section">
+                            <h2>Адаптивность <a aria-label="Ссылка на раздел" href="#breakpoints-section">#</a></h2>
+                            <p>
+                                Claw использует 7 брейкпоинтов в desktop-first (max-width) подходе.
+                                Это означает, что стили по умолчанию применяются к самым большим экранам,
+                                а медиа-запросы уменьшают содержимое для мобильных устройств.
+                            </p>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr>
+                                        <th>Ключ</th>
+                                        <th>Значение</th>
+                                        <th>Тип экрана</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>xxxl</code></td><td>1600px</td><td>Очень большие экраны</td></tr>
+                                    <tr><td><code>xxl</code></td><td>1440px</td><td>Большой десктоп</td></tr>
+                                    <tr><td><code>xl</code></td><td>1200px</td><td>Стандартный десктоп</td></tr>
+                                    <tr><td><code>lg</code></td><td>1000px</td><td>Планшет альбомный</td></tr>
+                                    <tr><td><code>md</code></td><td>720px</td><td>Планшет книжный</td></tr>
+                                    <tr><td><code>sm</code></td><td>576px</td><td>Мобильный широкий</td></tr>
+                                    <tr><td><code>xs</code></td><td>0</td><td>Мобильный узкий (all)</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-16">
+                                <a class="btn btn-primary" href="./breakpoints.html">Все брейкпоинты</a>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="dark-theme">
+                            <h2>Тёмная тема <a aria-label="Ссылка на раздел" href="#dark-theme">#</a></h2>
+                            <p>
+                                Claw поддерживает тёмную тему через CSS custom properties и класс <code>.dark</code>
+                                на элементе <code>:root</code>. Модуль <code>isDarkTheme.js</code> автоматически
+                                определяет предпочтение пользователя через <code>prefers-color-scheme</code>
+                                и сохраняет выбор в <code>localStorage</code>.
+                            </p>
+                            <p>
+                                Тёмная тема переопределяет токены через <code>_config.scss</code>
+                                и миксин <code>@include claw-dark-theme</code>.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

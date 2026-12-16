@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <!-- favicon -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- title and description -->
+    <title>Quick Start — Клешня (Claw)</title>
+    <meta name="description" content="Минимальный HTML-документ, подключение фреймворка, создание первого интерфейса с компонентами и инициализация JavaScript.">
+
+    <!-- styles -->
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+
+                <!-- Навигация в шапке -->
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li>
+                            <a href="/install/index.html" aria-current="true">
+                                Установка
+                            </a>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю">
+                                <i>▼</i>
+                            </label>
+                            <ul>
+                                <li>
+                                    <a href="/components/alerts.html">Алерты</a>
+                                </li>
+                                <li>
+                                    <a href="/components/buttons.html">Кнопки</a>
+                                </li>
+                                <li>
+                                    <a href="/components/cards.html">Карточки</a>
+                                </li>
+                                <li>
+                                    <a href="/components/checkboxes.html">Чекбоксы и радио</a>
+                                </li>
+                                <li>
+                                    <a href="/components/dropdowns.html">Выпадающие списки</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="/utilities/index.html">
+                                Утилиты
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/about/index.html">
+                                О нас
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected"
+                            title="Разработка Клешни в GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-github"></use>
+                            </svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
+                            title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-telegram"></use>
+                            </svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
+                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-vk"></use>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- main -->
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li>
+                                    <a href="./index.html">Установка</a>
+                                </li>
+                                <li>
+                                    <a aria-current="page" href="./quick-start.html">Quick Start</a>
+                                </li>
+                                <li>
+                                    <a href="./customization.html">Настройка</a>
+                                </li>
+                                <li>
+                                    <a href="./project-structure.html">Структура проекта</a>
+                                </li>
+                                <li>
+                                    <a href="./help.html">Помощь</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Quick Start</h1>
+                        <p class="t1">
+                            Создайте минимальный HTML-документ, подключите Claw и запустите первый интерфейс за несколько минут.
+                        </p>
+
+                        <article class="mb-40" id="minimal-document">
+                            <h2>Минимальный HTML-документ <a aria-label="Ссылка на раздел" href="#minimal-document">#</a></h2>
+                            <p>
+                                Создайте файл <code>index.html</code> с базовой разметкой. Claw требует подключения стилей,
+                                шрифтов и скриптов — всё это обеспечивается точкой входа <code>src/js/app.js</code>.
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Мой проект на Claw&lt;/title&gt;
+    &lt;link rel="stylesheet" href="/src/scss/app.scss"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Привет, мир!&lt;/h1&gt;
+    &lt;/main&gt;
+    &lt;script type="module" src="/src/js/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                            </div>
+                            <div class="alert alert-primary d-block">
+                                Для корректной сборки через Vite подключайте <code>src/js/app.js</code> как ES-модуль с атрибутом <code>type="module"</code>.
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="connecting-framework">
+                            <h2>Подключение фреймворка <a aria-label="Ссылка на раздел" href="#connecting-framework">#</a></h2>
+                            <p>
+                                Файл <code>src/js/app.js</code> автоматически подключает все SCSS-стили,
+                                утилиты, компоненты и JavaScript-классы. Дополнительные подключения не требуются.
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;script type="module" src="/src/js/app.js"&gt;&lt;/script&gt;</code></pre>
+                            </div>
+                            <p>
+                                Для подключения только стилей без JavaScript добавьте в <code>index.html</code>:
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;link rel="stylesheet" href="/src/scss/app.scss"&gt;</code></pre>
+                            </div>
+                            <p>
+                                В режиме разработки Vite обрабатывает SCSS напрямую через sourcemaps.
+                                В production-сборке SCSS компилируется в CSS автоматически.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="first-interface">
+                            <h2>Создание простого интерфейса <a aria-label="Ссылка на раздел" href="#first-interface">#</a></h2>
+                            <p>
+                                Используйте утилиты и компоненты Claw для создания структуры страницы.
+                                Классы <code>d-flex</code>, <code>gap-16</code> и <code>container</code>
+                                управляют раскладкой. Компоненты <code>card</code> и <code>btn</code>
+                                формируют визуальные элементы.
+                            </p>
+                            <div class="card mb-24">
+                                <div class="d-flex flex-column align-items-center gap-16 p-24">
+                                    <h3 class="text-center mb-0">Добро пожаловать</h3>
+                                    <p class="t2 text-center mb-0">Это пример карточки с кнопкой.</p>
+                                    <button type="button" class="btn btn-primary">Начать</button>
+                                </div>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="container"&gt;
+    &lt;div class="card"&gt;
+        &lt;div class="d-flex flex-column align-items-center gap-16 p-24"&gt;
+            &lt;h3&gt;Добро пожаловать&lt;/h3&gt;
+            &lt;p&gt;Это пример карточки с кнопкой.&lt;/p&gt;
+            &lt;button type="button" class="btn btn-primary"&gt;Начать&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="initialization">
+                            <h2>Инициализация JavaScript <a aria-label="Ссылка на раздел" href="#initialization">#</a></h2>
+                            <p>
+                                При подключении <code>src/js/app.js</code> автоматически инициализируются:
+                            </p>
+                            <ul>
+                                <li><strong>Header</strong> — скролл-эффект шапки (автоматически по классу <code>.header</code>)</li>
+                                <li><strong>Menu</strong> — мобильное меню-шторка (триггер через <code>data-menu</code>)</li>
+                                <li><strong>Modal</strong> — управление модальными окнами (атрибуты <code>data-modal-open</code>, <code>data-modal-close</code>)</li>
+                                <li><strong>Dropdown</strong> — выпадающие списки (класс <code>.dropdown-trigger</code> с опцией <code>method: 'hover'</code>)</li>
+                            </ul>
+                            <p>
+                                Для создания модального окна по клику на кнопку добавьте data-атрибуты:
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;button type="button" data-modal-open="modal-example"
+        data-modal-title="Заголовок окна"&gt;
+    Открыть модальное окно
+&lt;/button&gt;
+
+&lt;div class="modal" data-modal-id="modal-example"&gt;
+    &lt;div class="modal-dialog"&gt;
+        &lt;div class="modal-content"&gt;
+            &lt;div class="modal-header"&gt;
+                &lt;div class="modal-title"&gt;Заголовок&lt;/div&gt;
+                &lt;button data-modal-close&gt;✕&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class="modal-body"&gt;
+                Содержимое модального окна
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                            <p>
+                                Для управления Dropdown с кликом вместо hover передайте опцию при инициализации:
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>const dropdown = new Dropdown(trigger, { method: 'click' });</code></pre>
+                            </div>
+                            <div class="d-flex flex-wrap gap-12 mt-16">
+                                <a class="btn btn-primary" href="./customization.html">Настройка</a>
+                                <a class="btn" href="/components/dropdowns.html">Dropdown API</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк">
+                        <img src="/logo.svg" alt="logo" />
+                    </a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-github"></use>
+                        </svg>
+                        <span>Claw GitHub</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
+                        title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-telegram"></use>
+                        </svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
+                        title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-vk"></use>
+                        </svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer"
+                        title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- modals -->
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-cross"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все. Свяжитесь с нами любым удобным для Вас способом.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Сообщество в Телеграмм"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-telegram"></use>
+                            </svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected"
+                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-vk"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- scripts -->
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>
