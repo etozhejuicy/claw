@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Списки — Клешня (Claw)</title>
+    <meta name="description" content="Документация списков Claw: ul, ol, li, маркеры в цвет темы, стили и примеры HTML-разметки.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="/components/badges.html">Бейджи</a></li>
+                                <li><a href="/components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="/components/tabs.html">Табы</a></li>
+                                <li><a href="/components/pagination.html">Пагинация</a></li>
+                                <li><a href="/components/lists.html">Списки</a></li>
+                                <li><a href="/components/tables.html">Таблицы</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="#lists-basic">Базовые списки</a></li>
+                                <li><a href="#lists-styling">Стилизация</a></li>
+                                <li><a href="#lists-nested">Вложенные списки</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Списки</h1>
+                        <p class="t1">
+                            Базовые стили для HTML-списков <code>ul</code> и <code>ol</code>.
+                            Маркеры списков автоматически окрашиваются в текущий цвет темы через <code>--theme-color</code>.
+                        </p>
+
+                        <article class="mb-40" id="lists-basic">
+                            <h2>Базовые списки <a aria-label="Ссылка на раздел" href="#lists-basic">#</a></h2>
+                            <p>
+                                Claw применяет базовые стили к <code>ul</code> и <code>ol</code> глобально:
+                                <code>padding-left: 20px</code> для вложенности,
+                                <code>margin-bottom: 0.5em</code> для каждого <code>li</code>.
+                            </p>
+
+                            <h3>Маркированный список</h3>
+                            <ul class="mb-24">
+                                <li>Первый элемент</li>
+                                <li>Второй элемент</li>
+                                <li>Третий элемент</li>
+                            </ul>
+
+                            <h3>Нумерованный список</h3>
+                            <ol class="mb-24">
+                                <li>Первый шаг</li>
+                                <li>Второй шаг</li>
+                                <li>Третий шаг</li>
+                            </ol>
+                        </article>
+
+                        <article class="mb-40" id="lists-styling">
+                            <h2>Стилизация маркеров <a aria-label="Ссылка на раздел" href="#lists-styling">#</a></h2>
+                            <p>
+                                Маркеры списков (<code>::marker</code>) используют <code>color: var(--theme-color)</code>,
+                                который по умолчанию равен <code>var(--primary)</code> (<code>#b52a33</code>).
+                            </p>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>:root {
+    --theme-color: var(--primary);
+}</code></pre>
+                            </div>
+                            <div class="alert alert-primary d-block">
+                                Чтобы изменить цвет маркеров, переопределите <code>--theme-color</code>
+                                в <code>:root</code> или на родительском элементе.
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="lists-nested">
+                            <h2>Вложенные списки <a aria-label="Ссылка на раздел" href="#lists-nested">#</a></h2>
+                            <p>
+                                Вложенные списки автоматически получают дополнительный padding и нумерацию:
+                            </p>
+                            <ul class="mb-24">
+                                <li>Первый уровень
+                                    <ol>
+                                        <li>Второй уровень</li>
+                                        <li>Второй уровень
+                                            <ul>
+                                                <li>Третий уровень</li>
+                                                <li>Третий уровень</li>
+                                            </ul>
+                                        </li>
+                                    </ol>
+                                </li>
+                                <li>Первый уровень</li>
+                            </ul>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="/components/tables.html">Таблицы</a>
+                            <a class="btn" href="/components/index.html">Все компоненты</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

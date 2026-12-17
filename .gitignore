@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+*.gigacode
+.gigacode
+.gigacode/*
+.gigacode/settings.json
 
 # Editor directories and files
 .vscode/*

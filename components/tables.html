@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Таблицы — Клешня (Claw)</title>
+    <meta name="description" content="Документация таблиц Claw: table-wrapper для горизонтального скролла, кастомный скроллбар, утилиты для ячеек.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="/components/badges.html">Бейджи</a></li>
+                                <li><a href="/components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="/components/tabs.html">Табы</a></li>
+                                <li><a href="/components/pagination.html">Пагинация</a></li>
+                                <li><a href="/components/lists.html">Списки</a></li>
+                                <li><a href="/components/tables.html">Таблицы</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="#table-wrapper">Обёртка таблицы</a></li>
+                                <li><a href="#table-scroll">Горизонтальный скролл</a></li>
+                                <li><a href="#table-styling">Стилизация ячеек</a></li>
+                                <li><a href="#table-scrollbar">Кастомный скроллбар</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Таблицы</h1>
+                        <p class="t1">
+                            Claw использует обёртку <code>.table-wrapper</code> для обеспечения
+                            горизонтального скролла широких таблиц. Стилизация ячеек выполняется
+                            через утилиты borders, spacing, text.
+                        </p>
+
+                        <article class="mb-40" id="table-wrapper">
+                            <h2>Обёртка таблицы <a aria-label="Ссылка на раздел" href="#table-wrapper">#</a></h2>
+                            <p>
+                                Оборачивайте <code>&lt;table&gt;</code> в <code>.table-wrapper</code>
+                                для активации горизонтального скролла на узких экранах.
+                            </p>
+                            <div class="table-wrapper mb-24">
+                                <table class="w-100">
+                                    <thead>
+                                        <tr>
+                                            <th class="p-8 text-left border border-grey-blue bg-ice">Имя</th>
+                                            <th class="p-8 text-left border border-grey-blue bg-ice">Роль</th>
+                                            <th class="p-8 text-left border border-grey-blue bg-ice">Статус</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="p-8 border border-grey-blue">Алексей</td>
+                                            <td class="p-8 border border-grey-blue">Разработчик</td>
+                                            <td class="p-8 border border-grey-blue"><span class="badge bg-green">Активен</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-8 border border-grey-blue">Мария</td>
+                                            <td class="p-8 border border-grey-blue">Дизайнер</td>
+                                            <td class="p-8 border border-grey-blue"><span class="badge bg-primary">В отпуске</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-8 border border-grey-blue">Дмитрий</td>
+                                            <td class="p-8 border border-grey-blue">Тимлид</td>
+                                            <td class="p-8 border border-grey-blue"><span class="badge bg-green">Активен</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="table-wrapper"&gt;
+    &lt;table class="w-100"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th class="p-8 text-left border border-grey-blue bg-ice"&gt;Имя&lt;/th&gt;
+                &lt;th class="p-8 text-left border border-grey-blue bg-ice"&gt;Роль&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td class="p-8 border border-grey-blue"&gt;Алексей&lt;/td&gt;
+                &lt;td class="p-8 border border-grey-blue"&gt;Разработчик&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="table-scroll">
+                            <h2>Горизонтальный скролл <a aria-label="Ссылка на раздел" href="#table-scroll">#</a></h2>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Свойство</th><th>Значение</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>overflow-x</code></td><td><code>auto</code></td></tr>
+                                    <tr><td><code>overflow-y</code></td><td><code>hidden</code></td></tr>
+                                    <tr><td>Высота скроллбара</td><td><code>var(--scrollbar-size)</code> = 8px</td></tr>
+                                </tbody>
+                            </table>
+                            <p>
+                                Если таблица не помещается в экран, <code>.table-wrapper</code> автоматически
+                                включает горизонтальную прокрутку. Пользователь может прокрутить таблицу пальцем на мобильных.
+                            </p>
+                        </article>
+
+                        <article class="mb-40" id="table-styling">
+                            <h2>Стилизация ячеек <a aria-label="Ссылка на раздел" href="#table-styling">#</a></h2>
+                            <p>
+                                Стили ячеек формируются через утилиты Claw. Таблица не содержит встроенных стилей —
+                                используйте классы <code>border</code>, <code>p-*</code>, <code>bg-*</code>, <code>text-*</code> напрямую.
+                            </p>
+                            <table class="table mb-24">
+                                <thead><tr><th>Задача</th><th>Классы</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Граница ячейки</td><td><code>border border-grey-blue</code></td></tr>
+                                    <tr><td>Отступы ячейки</td><td><code>p-8</code>, <code>pt-4</code>, <code>pb-4</code></td></tr>
+                                    <tr><td>Фон заголовка</td><td><code>bg-ice</code></td></tr>
+                                    <tr><td>Выравнивание текста</td><td><code>text-left</code>, <code>text-center</code>, <code>text-right</code></td></tr>
+                                    <tr><td>Бейдж в ячейке</td><td><code>&lt;span class="badge bg-green"&gt;Активен&lt;/span&gt;</code></td></tr>
+                                </tbody>
+                            </table>
+                        </article>
+
+                        <article class="mb-40" id="table-scrollbar">
+                            <h2>Кастомный скроллбар <a aria-label="Ссылка на раздел" href="#table-scrollbar">#</a></h2>
+                            <p>
+                                Скроллбар таблицы стилизуется через <code>@include webkit_scrollbar</code>:
+                            </p>
+                            <table class="table">
+                                <thead><tr><th>Часть</th><th>Цвет</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Track (фон)</td><td><code>var(--surface)</code></td></tr>
+                                    <tr><td>Thumb (ползунок)</td><td><code>var(--primary)</code> (#b52a33)</td></tr>
+                                    <tr><td>Ширина/высота</td><td><code>var(--scrollbar-size)</code> = 8px</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="alert alert-primary d-block mt-16">
+                                Скроллбар отображается только при переполнении содержимого.
+                                На macOS по умолчанию скроллбар скрыт и появляется при прокрутке.
+                            </div>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="/components/index.html">Все компоненты</a>
+                            <a class="btn" href="/utilities/borders.html">Границы</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

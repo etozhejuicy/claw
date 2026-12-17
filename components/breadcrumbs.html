@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Хлебные крошки — Клешня (Claw)</title>
+    <meta name="description" content="Документация хлебных крошек Claw: базовый класс breadcrumbs, навигация, стили и примеры HTML-разметки.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="/install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="/components/index.html">Компоненты</a>
+                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
+                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <ul>
+                                <li><a href="/components/alerts.html">Алерты</a></li>
+                                <li><a href="/components/buttons.html">Кнопки</a></li>
+                                <li><a href="/components/cards.html">Карточки</a></li>
+                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="/components/badges.html">Бейджи</a></li>
+                                <li><a href="/components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="/components/tabs.html">Табы</a></li>
+                                <li><a href="/components/pagination.html">Пагинация</a></li>
+                                <li><a href="/components/lists.html">Списки</a></li>
+                                <li><a href="/components/tables.html">Таблицы</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/utilities/index.html">Утилиты</a></li>
+                        <li><a href="/about/index.html">О нас</a></li>
+                    </ul>
+                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                        </a>
+                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="#breadcrumbs">Базовые хлебные крошки</a></li>
+                                <li><a href="#breadcrumbs-styling">Стилизация</a></li>
+                                <li><a href="#breadcrumbs-long">Длинные крошки</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Хлебные крошки</h1>
+                        <p class="t1">
+                            Компонент навигационной цепочки показывает иерархию страницы.
+                            Класс <code>breadcrumbs</code> автоматически поддерживает горизонтальную прокрутку.
+                        </p>
+
+                        <article class="mb-40" id="breadcrumbs">
+                            <h2>Базовые хлебные крошки <a aria-label="Ссылка на раздел" href="#breadcrumbs">#</a></h2>
+                            <nav class="breadcrumbs mb-24" aria-label="Хлебные крошки">
+                                <a href="/">Главная</a>
+                                <span>|</span>
+                                <a href="/components/">Компоненты</a>
+                                <span>|</span>
+                                <span class="last">Хлебные крошки</span>
+                            </nav>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;nav class="breadcrumbs" aria-label="Хлебные крошки"&gt;
+    &lt;a href="/"&gt;Главная&lt;/a&gt;
+    &lt;span&gt;|&lt;/span&gt;
+    &lt;a href="/components/"&gt;Компоненты&lt;/a&gt;
+    &lt;span&gt;|&lt;/span&gt;
+    &lt;span&gt;Хлебные крошки&lt;/span&gt;
+&lt;/nav&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="breadcrumbs-styling">
+                            <h2>Стилизация <a aria-label="Ссылка на раздел" href="#breadcrumbs-styling">#</a></h2>
+                            <table class="table mb-24">
+                                <thead>
+                                    <tr><th>Элемент</th><th>Стиль</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>.breadcrumbs &gt; a</code></td><td>Цвет <code>var(--grey)</code>, без переноса строк</td></tr>
+                                    <tr><td><code>.breadcrumbs &gt; :last-child</code></td><td>Цвет <code>var(--black)</code>, выделяет текущую страницу</td></tr>
+                                    <tr><td><code>.breadcrumbs &gt; :nth-child(even)</code></td><td>Сепаратор <code>|</code> через псевдоэлемент, ширина 4px</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="alert alert-primary d-block">
+                                Сепараторы генерируются автоматически через <code>::before</code> псевдоэлемент.
+                                Используйте <code>&lt;span&gt;|&lt;/span&gt;</code> для всех разделителей кроме последнего элемента.
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="breadcrumbs-long">
+                            <h2>Длинные крошки <a aria-label="Ссылка на раздел" href="#breadcrumbs-long">#</a></h2>
+                            <p>
+                                Breadcrumbs поддерживают горизонтальную прокрутку на узких экранах.
+                                Пользователь может прокрутить список вбок.
+                            </p>
+                            <div class="breadcrumbs mb-24" aria-label="Хлебные крошки">
+                                <a href="/">Главная</a>
+                                <span>|</span>
+                                <a href="/catalog/">Каталог</a>
+                                <span>|</span>
+                                <a href="/catalog/electronics/">Электроника</a>
+                                <span>|</span>
+                                <a href="/catalog/electronics/phones/">Телефоны</a>
+                                <span>|</span>
+                                <span>Модель X-2000</span>
+                            </div>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="/components/tabs.html">Табы</a>
+                            <a class="btn" href="/components/index.html">Все компоненты</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>
