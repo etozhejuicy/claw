@@ -1,0 +1,12 @@
+// Documentation is a consumer of the public core, with its own presentation.
+@import "../../src/scss/claw";
+@import "layouts/shell-tokens";
+@import "tokens";
+@import "components/code-block";
+@import "components/quote-block";
+@import "layouts/claw-header";
+@import "layouts/claw-footer";
+@import "layouts/claw-menu";
+@import "layouts/claw-slider";
+@import "layouts/claw-docs";
+@import "layouts/shell-base";

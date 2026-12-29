@@ -1,5 +1,5 @@
-// Original Claw layout, isolated from the optional commerce layout.
-:where(html:not(.layout-commerce)) .header {
+// Documentation site layout.
+:where(html) .header {
 	position: sticky;
 	top: 0;
 	left: 0;

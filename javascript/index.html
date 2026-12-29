@@ -28,7 +28,7 @@
     <meta name="theme-color" content="#ffffff">
 
     <title>JavaScript API — Клешня (Claw)</title>
-    <meta name="description" content="JavaScript API Клешни: Modal, Dropdown, Header, Menu. Инициализация, методы, события, data-атрибуты, доступность.">
+    <meta name="description" content="JavaScript API Клешни: Modal, Dropdown, Tabs. Инициализация, методы, события, data-атрибуты, доступность.">
 
     <style>
         :root {
@@ -133,8 +133,7 @@
                     <div class="content">
                         <h1>JavaScript API</h1>
                         <p class="t1">
-                            Claw предоставляет пять JavaScript-классов для интерактивности интерфейсов.
-                            Все классы инициализируются автоматически через <code>src/js/app.js</code>.
+                            Публичный API Claw предоставляет три класса: Modal, Dropdown и Tabs. Чистые импорты доступны через <code>src/js/index.js</code>, автоинициализация — через <code>src/js/auto.js</code> или <code>src/js/app.js</code>. Header и Menu принадлежат только сайту документации.
                         </p>
 
                         <article class="mb-40" id="overview">
@@ -170,19 +169,19 @@
                                         </tr>
                                         <tr>
                                             <td><code>Header</code></td>
-                                            <td><code>src/js/class/Header.js</code></td>
+                                            <td><code>docs/js/class/Header.js</code></td>
                                             <td>Автоматический singleton</td>
-                                            <td>Эффект скролла шапки</td>
+                                            <td>Сайт документации: эффект скролла шапки</td>
                                         </tr>
                                         <tr>
                                             <td><code>Menu</code></td>
-                                            <td><code>src/js/class/Menu.js</code></td>
+                                            <td><code>docs/js/class/Menu.js</code></td>
                                             <td>Автоматический singleton</td>
-                                            <td>Мобильное меню-шторка</td>
+                                            <td>Сайт документации: мобильное меню-шторка</td>
                                         </tr>
                                         <tr>
                                             <td>—</td>
-                                            <td><code>src/js/modules/isDarkTheme.js</code></td>
+                                            <td><code>docs/js/modules/isDarkTheme.js</code></td>
                                             <td>Автоматический модуль</td>
                                             <td>Тёмная тема</td>
                                         </tr>
@@ -229,7 +228,7 @@
                         <article class="mb-40" id="header-section">
                             <h2>Header <a aria-label="Ссылка на раздел" href="#header-section">#</a></h2>
                             <p>
-                                Класс Header добавляет класс <code>.scrolled</code> к шапке при прокрутке.
+                                Служебный класс сайта документации Header добавляет класс <code>.scrolled</code> к шапке при прокрутке.
                             </p>
                             <ul>
                                 <li><strong>Инициализация:</strong> автоматический singleton</li>
@@ -241,7 +240,7 @@
                         <article class="mb-40" id="menu-section">
                             <h2>Menu <a aria-label="Ссылка на раздел" href="#menu-section">#</a></h2>
                             <p>
-                                Класс Menu управляет мобильным меню-шторкой.
+                                Служебный класс сайта документации Menu управляет мобильным меню-шторкой.
                             </p>
                             <ul>
                                 <li><strong>Инициализация:</strong> автоматический singleton</li>
@@ -253,7 +252,7 @@
                         <article class="mb-40" id="dark-theme-section">
                             <h2>Тёмная тема <a aria-label="Ссылка на раздел" href="#dark-theme-section">#</a></h2>
                             <p>
-                                Модуль <code>isDarkTheme.js</code> автоматически определяет предпочтительную тему:
+                                Служебный модуль сайта <code>isDarkTheme.js</code> автоматически определяет предпочтительную тему:
                             </p>
                             <ol>
                                 <li>Проверяет <code>localStorage.getItem('theme')</code></li>
@@ -325,7 +324,7 @@
         </div>
     </div>
 
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

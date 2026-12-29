@@ -663,7 +663,7 @@
     dropdown.close();</code></pre>
                             </div>
                             <p>
-                                Menu и Header подключаются общим app.js; повторная инициализация на странице не нужна.
+                                Menu и Header принадлежат сайту документации и подключаются через docs/js/app.js. В публичном ядре доступны Modal, Dropdown и Tabs; ручной импорт классов — из src/js/index.js.
                             </p>
                         </article>
                     </div>
@@ -762,7 +762,7 @@
     </div>
 
     <!-- scripts -->
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

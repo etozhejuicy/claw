@@ -1,5 +1,5 @@
-// Original Claw layout, isolated from the optional commerce layout.
-:where(html:not(.layout-commerce)) .slider {
+// Documentation site layout.
+:where(html) .slider {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -173,7 +173,7 @@
 }
 
 // slider-block
-:where(html:not(.layout-commerce)) .slider-block {
+:where(html) .slider-block {
 	position: relative;
 	overflow: hidden;
 

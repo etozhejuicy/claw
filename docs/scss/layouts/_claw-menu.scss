@@ -1,5 +1,5 @@
-// Original Claw layout, isolated from the optional commerce layout.
-:where(html:not(.layout-commerce)) .menu {
+// Documentation site layout.
+:where(html) .menu {
 	position: relative;
 	z-index: 1;
 	display: flex;
@@ -60,7 +60,7 @@
 		}
 	}
 
-	@at-root :where(html:not(.layout-commerce)).menu-is-open {
+	@at-root :where(html).menu-is-open {
 		& {
 			@include breakpoint("lg") {
 				width: 100vw;

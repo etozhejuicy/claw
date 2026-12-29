@@ -28,7 +28,7 @@
     <meta name="theme-color" content="#ffffff">
 
     <title>Лейауты — Клешня (Claw)</title>
-    <meta name="description" content="Структура страниц Claw: контейнеры, шапка, подвал, навбар, меню, модальные окна и слайдеры. Двухрежимная система — commerce и default.">
+    <meta name="description" content="Универсальные контейнеры, сетки и модальные окна Claw; отдельная оболочка документации.">
 
     <style>
         :root {
@@ -124,7 +124,7 @@
                             <ul>
                                 <li><a aria-current="page" href="./index.html">Лейауты</a></li>
                                 <li><a href="#overview">Обзор</a></li>
-                                <li><a href="#dual-modes">Два режима</a></li>
+                                <li><a href="#dual-modes">Ядро и документация</a></li>
                                 <li><a href="#layout-left">Layout-left</a></li>
                                 <li><a href="#layouts-grid">Layouts-grid</a></li>
                                 <li><a href="#page-layouts">Страницы</a></li>
@@ -135,16 +135,14 @@
                         <h1>Лейауты</h1>
                         <p class="t1">
                             Claw предоставляет систему лейаутов для организации структуры страниц.
-                            Лейауты включают контейнеры, сетки, а также готовые компоненты шапки,
-                            подвала, навигации и модальных окон.
+                            Лейауты включают контейнеры, сетки и модальные окна. Шапка, подвал и меню определяются конкретным сайтом.
                         </p>
 
                         <article class="mb-40" id="overview">
                             <h2>Обзор <a aria-label="Ссылка на раздел" href="#overview">#</a></h2>
                             <p>
                                 Лейауты Claw разделены на два уровня: базовые утилиты раскладки
-                                (container, grid, layout-left) и готовые компоненты страниц
-                                (header, footer, menu, modal).
+                                (container, grid, layout-left) и переиспользуемое модальное окно.
                             </p>
                             <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Обзор">
                                 <table class="table">
@@ -157,46 +155,15 @@
                                         <tr><td><code>utilities/_layouts-grid.scss</code></td><td>1</td><td>Grid-based лейауты 2x–5x</td></tr>
                                         <tr><td><code>utilities/_layouts.scss</code></td><td>1</td><td>Legacy flex-based лейауты 2x–5x</td></tr>
                                         <tr><td><code>utilities/_grid.scss</code></td><td>1</td><td>CSS Grid 1×1–12×12</td></tr>
-                                        <tr><td><code>layouts/_header.scss</code></td><td>2</td><td>Шапка (commerce + default)</td></tr>
-                                        <tr><td><code>layouts/_footer.scss</code></td><td>2</td><td>Подвал (commerce + default)</td></tr>
-                                        <tr><td><code>layouts/_menu.scss</code></td><td>2</td><td>Меню каталога</td></tr>
                                         <tr><td><code>layouts/_modal.scss</code></td><td>1</td><td>Модальное окно</td></tr>
-                                        <tr><td><code>layouts/_navbar.scss</code></td><td>1</td><td>Нижний навбар</td></tr>
-                                        <tr><td><code>layouts/_slider.scss</code></td><td>2</td><td>Слайдер</td></tr>
                                     </tbody>
                                 </table>
                             </div>
                         </article>
 
                         <article class="mb-40" id="dual-modes">
-                            <h2>Два режима <a aria-label="Ссылка на раздел" href="#dual-modes">#</a></h2>
-                            <p>
-                                Claw поддерживает два режима раскладки через CSS-селектор на элементе <code>html</code>:
-                            </p>
-                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Два режима">
-                                <table class="table">
-                                    <thead>
-                                        <tr><th scope="col">Режим</th><th scope="col">Селектор</th><th scope="col">Описание</th></tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>Default (Claw)</strong></td>
-                                            <td><code>html:not(.layout-commerce)</code></td>
-                                            <td>Классическая структура страницы: header, main, footer</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Commerce</strong></td>
-                                            <td><code>html.layout-commerce</code></td>
-                                            <td>Электронная коммерция: header с корзиной, catalog overlay, navbar, slider</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p>
-                                В commerce-режиме <code>body</code> получает нижний отступ на высоту навбара
-                                при наличии <code>.navbar</code>. Оверлей блокировки прокрутки также
-                                доступен через <code>html.layout-commerce::before</code>.
-                            </p>
+                            <h2>Ядро и документация <a aria-label="Ссылка на раздел" href="#dual-modes">#</a></h2>
+                            <p>Публичные стили подключаются через <code>src/scss/claw.scss</code>. Сайт документации добавляет собственные шапку, подвал, меню и компоновку через <code>docs/scss/app.scss</code>. Они не являются частью API фреймворка.</p>
                         </article>
 
                         <article class="mb-40" id="layout-left">
@@ -253,21 +220,17 @@
 
                             <h3>Header</h3>
                             <p>
-                                Две версии шапки: классическая Claw-шапка (<code>_claw-header.scss</code>, sticky)
-                                и commerce-шапка (<code>_header.scss</code>, grid-based).
-                                JavaScript-класс <code>Header</code> добавляет класс <code>.scrolled</code>
-                                при прокрутке.
+                                Шапка текущего сайта находится в <code>docs/scss/layouts/_claw-header.scss</code>. Служебный класс <code>Header</code> сайта добавляет <code>.scrolled</code> при прокрутке.
                             </p>
 
                             <h3>Footer</h3>
                             <p>
-                                Commerce-футер (<code>_footer.scss</code>) содержит три секции (top, middle, bottom).
-                                Default-футер (<code>_claw-footer.scss</code>) — минимальная версия.
+                                Футер документации (<code>docs/scss/layouts/_claw-footer.scss</code>) отделён от ядра.
                             </p>
 
                             <h3>Menu</h3>
                             <p>
-                                Мобильное меню-шторка (<code>_menu.scss</code>) управляется JavaScript-классом <code>Menu</code>.
+                                Меню текущего сайта (<code>docs/scss/layouts/_claw-menu.scss</code>) управляется служебным классом <code>docs/js/class/Menu.js</code>.
                                 Активируется через атрибут <code>data-menu</code> на кнопке-триггере.
                                 SVG-иконка меняется между <code>#icon-menu</code> и <code>#icon-cross</code>.
                             </p>
@@ -278,18 +241,6 @@
                                 Поддерживает data-атрибуты <code>data-modal-open</code>, <code>data-modal-close</code>,
                                 <code>data-modal-generate</code>. Автоматически управляет фокусом, блокировкой прокрутки
                                 и клавишами Escape / Tab.
-                            </p>
-
-                            <h3>Navbar</h3>
-                            <p>
-                                Нижний навбар (<code>_navbar.scss</code>) — для desktop (xl+).
-                                Commerce-элемент, показывающий фиксированные действия внизу экрана.
-                            </p>
-
-                            <h3>Slider</h3>
-                            <p>
-                                Слайдер (<code>_slider.scss</code>) — commerce-компонент с hero, продуктами,
-                                категориями и thumbnail-вариантами.
                             </p>
                         </article>
 
@@ -357,7 +308,7 @@
         </div>
     </div>
 
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

@@ -143,101 +143,49 @@
                             <h2>Общая структура <a aria-label="Ссылка на раздел" href="#overview">#</a></h2>
                             <div class="code-block" data-code-block="">
                                 <pre><code>claw/
-├── index.html                  # Главная страница
-├── vite.config.js              # Конфигурация сборки
-├── package.json                # Зависимости и скрипты
-│
 ├── src/
 │   ├── scss/
-│   │   ├── app.scss            # Точка входа SCSS
-│   │   ├── _utilities.scss     # Агрегатор утилит
-│   │   ├── _components.scss    # Агрегатор компонентов
-│   │   ├── _layouts.scss       # Агрегатор лейаутов
-│   │   ├── _config.scss        # Конфигурация темы
-│   │   │
-│   │   ├── utilities/          # Утилиты и дизайн-токены
-│   │   │   ├── _root.scss          # CSS custom properties (дизайн-токены)
-│   │   │   ├── _variables.scss     # SCSS-карты (breakpoints, colors, steps…)
-│   │   │   ├── _functions.scss     # SCSS-функции
-│   │   │   ├── _mixin.scss         # Все миксины
-│   │   │   ├── _colors.scss        # Карта цветов
-│   │   │   ├── _button-themes.scss # Темы кнопок
-│   │   │   ├── _spacing.scss       # Утилиты отступов
-│   │   │   ├── _flex.scss          # Flexbox утилиты
-│   │   │   ├── _grid.scss          # Grid утилиты
-│   │   │   ├── _display.scss       # Display утилиты
-│   │   │   ├── _size.scss          # Размеры (w, h, mw, mh)
-│   │   │   ├── _border.scss        # Границы
-│   │   │   ├── _shadow.scss        # Тени
-│   │   │   ├── _radius.scss        # Скругления
-│   │   │   └── _position.scss      # Позиционирование
-│   │   │
-│   │   ├── components/         # Стили компонентов
-│   │   │   ├── _button.scss        # Кнопки
-│   │   │   ├── _card.scss          # Карточки
-│   │   │   ├── _alert.scss         # Уведомления
-│   │   │   ├── _dropdown.scss      # Выпадающие списки
-│   │   │   ├── _tab.scss           # Табы
-│   │   │   ├── _pagination.scss    # Пагинация
-│   │   │   └── …                     # 31 компонент
-│   │   │
-│   │   ├── layouts/            # Лейауты страниц
-│   │   │   ├── _header.scss        # Шапка
-│   │   │   ├── _footer.scss        # Подвал
-│   │   │   ├── _modal.scss         # Модальные окна
-│   │   │   ├── _menu.scss          # Меню
-│   │   │   └── …                     # 12 лейаутов
-│   │   │
-│   │   └── vendor/             # Сторонние стили
-│   │       └── _glightbox.scss     # GLightbox
-│   │
+│   │   ├── claw.scss         # Публичное ядро
+│   │   ├── app.scss          # Совместимый вход ядра
+│   │   ├── _utilities.scss
+│   │   ├── _components.scss
+│   │   ├── _layouts.scss      # Modal
+│   │   ├── utilities/        # Токены, функции, миксины
+│   │   ├── components/       # Универсальный UI
+│   │   └── layouts/          # Modal
 │   └── js/
-│       ├── app.js              # Точка входа JavaScript
-│       ├── class/              # Классы компонентов
-│       │   ├── Modal.js          # Модальные окна
-│       │   ├── Dropdown.js       # Выпадающие списки
-│       │   ├── Header.js         # Шапка со скроллом
-│       │   └── Menu.js           # Мобильное меню
-│       └── modules/            # Вспомогательные модули
-│           └── isDarkTheme.js    # Тёмная тема
-│
-├── components/                 # HTML-документация компонентов
-├── install/                    # HTML-документация установки
-├── utilities/                  # HTML-документация утилит
-├── foundations/                # HTML-документация основ
-├── layouts/                    # HTML-документация лейаутов
-├── about/                      # HTML-документация о проекте
-├── public/                     # Статические файлы (логотипы, иконки)
-└── dist/                       # Результат сборки (игнорируется в Git)
-</code></pre>
+│       ├── index.js           # Чистый публичный API
+│       ├── auto.js            # Автоинициализация в браузере
+│       ├── app.js             # Ядро CSS + auto
+│       └── class/             # Modal, Dropdown, Tabs
+├── docs/
+│   ├── scss/                  # Оформление сайта документации
+│   └── js/                    # Header, Menu, тема сайта
+├── components/, install/, foundations/, javascript/, …
+│                              # HTML-страницы (текущие URL)
+├── public/                    # Ресурсы сайта
+├── tests/
+├── vite.config.js
+├── package.json
+└── dist/                      # Пока результат сборки сайта</code></pre>
                             </div>
                         </article>
 
                         <article class="mb-40" id="entry-points">
                             <h2>Точки входа <a aria-label="Ссылка на раздел" href="#entry-points">#</a></h2>
 
-                            <h3>SCSS: <code>src/scss/app.scss</code></h3>
-                            <p>
-                                Единственная точка входа для стилей. Порядок импорта детерминирован:
-                            </p>
-                            <ol>
-                                <li>Vendor-стили (<code>glightbox</code>)</li>
-                                <li>Утилиты (<code>_utilities.scss</code>) — root, переменные, миксины, генераторы классов</li>
-                                <li>Конфигурация (<code>_config.scss</code>) — тёмная тема</li>
-                                <li>Компоненты (<code>_components.scss</code>) — все 31 компонент</li>
-                                <li>Лейауты (<code>_layouts.scss</code>) — 12 страницных лейаутов</li>
-                                <li>Глобальные стили (html, body, main, section)</li>
-                            </ol>
-
-                            <h3>JavaScript: <code>src/js/app.js</code></h3>
-                            <p>
-                                Точка входа для JavaScript. Импортирует и инициализирует:
-                            </p>
+                            <h3>Публичные стили</h3>
                             <ul>
-                                <li>SCSS-стили</li>
-                                <li>Модуль тёмной темы</li>
-                                <li>Классы Header, Menu, Modal, Dropdown</li>
+                                <li><code>src/scss/claw.scss</code> — токены, Sass API, утилиты, UI и базовые стили; <code>app.scss</code> — совместимый вход.</li>
                             </ul>
+                            <h3>Публичный JavaScript</h3>
+                            <ul>
+                                <li><code>src/js/index.js</code> — классы Modal, Dropdown и Tabs без автоматической инициализации.</li>
+                                <li><code>src/js/auto.js</code> — автоинициализация интерактивных компонентов в браузере.</li>
+                                <li><code>src/js/app.js</code> — совместимый вход: ядро SCSS и auto.js.</li>
+                            </ul>
+                            <h3>Документация</h3>
+                            <p><code>docs/js/app.js</code> подключает публичные компоненты и <code>docs/scss/app.scss</code>, содержащий только оформление сайта поверх ядра. Header и Menu не являются частью публичного API.</p>
                         </article>
 
                         <article class="mb-40" id="component-organization">
@@ -312,11 +260,11 @@
 }</code></pre>
                             </div>
                             <p>
-                                Каждый HTML-документ содержит <code>&lt;script type="module" src="/src/js/app.js"&gt;&lt;/script&gt;</code>,
+                                Каждая страница документации содержит <code>&lt;script type="module" src="/docs/js/app.js"&gt;&lt;/script&gt;</code>,
                                 что обеспечивает автоматическое подключение стилей и скриптов.
                             </p>
                             <p>
-                                Production-сборка использует базовый путь <code>/claw/</code>
+                                Текущая production-сборка сайта использует базовый путь <code>/claw/</code>
                                 для деплоя на GitHub Pages.
                             </p>
 
@@ -385,7 +333,7 @@
         </div>
     </div>
 
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

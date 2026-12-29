@@ -146,11 +146,11 @@
                                 <pre><code>// Автоматически из app.js
 // window.modal доступен глобально
 
-// Ручная инициализация (не требуется)
-import modal from './src/js/class/Modal.js';
+// Ручная инициализация (если не используется auto.js)
+import { modal } from './src/js/auto.js';
 
 // Или класс
-import { Modal } from './src/js/class/Modal.js';
+import { Modal } from './src/js/index.js';
 const myModal = new Modal();</code></pre>
                             </div>
                         </article>
@@ -334,7 +334,7 @@ modal.el.addEventListener('modal:closed', (e) => {
     &lt;div class="modal-content"&gt;
         &lt;div class="modal-header"&gt;
             &lt;div class="modal-title"&gt;&lt;/div&gt;
-            &lt;button class="btn-outline-white btn-close aspected"
+            &lt;button class="btn-close aspected"
                     type="button" data-modal-close&gt;✕&lt;/button&gt;
         &lt;/div&gt;
         &lt;div class="modal-body"&gt;&lt;/div&gt;
@@ -387,7 +387,7 @@ modal.el.addEventListener('modal:closed', (e) => {
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="modal-title">Статическое окно</div>
-                    <button class="btn-outline-white btn-close aspected" type="button" aria-label="Закрыть окно" data-modal-close>
+                    <button class="btn-close aspected" type="button" aria-label="Закрыть окно" data-modal-close>
                         <svg aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
                     </button>
                 </div>
@@ -420,7 +420,7 @@ modal.el.addEventListener('modal:closed', (e) => {
         </div>
     </div>
 
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

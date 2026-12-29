@@ -526,11 +526,6 @@
     line-height: 1;
     text-align: center;
 
-    &[data-cart-items="0"],
-    &[data-compare-items="0"],
-    &[data-favorite-items="0"] {
-      display: none;
-    }
   }
 }
 
@@ -959,54 +954,6 @@
   background: var(--white);
 }
 
-@mixin input-card-counter {
-  --btn-padding-x: var(--btn-size, 24px);
-  --btn-padding-y: 2px;
-  padding: var(--btn-padding-y) var(--btn-padding-x);
-  border: none;
-  border-width: var(--btn-border-width);
-  color: var(--primary);
-  @include t1-bold;
-  touch-action: manipulation;
-
-  &:not(:placeholder-shown) {
-    color: var(--navy);
-  }
-
-  &:hover {
-    border-color: var(--navy);
-  }
-
-  &:focus {
-    color: var(--black);
-    border-color: var(--black);
-
-    &::placeholder {
-      color: transparent;
-      transition: 0.25s ease-in-out;
-    }
-  }
-
-  &:user-invalid {
-    border-color: var(--error);
-  }
-
-  &.error,
-  &::spelling-error {
-    border-color: var(--error);
-  }
-
-  &:read-only,
-  &[readonly] {
-    border-color: var(--cloud);
-  }
-
-  &:disabled,
-  &[disabled] {
-    border-color: rgba(114, 132, 148, 0.125) !important;
-  }
-}
-
 // dropdown
 @mixin dropdown {
   position: absolute;
@@ -1243,47 +1190,6 @@
 }
 
 // navigations
-@mixin header-nav {
-  @include breakpoint("lg") {
-    width: 100%;
-    padding: 10px;
-    border-top: 1px solid;
-    border-color: var(--cloud);
-    text-decoration: none;
-
-    &:last-of-type {
-      border-bottom: 1px solid;
-      border-color: var(--cloud);
-    }
-  }
-
-  & span {
-    &:first-of-type {
-      display: inline;
-
-      @include breakpoint("xxl") {
-        display: none;
-      }
-
-      @include breakpoint("lg") {
-        display: inline;
-      }
-    }
-
-    &:last-of-type {
-      display: none;
-
-      @include breakpoint("xxl") {
-        display: inline;
-      }
-
-      @include breakpoint("lg") {
-        display: none;
-      }
-    }
-  }
-}
-
 @mixin list-expanded {
   margin: 0;
   padding: 0;
@@ -1341,7 +1247,6 @@
         // &::after {
         // 	content: "\0042";
         // 	display: inline-block;
-        // 	font-family: "prorealty";
         // 	font-style: normal;
         // 	font-weight: normal;
         // 	line-height: 1;
@@ -1463,7 +1368,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      // font-family: "agrozap";
       font-size: smaller;
       color: var(--primary);
       margin-left: auto;
@@ -1523,86 +1427,6 @@
 
 @mixin masked-x {
   mask-image: linear-gradient(to right, rgb(0, 0, 0, 0) 0%, rgba(0, 0, 0) 2%, rgba(0, 0, 0) 98%, rgb(0, 0, 0, 0) 100%);
-}
-
-// dark header elements
-@mixin dark-header-elements {
-  --header-bg: var(--navy);
-  --header-fg: var(--white);
-  --header-accent: var(--primary-light);
-  --header-control-bg: transparent;
-  --header-control-hover-bg: transparent;
-  --header-control-fg: var(--white);
-  --header-control-border: var(--primary-light);
-  --header-search-radius: 0;
-  --header-placeholder: rgba(255, 255, 255, 0.5);
-  --header-divider: rgba(181, 42, 51, 0.15);
-  --header-catalog-shadow: 0px 1px 21px -8px var(--primary-light), inset 0px 1px 21px -8px var(--primary-light);
-
-  & .logo-dark {
-    display: none;
-  }
-
-  & .logo-light {
-    display: block;
-  }
-}
-
-// light header elements
-@mixin light-header-elements {
-  --header-bg: var(--white);
-  --header-fg: var(--black);
-  --header-accent: var(--primary);
-  --header-control-bg: var(--ice);
-  --header-control-hover-bg: var(--cloud);
-  --header-control-fg: var(--grey);
-  --header-control-border: transparent;
-  --header-search-radius: 8px;
-  --header-placeholder: var(--grey);
-  --header-divider: rgba(181, 42, 51, 0.2);
-  --header-catalog-shadow: none;
-
-  & .logo-dark {
-    display: block;
-  }
-
-  & .logo-light {
-    display: none;
-  }
-}
-
-// dark footer elements
-@mixin dark-footer-elements {
-  --footer-bg: var(--navy);
-  --footer-fg: var(--white);
-  --footer-accent: var(--primary-light);
-  --footer-divider: rgba(181, 42, 51, 0.15);
-  --footer-rating-fg: var(--grey);
-
-  & .logo-dark {
-    display: none;
-  }
-
-  & .logo-light {
-    display: block;
-  }
-}
-
-// light footer elements
-@mixin light-footer-elements {
-  --footer-bg: var(--white);
-  --footer-fg: var(--black);
-  --footer-accent: var(--primary);
-  --footer-divider: rgba(181, 42, 51, 0.2);
-  --footer-rating-fg: var(--graphite);
-
-  & .logo-dark {
-    display: block;
-  }
-
-  & .logo-light {
-    display: none;
-  }
 }
 
 

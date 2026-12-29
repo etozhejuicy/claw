@@ -1,0 +1,25 @@
+// Public Claw stylesheet. No documentation or commerce page-shell styles.
+@import "utilities";
+@import "config";
+@import "components";
+@import "layouts";
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--body-font-family);
+    font-size: var(--body-font-size);
+    @include paragraph;
+    background-color: var(--default-body-color);
+    color: var(--default-text-color);
+    -webkit-text-rendering: optimizeLegibility;
+    -moz-text-rendering: optimizeLegibility;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

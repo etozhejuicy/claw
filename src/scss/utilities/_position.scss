@@ -10,4 +10,7 @@
   bottom: 0;
 }
 
-.sticky-top { top: 90px; }
+.sticky-top { top: var(--sticky-top-offset, 0px); }
+
+.top-0 { top: 0 !important; }
+.right-0 { right: 0 !important; }

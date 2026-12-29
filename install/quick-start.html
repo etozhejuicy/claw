@@ -146,8 +146,7 @@
                         <article class="mb-40" id="minimal-document">
                             <h2>Минимальный HTML-документ <a aria-label="Ссылка на раздел" href="#minimal-document">#</a></h2>
                             <p>
-                                Создайте файл <code>index.html</code> с базовой разметкой. Claw требует подключения стилей,
-                                шрифтов и скриптов — всё это обеспечивается точкой входа <code>src/js/app.js</code>.
+                                Создайте файл <code>index.html</code> с базовой разметкой. Точка входа <code>src/js/app.js</code> подключает публичные стили и интерактивные компоненты; шапку, меню и футер проекта разработчик оформляет самостоятельно.
                             </p>
                             <div class="code-block" data-code-block="">
                                 <pre><code>&lt;!doctype html&gt;
@@ -156,7 +155,6 @@
     &lt;meta charset="UTF-8"&gt;
     &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
     &lt;title&gt;Мой проект на Claw&lt;/title&gt;
-    &lt;link rel="stylesheet" href="/src/scss/app.scss"&gt;
 &lt;/head&gt;
 &lt;body&gt;
     &lt;main&gt;
@@ -174,8 +172,7 @@
                         <article class="mb-40" id="connecting-framework">
                             <h2>Подключение фреймворка <a aria-label="Ссылка на раздел" href="#connecting-framework">#</a></h2>
                             <p>
-                                Файл <code>src/js/app.js</code> автоматически подключает все SCSS-стили,
-                                утилиты, компоненты и JavaScript-классы. Дополнительные подключения не требуются.
+                                Файл <code>src/js/app.js</code> подключает публичное ядро SCSS, Modal, Dropdown и Tabs. Стили сайта документации в него не входят.
                             </p>
                             <div class="code-block" data-code-block="">
                                 <pre><code>&lt;script type="module" src="/src/js/app.js"&gt;&lt;/script&gt;</code></pre>
@@ -184,7 +181,7 @@
                                 Для подключения только стилей без JavaScript добавьте в <code>index.html</code>:
                             </p>
                             <div class="code-block" data-code-block="">
-                                <pre><code>&lt;link rel="stylesheet" href="/src/scss/app.scss"&gt;</code></pre>
+                                <pre><code>&lt;link rel="stylesheet" href="/src/scss/claw.scss"&gt;</code></pre>
                             </div>
                             <p>
                                 В режиме разработки Vite обрабатывает SCSS напрямую через sourcemaps.
@@ -226,10 +223,9 @@
                                 При подключении <code>src/js/app.js</code> автоматически инициализируются:
                             </p>
                             <ul>
-                                <li><strong>Header</strong> — скролл-эффект шапки (автоматически по классу <code>.header</code>)</li>
-                                <li><strong>Menu</strong> — мобильное меню-шторка (триггер через <code>data-menu</code>)</li>
                                 <li><strong>Modal</strong> — управление модальными окнами (атрибуты <code>data-modal-open</code>, <code>data-modal-close</code>)</li>
                                 <li><strong>Dropdown</strong> — выпадающие списки (класс <code>.dropdown-trigger</code> с опцией <code>method: 'hover'</code>)</li>
+                                <li><strong>Tabs</strong> — переключаемые вкладки через <code>data-tab-open</code> / <code>data-tab-id</code></li>
                             </ul>
                             <p>
                                 Для создания модального окна по клику на кнопку добавьте data-атрибуты:
@@ -347,7 +343,7 @@
     </div>
 
     <!-- scripts -->
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

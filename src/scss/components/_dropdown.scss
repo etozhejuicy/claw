@@ -1,10 +1,9 @@
 // Claw JS requires .dropdown as an ancestor of the trigger and the panel as its next sibling.
-// The donor's inverted wrapper/panel naming also remains usable with its .open state.
+// Both wrapper/panel structures remain supported for existing integrations.
 .dropdown:not(:has(> .dropdown-wrapper)) { @include dropdown; }
 .dropdown:has(> .dropdown-wrapper) { position: relative; }
 .dropdown > .dropdown-wrapper { @include dropdown; }
 .dropdown-wrapper:has(> .dropdown) { position: relative; }
 .dropdown-trigger { @include dropdown-trigger; }
-.dropdown-wrapper#share-product-page > .dropdown { left: auto; right: 0; }
 .dropdown > .dropdown-wrapper > ul { padding-inline-start: 16px; }
 .dropdown-toggle-split { --btn-padding-x: 8px; }

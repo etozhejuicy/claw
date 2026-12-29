@@ -1,7 +1,6 @@
 // import's all components to the project
 @import "./components/animation";
 @import "./components/badge";
-@import "./components/banner";
 @import "./components/breadcrumbs";
 @import "./components/button";
 @import "./components/card";
@@ -31,7 +30,5 @@
 @import "./components/text";
 @import "./components/tooltip";
 
-// Claw documentation components.
+// Reusable notifications.
 @import "./components/alert";
-@import "./components/code-block";
-@import "./components/quote-block";

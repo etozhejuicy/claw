@@ -77,118 +77,6 @@
 			}
 		}
 
-		&:is(.isPriceRange) {
-			&::after,
-			&::before {
-				transition: 0.25s ease-in-out;
-			}
-
-			&::after {
-				content: "₽";
-			}
-
-			&:has(input:not(focus)),
-			&:has(input:placeholder-shown) {
-				&::after,
-				&::before {
-					color: var(--grey);
-				}
-			}
-		}
-
-		&:is(.isSquareRange) {
-			&::after {
-				content: "м²";
-			}
-		}
-
-		&:is(.isSquareHundredRange) {
-			&::after {
-				content: "";
-			}
-		}
-
-		&:is(.isMonthInput) {
-			&::after {
-				content: "мес";
-			}
-		}
-
-		&:is(.isAddressInput) {
-			&::after {
-				content: "";
-        width: 1em; height: 1em; background-color: currentColor;
-    -webkit-mask: var(--icon-location-mask) center / contain no-repeat;
-    mask: var(--icon-location-mask) center / contain no-repeat;
-				display: inline-block;
-				font-style: normal;
-				font-weight: normal;
-				line-height: 1;
-				-webkit-font-smoothing: antialiased;
-				-moz-osx-font-smoothing: grayscale;
-			}
-		}
-
-		&:is(.isFaforitesSearch) {
-			--input-padding-y: 4px;
-			--input-size: 32px;
-
-			& > input {
-				padding-left: 36px;
-			}
-
-			&::after {
-				@include t2;
-			}
-		}
-
-		&:is(.isSearchInput) {
-			&::after {
-				content: "\e921";
-				display: inline-block;
-				font-style: normal;
-				font-weight: normal;
-				line-height: 1;
-				-webkit-font-smoothing: antialiased;
-				-moz-osx-font-smoothing: grayscale;
-				transition: 0.25s ease-in-out;
-			}
-
-			&:has(input:focus),
-			&:has(input:not(:placeholder-shown)) {
-				&::after {
-					color: var(--green);
-				}
-			}
-
-			&:is(.header-search) {
-				&::after {
-					color: var(--primary);
-
-					@include break-interval("sm", "md") {
-						right: 20px;
-					}
-
-					.scrolled & {
-						@include breakpoint("sm") {
-							right: 20px;
-						}
-					}
-				}
-
-				&:has(input:focus),
-				&:has(input:not(:placeholder-shown)) {
-					&::after {
-						color: var(--primary);
-					}
-				}
-			}
-
-			& input {
-				appearance: textfield;
-			}
-		}
-
 		&.no-before {
 			&::before {
 				display: none;
@@ -234,13 +122,6 @@
 			gap: 16px;
 		}
 
-		.modal-catalog-filters & {
-			margin-bottom: 24px;
-
-			@include breakpoint("lg") {
-				margin-bottom: 16px;
-			}
-		}
 	}
 
 	&-block {
@@ -312,22 +193,6 @@
 				border-color: var(--error);
 				color: var(--error);
 			}
-		}
-	}
-}
-
-[data-form-block-title] {
-	& .counted-title {
-		display: inline-block;
-		margin-left: 4px;
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background-color: var(--green);
-		vertical-align: middle;
-
-		&[hidden] {
-			display: none !important;
 		}
 	}
 }

@@ -58,3 +58,20 @@
     }
   }
 }
+
+// The stand's fixed header determines the sidebar offset, not the public core.
+.claw-docs .sticky-top { --sticky-top-offset: 90px; }
+
+.docs-alpha-swatch {
+  height: 64px;
+  min-width: 120px;
+  border-radius: 8px;
+}
+.docs-alpha-25 { background-color: var(--primary-alpha-25); }
+.docs-alpha-12-5 { background-color: var(--primary-alpha-12-5); }
+
+@media print {
+  .header, .footer, .aside, .breadcrumbs, .slider-button, .slider-block-thumbnail {
+    display: none !important;
+  }
+}

@@ -1,0 +1,13 @@
+// Documentation page-shell variables. Not imported by claw.scss.
+:root {
+    --menu-link-color: var(--black-light);
+    --menu-dropdown-color: var(--white);
+    --slides-gap: 8px;
+    --header-size: 135px;
+    --header-scrolled-size: 89px;
+
+    @include breakpoint("xl") {
+        --header-size: 138px;
+        --header-scrolled-size: 138px;
+    }
+}

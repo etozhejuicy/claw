@@ -1,5 +1,5 @@
-// Original Claw layout, isolated from the optional commerce layout.
-:where(html:not(.layout-commerce)) .footer {
+// Documentation site layout.
+:where(html) .footer {
 	padding: 10px 0;
 	border-top: 1px solid color-mix(in srgb, var(--default-text-color) 15%, transparent);
 

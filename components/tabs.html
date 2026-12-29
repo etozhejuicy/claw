@@ -286,21 +286,7 @@
 
                         <article class="mb-40" id="tabs-variants">
                             <h2>Варианты табов <a aria-label="Ссылка на раздел" href="#tabs-variants">#</a></h2>
-                            <p>
-                                Claw поддерживает два специальных варианта табов:
-                            </p>
-
-                            <h3>tabs-products</h3>
-                            <p>
-                                Горизонтальный таб-каталог товаров. Определяет <code>--btn-size: 40px</code>,
-                                <code>border-radius: 0</code>, активная кнопка получает <code>--primary</code> underline.
-                            </p>
-                            <h3>tabs-categories</h3>
-                            <p>
-                                Вариант с горизонтальной полосой категорий. Кнопки — изображения размером
-                                <code>155px × 95px</code> (<code>105px × 64px</code> при lg).
-                                Активный таб отображается с фоном <code>--cloud</code> и <code>border-radius: 8px</code>.
-                            </p>
+                            <p>Обычные табы используют <code>.tabs-buttons</code> и <code>.tab</code>. Для длинного списка используйте <code>.tabs-nav</code> с горизонтальной прокруткой, как в примере выше. Внешний вид тематических табов задаёт проект.</p>
                         </article>
 
                         <article class="mb-40" id="tabs-state">
@@ -313,7 +299,7 @@
                                     <tbody>
                                         <tr><td>Активная панель</td><td><code>.tab.active</code></td><td>Показ + <code>animation: appear 0.5s</code></td></tr>
                                         <tr><td>Неактивная панель</td><td><code>.tab:not(.active)</code></td><td><code>display: none</code></td></tr>
-                                        <tr><td>Активная кнопка</td><td><code>.tab-button.active</code></td><td>Активная тема; в tabs-categories также подсветка и указатель</td></tr>
+                                        <tr><td>Активная кнопка</td><td><code>.tab-button.active</code></td><td>Активная тема кнопки</td></tr>
                                         <tr><td>Прокрутка</td><td><code>.tabs-buttons.is-dragging</code></td><td>Стиль состояния для дополнительного обработчика перетаскивания; базовый Tabs использует нативную прокрутку</td></tr>
                                     </tbody>
                                 </table>
@@ -388,7 +374,7 @@
         </div>
     </div>
 
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

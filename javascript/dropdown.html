@@ -155,7 +155,7 @@
                             <div class="code-block" data-code-block="">
                                 <pre><code>// app.js автоматически инициализирует существующие триггеры.
 // Для новых элементов, добавленных после загрузки:
-import Dropdown from './src/js/class/Dropdown.js';
+import { Dropdown } from './src/js/index.js';
 
 const trigger = document.querySelector('#new-dropdown-trigger');
 const dropdown = new Dropdown(trigger, { method: 'click' });</code></pre>
@@ -358,7 +358,7 @@ Dropdown.closeAll();</code></pre>
         </div>
     </div>
 
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>

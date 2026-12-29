@@ -1,0 +1,41 @@
+// Documentation page layout, never applied by the core alone.
+html {
+	scroll-behavior: smooth;
+	-webkit-overflow-scrolling: touch;
+	overflow-x: hidden;
+	overflow-y: auto;
+	@include webkit_scrollbar;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	overflow-x: clip;
+	@include webkit_scrollbar;
+}
+
+main {
+	flex: 1;
+}
+
+section {
+	--section-spacer: 100px;
+	position: relative;
+	z-index: 1;
+	display: block;
+	padding: var(--section-spacer) 0;
+
+	@include breakpoint("xl") {
+		--section-spacer: 80px;
+	}
+
+	@include breakpoint("md") {
+		--section-spacer: 60px;
+	}
+
+	&:first-of-type {
+		padding: calc(var(--section-spacer) / 2) 0 var(--section-spacer);
+	}
+}
+

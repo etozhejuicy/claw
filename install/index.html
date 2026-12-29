@@ -209,28 +209,27 @@
                             </h2>
                             <div class="code-block" data-code-block="">
                                 <pre><code>src/
-      scss/
-        app.scss
-        _utilities.scss
-        _config.scss
-        _components.scss
-        _layouts.scss
+    scss/
+        claw.scss       # Публичное ядро
+        app.scss        # Совместимый вход
         utilities/
-          _root.scss
-          _variables.scss
         components/
         layouts/
-        vendor/
-      js/
-        app.js
+    js/
+        index.js        # Классы без автоинициализации
+        auto.js         # Автоинициализация
+        app.js          # CSS + auto
         class/
-    public/
-    vite.config.js</code></pre>
+docs/
+    scss/
+    js/
+public/
+vite.config.js</code></pre>
                             </div>
                             <p>
                                 Точка входа
                                 <code>src/js/app.js</code>
-                                подключает SCSS и JavaScript-компоненты. Подключайте её на каждой странице, как в существующей документации.
+                                подключает публичное ядро SCSS и JavaScript-компоненты. Сайт документации использует отдельный docs/js/app.js.
                             </p>
                             <div class="code-block" data-code-block="">
                                 <pre><code>&lt;script type="module" src="/src/js/app.js"&gt;&lt;/script&gt;</code></pre>
@@ -397,7 +396,7 @@
     </div>
 
     <!-- scripts -->
-    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/docs/js/app.js"></script>
 </body>
 
 </html>
