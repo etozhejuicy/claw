@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Dropdown API — Клешня (Claw)</title>
+    <meta name="description" content="Полная документация API Dropdown: конструктор, open, close, toggle, closeAll, hover/click методы, aria-атрибуты и примеры.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+        <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+
+                <!-- Навигация в шапке -->
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="../install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="../components/index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
+                            <ul>
+                                <li><a href="../components/index.html">Все компоненты</a></li>
+                                <li><a href="../components/alerts.html">Алерты</a></li>
+                                <li><a href="../components/buttons.html">Кнопки</a></li>
+                                <li><a href="../components/cards.html">Карточки</a></li>
+                                <li><a href="../components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="../components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/badges.html">Бейджи</a></li>
+                                <li><a href="../components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="../components/tabs.html">Табы</a></li>
+                                <li><a href="../components/pagination.html">Пагинация</a></li>
+                                <li><a href="../components/lists.html">Списки</a></li>
+                                <li><a href="../components/tables.html">Таблицы</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="./index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="./index.html">JavaScript API</a></li>
+                                <li><a href="./modal.html">Modal</a></li>
+                                <li><a href="./dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../utilities/index.html">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
+                    </ul>
+
+                    <!-- Дополнительные кнопки -->
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кнопка вызова меню -->
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="claw-docs">
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="./index.html">JavaScript API</a></li>
+                                <li><a href="../utilities/api.html">Полный API</a></li>
+                                <li><a href="./modal.html">Modal</a></li>
+                                <li><a aria-current="page" href="./dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Dropdown API</h1>
+                        <p class="t1">
+                            Класс Dropdown управляет выпадающими списками. Поддерживает методы <code>hover</code>
+                            (открытие при наведении) и <code>click</code> (открытие при клике).
+                        </p>
+
+                        <article class="mb-40" id="dropdown-initialization">
+                            <h2>Инициализация <a aria-label="Ссылка на раздел" href="#dropdown-initialization">#</a></h2>
+                            <p>
+                                Dropdown создаётся автоматически для каждого элемента с классом <code>.dropdown-trigger</code>.
+                                По умолчанию используется hover; для клика укажите <code>data-dropdown-method="click"</code> на триггере. Для новых элементов можно создать экземпляр вручную.
+                            </p>
+                            <div class="card d-flex flex-wrap gap-12 mb-24">
+                                <div class="dropdown">
+                                    <button type="button" class="btn dropdown-trigger" aria-haspopup="true">Наведение / Enter</button>
+                                    <div class="dropdown-wrapper"><ul class="m-0"><li><a href="#dropdown-api">API Dropdown</a></li></ul></div>
+                                </div>
+                                <div class="dropdown">
+                                    <button type="button" class="btn dropdown-trigger" data-dropdown-method="click" aria-haspopup="true">По клику</button>
+                                    <div class="dropdown-wrapper"><ul class="m-0"><li><a href="#dropdown-api">API Dropdown</a></li></ul></div>
+                                </div>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>// app.js автоматически инициализирует существующие триггеры.
+// Для новых элементов, добавленных после загрузки:
+import Dropdown from './src/js/class/Dropdown.js';
+
+const trigger = document.querySelector('#new-dropdown-trigger');
+const dropdown = new Dropdown(trigger, { method: 'click' });</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="dropdown-api">
+                            <h2>Публичные методы <a aria-label="Ссылка на раздел" href="#dropdown-api">#</a></h2>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Публичные методы">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Метод</th><th scope="col">Тип</th><th scope="col">Описание</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>init()</code></td>
+                                            <td>Экземпляр</td>
+                                            <td>Настройка ARIA и привязка событий</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>toggle()</code></td>
+                                            <td>Экземпляр</td>
+                                            <td>Переключает состояние (открыть/закрыть)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>open()</code></td>
+                                            <td>Экземпляр</td>
+                                            <td>Открывает dropdown</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>close()</code></td>
+                                            <td>Экземпляр</td>
+                                            <td>Закрывает dropdown, очищает timeout</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>closeAll()</code></td>
+                                            <td><strong>static</strong></td>
+                                            <td>Закрывает все активные dropdown</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3>Примеры</h3>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>// Открыть dropdown
+dropdown.open();
+
+// Закрыть dropdown
+dropdown.close();
+
+// Переключить
+dropdown.toggle();
+
+// Закрыть все dropdown на странице
+Dropdown.closeAll();</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="dropdown-props">
+                            <h2>Публичные свойства <a aria-label="Ссылка на раздел" href="#dropdown-props">#</a></h2>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Публичные свойства">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Свойство</th><th scope="col">Тип</th><th scope="col">Описание</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>this.selector</code></td><td>Element</td><td>Триггер-элемент (кнопка/ссылка)</td></tr>
+                                        <tr><td><code>this.dropdownWrapper</code></td><td>Element</td><td>Обёртка dropdown (следующий элемент после trigger)</td></tr>
+                                        <tr><td><code>this.options</code></td><td>Object</td><td>Опции инициализации</td></tr>
+                                        <tr><td><code>this.method</code></td><td>String</td><td>Метод активации: <code>'hover'</code> или <code>'click'</code></td></tr>
+                                        <tr><td><code>this.closeTimeout</code></td><td>Number</td><td>ID таймаута для закрытия при hover</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="dropdown-options">
+                            <h2>Опции <a aria-label="Ссылка на раздел" href="#dropdown-options">#</a></h2>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Опции">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Опция</th><th scope="col">Тип</th><th scope="col">По умолчанию</th><th scope="col">Описание</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>method</code></td><td>String</td><td><code>'hover'</code></td><td>Метод активации: 'hover' или 'click'</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>const dropdown = new Dropdown(selector, {
+    method: 'click'  // или 'hover' (по умолчанию)
+});</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="dropdown-aria">
+                            <h2>Доступность <a aria-label="Ссылка на раздел" href="#dropdown-aria">#</a></h2>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Доступность">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Атрибут</th><th scope="col">Значение</th><th scope="col">Устанавливается</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>aria-expanded</code></td><td><code>false</code> / <code>true</code></td><td>На <code>.dropdown-trigger</code></td></tr>
+                                        <tr><td><code>aria-haspopup</code></td><td><code>true</code></td><td>На <code>.dropdown-trigger</code></td></tr>
+                                        <tr><td><code>aria-controls</code></td><td>ID dropdown-обёртки</td><td>На <code>.dropdown-trigger</code></td></tr>
+                                        <tr><td><code>id</code></td><td>Генерируемый ID</td><td>На dropdown-обёртке</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="dropdown-events">
+                            <h2>События <a aria-label="Ссылка на раздел" href="#dropdown-events">#</a></h2>
+                            <p>
+                                Dropdown не генерирует пользовательские события, но управляет
+                                DOM-состоянием:
+                            </p>
+                            <ul>
+                                <li><code>.dropdown-trigger--active</code> — добавляется при открытии, удаляется при закрытии</li>
+                                <li><code>.dropdown-wrapper--visible</code> — добавляется при открытии, удаляется при закрытии</li>
+                                <li>Для hover: <code>mouseleave</code> с <code>setTimeout(300ms)</code> задержкой закрытия</li>
+                                <li>Для touch: <code>touchstart</code> на мобильных устройствах</li>
+                            </ul>
+                        </article>
+
+                        <article class="mb-40" id="dropdown-multiple">
+                            <h2>Множественные экземпляры <a aria-label="Ссылка на раздел" href="#dropdown-multiple">#</a></h2>
+                            <p>
+                                При вызове <code>toggle()</code> на одном dropdown,
+                                все остальные автоматически закрываются через <code>Dropdown.closeAll()</code>.
+                            </p>
+                            <div class="alert alert-primary d-block">
+                                <strong>Важно:</strong> <code>closeAll()</code> — статический метод.
+                                Он закрывает все элементы с классом <code>.dropdown-trigger</code>,
+                                а не только активные экземпляры.
+                            </div>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="./modal.html">Modal API</a>
+                            <a class="btn" href="./index.html">JS Overview</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

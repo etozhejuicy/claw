@@ -38,53 +38,83 @@
 </head>
 
 <body>
-    <header class="header">
+        <header class="header">
         <div class="container">
             <div class="header-inner">
-                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                <a href="../index.html" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
                     <img src="/logo.svg" alt="Клешня" />
                 </a>
+
+                <!-- Навигация в шапке -->
                 <div class="menu">
                     <ul class="menu-list" aria-label="Основное меню">
-                        <li><a href="/install/index.html">Установка</a></li>
+                        <li><a href="../install/index.html">Установка</a></li>
                         <li class="menu-dropdown">
-                            <a href="/components/index.html">Компоненты</a>
-                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
-                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <a href="../components/index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
                             <ul>
-                                <li><a href="/components/alerts.html">Алерты</a></li>
-                                <li><a href="/components/buttons.html">Кнопки</a></li>
-                                <li><a href="/components/cards.html">Карточки</a></li>
-                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
-                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/index.html">Все компоненты</a></li>
+                                <li><a href="../components/alerts.html">Алерты</a></li>
+                                <li><a href="../components/buttons.html">Кнопки</a></li>
+                                <li><a href="../components/cards.html">Карточки</a></li>
+                                <li><a href="../components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="../components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/badges.html">Бейджи</a></li>
+                                <li><a href="../components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="../components/tabs.html">Табы</a></li>
+                                <li><a href="../components/pagination.html">Пагинация</a></li>
+                                <li><a href="../components/lists.html">Списки</a></li>
+                                <li><a href="../components/tables.html">Таблицы</a></li>
                             </ul>
                         </li>
-                        <li><a href="/utilities/index.html" aria-current="true">Утилиты</a></li>
-                        <li><a href="/about/index.html">О нас</a></li>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="./index.html" aria-current="true">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
                     </ul>
-                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
-                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
-                        </a>
-                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
-                        </a>
-                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
-                        </a>
-                    </div>
+
+                    <!-- Дополнительные кнопки -->
                     <div class="header-actions">
-                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
                     </div>
                 </div>
+
+                <!-- Кнопка вызова меню -->
                 <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
-                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <main>
+    <main class="claw-docs">
         <section>
             <div class="container">
                 <div class="layout layout-left">
@@ -97,7 +127,8 @@
                                 <li><a aria-current="page" href="./spacing.html">Отступы</a></li>
                                 <li><a href="./flex.html">Flexbox</a></li>
                                 <li><a href="./borders.html">Границы</a></li>
-                            </ul>
+                                <li><a href="./positioning.html">Позиционирование</a></li>
+</ul>
                         </nav>
                     </aside>
                     <div class="content">
@@ -110,42 +141,46 @@
 
                         <article class="mb-40" id="margin">
                             <h2>Margin <a aria-label="Ссылка на раздел" href="#margin">#</a></h2>
-                            <table class="table mb-24">
-                                <thead>
-                                    <tr>
-                                        <th>Класс</th>
-                                        <th>CSS</th>
-                                        <th>Описание</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>m-{n}</code></td><td><code>margin: {n}px !important</code></td><td>Внешний отступ со всех сторон</td></tr>
-                                    <tr><td><code>mx-{n}</code></td><td><code>margin-left/right: {n}px !important</code></td><td>Горизонтальный отступ</td></tr>
-                                    <tr><td><code>my-{n}</code></td><td><code>margin-top/bottom: {n}px !important</code></td><td>Вертикальный отступ</td></tr>
-                                    <tr><td><code>mt-{n}</code></td><td><code>margin-top: {n}px !important</code></td><td>Сверху</td></tr>
-                                    <tr><td><code>mr-{n}</code></td><td><code>margin-right: {n}px !important</code></td><td>Справа</td></tr>
-                                    <tr><td><code>mb-{n}</code></td><td><code>margin-bottom: {n}px !important</code></td><td>Снизу</td></tr>
-                                    <tr><td><code>ml-{n}</code></td><td><code>margin-left: {n}px !important</code></td><td>Слева</td></tr>
-                                    <tr><td><code>mx-auto</code></td><td><code>margin-left: auto; margin-right: auto</code></td><td>Центрирование блока</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Margin">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Класс</th>
+                                            <th scope="col">CSS</th>
+                                            <th scope="col">Описание</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>m-{n}</code></td><td><code>margin: {n}px !important</code></td><td>Внешний отступ со всех сторон</td></tr>
+                                        <tr><td><code>mx-{n}</code></td><td><code>margin-left/right: {n}px !important</code></td><td>Горизонтальный отступ</td></tr>
+                                        <tr><td><code>my-{n}</code></td><td><code>margin-top/bottom: {n}px !important</code></td><td>Вертикальный отступ</td></tr>
+                                        <tr><td><code>mt-{n}</code></td><td><code>margin-top: {n}px !important</code></td><td>Сверху</td></tr>
+                                        <tr><td><code>mr-{n}</code></td><td><code>margin-right: {n}px !important</code></td><td>Справа</td></tr>
+                                        <tr><td><code>mb-{n}</code></td><td><code>margin-bottom: {n}px !important</code></td><td>Снизу</td></tr>
+                                        <tr><td><code>ml-{n}</code></td><td><code>margin-left: {n}px !important</code></td><td>Слева</td></tr>
+                                        <tr><td><code>mx-auto</code></td><td><code>margin-left: auto; margin-right: auto</code></td><td>Центрирование блока</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
 
                             <h3>Отрицательный margin</h3>
                             <p>
                                 Для отрицательных значений margin доступен префикс <code>n</code>:
                             </p>
-                            <table class="table mb-24">
-                                <thead>
-                                    <tr><th>Класс</th><th>CSS</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>m-n{v}</code></td><td><code>margin: -{v}px !important</code></td></tr>
-                                    <tr><td><code>mt-n{v}</code></td><td><code>margin-top: -{v}px !important</code></td></tr>
-                                    <tr><td><code>mr-n{v}</code></td><td><code>margin-right: -{v}px !important</code></td></tr>
-                                    <tr><td><code>mb-n{v}</code></td><td><code>margin-bottom: -{v}px !important</code></td></tr>
-                                    <tr><td><code>ml-n{v}</code></td><td><code>margin-left: -{v}px !important</code></td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Margin">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Класс</th><th scope="col">CSS</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>m-n{v}</code></td><td><code>margin: -{v}px !important</code></td></tr>
+                                        <tr><td><code>mt-n{v}</code></td><td><code>margin-top: -{v}px !important</code></td></tr>
+                                        <tr><td><code>mr-n{v}</code></td><td><code>margin-right: -{v}px !important</code></td></tr>
+                                        <tr><td><code>mb-n{v}</code></td><td><code>margin-bottom: -{v}px !important</code></td></tr>
+                                        <tr><td><code>ml-n{v}</code></td><td><code>margin-left: -{v}px !important</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                             <p>Доступные значения отрицательного margin: 4, 8, 16, 24, 32.</p>
 
                             <h3>Пример</h3>
@@ -174,24 +209,26 @@
                             <p>
                                 Синтаксис идентичен margin, но управляет внутренними отступами:
                             </p>
-                            <table class="table mb-24">
-                                <thead>
-                                    <tr>
-                                        <th>Класс</th>
-                                        <th>CSS</th>
-                                        <th>Описание</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>p-{n}</code></td><td><code>padding: {n}px !important</code></td><td>Со всех сторон</td></tr>
-                                    <tr><td><code>px-{n}</code></td><td><code>padding-left/right: {n}px !important</code></td><td>Горизонтальный</td></tr>
-                                    <tr><td><code>py-{n}</code></td><td><code>padding-top/bottom: {n}px !important</code></td><td>Вертикальный</td></tr>
-                                    <tr><td><code>pt-{n}</code></td><td><code>padding-top: {n}px !important</code></td><td>Сверху</td></tr>
-                                    <tr><td><code>pr-{n}</code></td><td><code>padding-right: {n}px !important</code></td><td>Справа</td></tr>
-                                    <tr><td><code>pb-{n}</code></td><td><code>padding-bottom: {n}px !important</code></td><td>Снизу</td></tr>
-                                    <tr><td><code>pl-{n}</code></td><td><code>padding-left: {n}px !important</code></td><td>Слева</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Padding">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Класс</th>
+                                            <th scope="col">CSS</th>
+                                            <th scope="col">Описание</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>p-{n}</code></td><td><code>padding: {n}px !important</code></td><td>Со всех сторон</td></tr>
+                                        <tr><td><code>px-{n}</code></td><td><code>padding-left/right: {n}px !important</code></td><td>Горизонтальный</td></tr>
+                                        <tr><td><code>py-{n}</code></td><td><code>padding-top/bottom: {n}px !important</code></td><td>Вертикальный</td></tr>
+                                        <tr><td><code>pt-{n}</code></td><td><code>padding-top: {n}px !important</code></td><td>Сверху</td></tr>
+                                        <tr><td><code>pr-{n}</code></td><td><code>padding-right: {n}px !important</code></td><td>Справа</td></tr>
+                                        <tr><td><code>pb-{n}</code></td><td><code>padding-bottom: {n}px !important</code></td><td>Снизу</td></tr>
+                                        <tr><td><code>pl-{n}</code></td><td><code>padding-left: {n}px !important</code></td><td>Слева</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                             <p>
                                 Отрицательный padding не поддерживается.
                             </p>
@@ -247,16 +284,18 @@
                             <p>
                                 Утилиты для управления отступами между элементами в flex/grid:
                             </p>
-                            <table class="table mb-24">
-                                <thead>
-                                    <tr><th>Класс</th><th>CSS</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>gap-{n}</code></td><td><code>gap: {n}px; --gap: {n}px</code></td></tr>
-                                    <tr><td><code>gap-x-{n}</code></td><td><code>column-gap: {n}px; --column-gap: {n}px</code></td></tr>
-                                    <tr><td><code>gap-y-{n}</code></td><td><code>row-gap: {n}px; --row-gap: {n}px</code></td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Gap">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Класс</th><th scope="col">CSS</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>gap-{n}</code></td><td><code>gap: {n}px; --gap: {n}px</code></td></tr>
+                                        <tr><td><code>gap-x-{n}</code></td><td><code>column-gap: {n}px; --column-gap: {n}px</code></td></tr>
+                                        <tr><td><code>gap-y-{n}</code></td><td><code>row-gap: {n}px; --row-gap: {n}px</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                             <div class="code-block" data-code-block="">
                                 <pre><code>&lt;div class="d-flex gap-16"&gt;
     &lt;div class="bg-primary text-white p-16 radius-8"&gt;1&lt;/div&gt;
@@ -271,23 +310,25 @@
                                 Все утилиты отступов поддерживают брейкпоинт-модификаторы: <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>, <code>xxxl</code>.
                                 Вставляется между основным префиксом и значением:
                             </p>
-                            <table class="table">
-                                <thead>
-                                    <tr><th>Класс</th><th>Описание</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>m-lg-16</code></td><td>max-width: 1000px</td></tr>
-                                    <tr><td><code>px-xl-24</code></td><td>max-width: 1200px</td></tr>
-                                    <tr><td><code>pt-sm-8</code></td><td>max-width: 576px</td></tr>
-                                    <tr><td><code>gap-md-24</code></td><td>max-width: 720px</td></tr>
-                                    <tr><td><code>gap-y-lg-16</code></td><td>max-width: 1000px</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Адаптивные модификаторы">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Класс</th><th scope="col">Описание</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>m-lg-16</code></td><td>max-width: 1000px</td></tr>
+                                        <tr><td><code>px-xl-24</code></td><td>max-width: 1200px</td></tr>
+                                        <tr><td><code>pt-sm-8</code></td><td>max-width: 576px</td></tr>
+                                        <tr><td><code>gap-md-24</code></td><td>max-width: 720px</td></tr>
+                                        <tr><td><code>gap-y-lg-16</code></td><td>max-width: 1000px</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </article>
 
                         <div class="d-flex flex-wrap gap-12 mt-16">
                             <a class="btn btn-primary" href="./flex.html">Flexbox</a>
-                            <a class="btn" href="/utilities/index.html">Все утилиты</a>
+                            <a class="btn" href="./index.html">Все утилиты</a>
                         </div>
                     </div>
                 </div>
@@ -299,7 +340,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo">
-                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
                     <span class="t1-bold">Клешня</span>
                 </div>
                 <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">

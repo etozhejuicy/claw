@@ -1,0 +1,60 @@
+// Shared documentation presentation. Does not affect other Claw websites.
+.claw-docs {
+  .content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    > .t1 {
+      margin-bottom: 32px;
+    }
+
+    > article {
+      scroll-margin-top: var(--header-scrolled-size);
+    }
+
+    h2[id] {
+      scroll-margin-top: var(--header-scrolled-size);
+    }
+
+    .table-wrapper {
+      max-width: 100%;
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+
+      &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+      }
+
+      .table {
+        min-width: 320px;
+
+        &:has(thead tr > :nth-child(3)) {
+          min-width: 420px;
+        }
+
+        &:has(thead tr > :nth-child(4)) {
+          min-width: 560px;
+        }
+      }
+    }
+
+    .code-block {
+      max-width: 100%;
+
+      pre {
+        margin: 0;
+        white-space: pre;
+        overflow-wrap: normal;
+      }
+    }
+  }
+
+  @include breakpoint("sm") {
+    .content .table {
+      :where(th, td) {
+        padding: 8px 12px;
+      }
+    }
+  }
+}

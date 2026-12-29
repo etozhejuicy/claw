@@ -43,10 +43,10 @@
 
 <body>
     <!-- header -->
-    <header class="header">
+        <header class="header">
         <div class="container">
             <div class="header-inner">
-                <a href="/" class="header-logo"
+                <a href="../index.html" class="header-logo"
                     title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
                     <img src="/logo.svg" alt="Клешня" />
                 </a>
@@ -54,69 +54,51 @@
                 <!-- Навигация в шапке -->
                 <div class="menu">
                     <ul class="menu-list" aria-label="Основное меню">
-                        <li>
-                            <a href="/install/index.html">
-                                Установка
-                            </a>
-                        </li>
+                        <li><a href="../install/index.html">Установка</a></li>
                         <li class="menu-dropdown">
-                            <a href="/components/index.html">Компоненты</a>
-                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
-                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю">
-                                <i>▼</i>
-                            </label>
-                            <!-- Здесь добавить иконку chevron-down -->
+                            <a href="../components/index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
                             <ul>
-                                <li>
-                                    <a href="/components/alerts.html">Алерты</a>
-                                </li>
-                                <li>
-                                    <a href="/components/buttons.html">Кнопки</a>
-                                </li>
-                                <li>
-                                    <a href="/components/cards.html">Карточки</a>
-                                </li>
-                                <li>
-                                    <a href="/components/checkboxes.html">Чекбоксы и радио</a>
-                                </li>
-                                <li>
-                                    <a href="/components/dropdowns.html">Выпадающие списки</a>
-                                </li>
+                                <li><a href="../components/index.html">Все компоненты</a></li>
+                                <li><a href="../components/alerts.html">Алерты</a></li>
+                                <li><a href="../components/buttons.html">Кнопки</a></li>
+                                <li><a href="../components/cards.html">Карточки</a></li>
+                                <li><a href="../components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="../components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/badges.html">Бейджи</a></li>
+                                <li><a href="../components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="../components/tabs.html">Табы</a></li>
+                                <li><a href="../components/pagination.html">Пагинация</a></li>
+                                <li><a href="../components/lists.html">Списки</a></li>
+                                <li><a href="../components/tables.html">Таблицы</a></li>
                             </ul>
                         </li>
-                        <li>
-                            <a href="/utilities/index.html" aria-current="page">
-                                Утилиты
-                            </a>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
                         </li>
-                        <li>
-                            <a href="/about/index.html">
-                                О нас
-                            </a>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
                         </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="./index.html" aria-current="page">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
                     </ul>
-
-                    <!-- Контакты в шапке -->
-                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
-                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected"
-                            title="Разработка Клешни в GitHub" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-github"></use>
-                            </svg>
-                        </a>
-                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
-                            title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-telegram"></use>
-                            </svg>
-                        </a>
-                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
-                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-vk"></use>
-                            </svg>
-                        </a>
-                    </div>
 
                     <!-- Дополнительные кнопки -->
                     <div class="header-actions">
@@ -138,7 +120,7 @@
     </header>
 
     <!-- main -->
-    <main>
+    <main class="claw-docs">
         <section>
             <div class="container">
                 <div class="layout layout-left">
@@ -148,62 +130,13 @@
                                 Содержание
                             </p>
                             <ul>
-                                <li>
-                                    <a aria-current="page" href="./index.html">
-                                        Утилиты
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="./api.html">
-                                        API
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="./spacing.html">
-                                        Отступы
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="./flex.html">
-                                        Flexbox
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#grid">
-                                        CSS Grid
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#sizes">
-                                        Размеры
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="./borders.html">
-                                        Границы и оформление
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#visibility">
-                                        Отображение
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="./positioning.html">
-                                        Позиционирование
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#palette">
-                                        Палитра
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="/foundations/colors.html">
-                                        Цвета (Foundations)
-                                    </a>
-                                </li>
-                            </ul>
+                                <li><a aria-current="page" href="./index.html">Утилиты</a></li>
+                                <li><a href="./api.html">API</a></li>
+                                <li><a href="./spacing.html">Отступы</a></li>
+                                <li><a href="./flex.html">Flexbox</a></li>
+                                <li><a href="./borders.html">Границы</a></li>
+                                <li><a href="./positioning.html">Позиционирование</a></li>
+</ul>
                         </nav>
                     </aside>
                     <div class="content">
@@ -723,7 +656,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo">
-                    <a href="/" title="Клешня — это CSS-фреймворк">
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк">
                         <img src="/logo.svg" alt="logo" />
                     </a>
                     <span class="t1-bold">

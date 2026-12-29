@@ -118,33 +118,21 @@
 		}
 
 		& li {
-			// color: var(--default-text-color);
 			text-decoration: none;
 			transition: 0.25s ease-in-out;
 
-			&>a {
+			& > a {
 				color: currentColor;
 				text-decoration: none;
 			}
 
-			&:hover {
-				// color: var(--default-primary-color);
-
-				&>a {
-					color: var(--default-primary-color);
-					text-decoration: underline;
-				}
-
-				&+label {
-					& i {
-						color: var(--default-primary-color);
-					}
-				}
+			&:hover > a {
+				color: var(--default-primary-color);
+				text-decoration: underline;
 			}
 		}
 
-		&>li {
-			// color: var(--default-text-color);
+		& > li {
 			margin: 0;
 
 			@include break-up("lg") {
@@ -159,7 +147,7 @@
 				padding: 0;
 			}
 
-			&>a {
+			& > a {
 				display: block;
 				color: currentColor;
 				overflow: hidden;
@@ -168,185 +156,124 @@
 					padding: 10px 0;
 				}
 			}
-		}
-	}
 
-	&-dropdown {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-direction: row;
-
-		@include break-up("lg") {
-			border-radius: 10px 10px 0 0;
-		}
-
-		@include breakpoint("lg") {
-			align-items: flex-start;
-			flex-wrap: wrap;
-			gap: 0 10px;
-		}
-
-		&>ul {
-			position: absolute;
-			top: 40px;
-			left: 0;
-			max-width: 360px;
-			min-width: 300px;
-			width: fit-content;
-			min-height: 0px;
-			max-height: 0px;
-			padding: 20px;
-			border-radius: 0 10px 10px 10px;
-			background-color: var(--default-body-color);
-			list-style: none;
-			visibility: hidden;
-			opacity: 0;
-			overflow: hidden;
-			transition: 0.25s ease-in-out;
-
-			@include break-up('lg') {
-				box-shadow: 0 0 0 1px var(--default-primary-color);
-			}
-
-			@include breakpoint("xxl") {
-				padding: 10px;
-			}
-
-			@include breakpoint("lg") {
+			&.menu-dropdown {
 				position: relative;
-				top: unset;
-				left: unset;
-				max-width: 100%;
-				min-width: 100%;
-				width: 100%;
-				flex: 1;
-				margin: 0;
-				padding: 0;
-			}
+				z-index: 1;
 
-			&>li {
-				margin: 0;
-				padding: 0;
-
-				&>a {
-					display: block;
-					padding: 5px 0;
-
-					@include breakpoint('lg') {
-						padding: 10px 0;
-					}
+				@include breakpoint("lg") {
+					width: 100%;
 				}
 
-				&:first-child {
-					&>a {
-						padding-top: 0;
-					}
-				}
-
-				&:last-child {
-					&>a {
-						padding-bottom: 0;
-					}
-				}
-			}
-		}
-
-		& input[type="checkbox"] {
-			display: none;
-
-			&+label {
-				display: flex;
-				align-items: center;
-				align-self: center;
-				justify-content: center;
-				width: 30px;
-				height: 30px;
-				padding: 0;
-				user-select: none;
-
-				@include break-up("lg") {
-					// display: none;
-					width: 20px;
-					height: 20px;
-					margin-top: 0;
-					padding-left: 5px;
-					font-size: small;
-					pointer-events: none;
-					user-select: none;
-				}
-
-				& i {
+				& > a {
 					display: flex;
 					align-items: center;
-					align-self: center;
-					justify-content: center;
-					color: var(--default-text-color);
-					padding: 0;
-					transform-origin: center;
-					transform: rotate(0deg);
-					transition: 0.4s ease;
+					gap: 6px;
+
+					&::after {
+						content: "";
+						flex: 0 0 auto;
+						width: 12px;
+						height: 12px;
+						background-color: currentColor;
+						-webkit-mask: var(--icon-chevron-down-mask) center / contain no-repeat;
+						mask: var(--icon-chevron-down-mask) center / contain no-repeat;
+						transform-origin: center;
+						transition: transform 0.25s ease-in-out;
+					}
 				}
 
-				&::before,
-				&::after {
-					display: none;
-				}
-			}
+				& > ul {
+					position: absolute;
+					top: 100%;
+					left: 0;
+					z-index: 2;
+					width: max-content;
+					min-width: 300px;
+					max-width: 360px;
+					margin: 0;
+					padding: 20px;
+					border-radius: 10px;
+					background-color: var(--default-body-color);
+					box-shadow:
+						0 0 0 1px var(--default-primary-color),
+						0 8px 20px 0 rgba(0, 0, 0, 0.1);
+					list-style: none;
+					visibility: hidden;
+					opacity: 0;
+					pointer-events: none;
+					transform: translateY(-4px);
+					transition: 0.25s ease-in-out;
 
-			&:checked {
-				&+label {
-					& i {
+					@include breakpoint("xxl") {
+						padding: 10px;
+					}
+
+					@include breakpoint("lg") {
+						position: static;
+						display: none;
+						width: 100%;
+						min-width: 0;
+						max-width: none;
+						padding: 4px 0 0 16px;
+						border-radius: 0;
+						box-shadow: none;
+						visibility: visible;
+						opacity: 1;
+						pointer-events: auto;
+						transform: none;
+					}
+
+					& > li {
+						margin: 0;
+						padding: 0;
+
+						& > a {
+							display: block;
+							padding: 5px 0;
+
+							@include breakpoint("lg") {
+								padding: 10px 0;
+							}
+						}
+
+						&:first-child > a {
+							padding-top: 0;
+						}
+
+						&:last-child > a {
+							padding-bottom: 0;
+						}
+					}
+				}
+
+				@include break-up("lg") {
+					&:hover > ul,
+					&:focus-within > ul {
+						visibility: visible;
+						opacity: 1;
+						pointer-events: auto;
+						transform: translateY(0);
+					}
+
+					&:hover > a::after,
+					&:focus-within > a::after {
 						transform: rotate(180deg);
 					}
 				}
 
-				&~ul {
-					max-height: 1000px;
-					padding: 10px 20px;
-					opacity: 1;
-					visibility: visible;
-					pointer-events: all;
-					transform: translateY(0);
-				}
-			}
-		}
-
-		&:hover {
-			@include break-up("lg") {
-				background-color: var(--default-body-color);
-				box-shadow: 0 0 0 1px var(--default-primary-color);
-
-				& input[type="checkbox"] {
-					&+label {
-						& i {
-							transform: rotate(180deg);
-						}
+				@include breakpoint("lg") {
+					& > a::after {
+						margin-left: auto;
 					}
-				}
 
-				&>a {
-					color: var(--default-primary-color);
-
-					&~label {
-						& i {
-							color: var(--default-primary-color);
-						}
+					&.open > a::after {
+						transform: rotate(180deg);
 					}
-				}
-			}
 
-			&>a {
-				color: var(--default-text-color);
-				text-decoration: underline;
-			}
-
-			@include break-up("lg") {
-				&>ul {
-					min-height: 100%;
-					max-height: 1000px;
-					visibility: visible;
-					opacity: 1;
+					&.open > ul {
+						display: block;
+					}
 				}
 			}
 		}

@@ -43,10 +43,10 @@
 
 <body>
     <!-- header -->
-    <header class="header">
+        <header class="header">
         <div class="container">
             <div class="header-inner">
-                <a href="/" class="header-logo"
+                <a href="../index.html" class="header-logo"
                     title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
                     <img src="/logo.svg" alt="Клешня" />
                 </a>
@@ -54,69 +54,51 @@
                 <!-- Навигация в шапке -->
                 <div class="menu">
                     <ul class="menu-list" aria-label="Основное меню">
-                        <li>
-                            <a href="/install/index.html">
-                                Установка
-                            </a>
-                        </li>
+                        <li><a href="../install/index.html">Установка</a></li>
                         <li class="menu-dropdown">
-                            <a href="/components/index">Компоненты</a>
-                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
-                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю">
-                                <i>▼</i>
-                            </label>
-                            <!-- Здесь добавить иконку chevron-down -->
+                            <a href="./index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
                             <ul>
-                                <li>
-                                    <a href="/components/alerts">Алерты</a>
-                                </li>
-                                <li>
-                                    <a href="/components/buttons">Кнопки</a>
-                                </li>
-                                <li>
-                                    <a href="/components/cards">Карточки</a>
-                                </li>
-                                <li>
-                                    <a href="/components/checkboxes">Чекбоксы и радио</a>
-                                </li>
-                                <li>
-                                    <a href="/components/dropdowns">Выпадающие списки</a>
-                                </li>
+                                <li><a href="./index.html">Все компоненты</a></li>
+                                <li><a href="./alerts.html">Алерты</a></li>
+                                <li><a href="./buttons.html">Кнопки</a></li>
+                                <li><a href="./cards.html">Карточки</a></li>
+                                <li><a href="./checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="./dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="./badges.html">Бейджи</a></li>
+                                <li><a href="./breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="./tabs.html">Табы</a></li>
+                                <li><a href="./pagination.html">Пагинация</a></li>
+                                <li><a href="./lists.html">Списки</a></li>
+                                <li><a href="./tables.html">Таблицы</a></li>
                             </ul>
                         </li>
-                        <li>
-                            <a href="/utilities/index">
-                                Утилиты
-                            </a>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
                         </li>
-                        <li>
-                            <a href="/about/index">
-                                О нас
-                            </a>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
                         </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../utilities/index.html">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
                     </ul>
-
-                    <!-- Контакты в шапке -->
-                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
-                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected"
-                            title="Разработка Клешни в GitHub" target="_blank">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-github"></use>
-                            </svg>
-                        </a>
-                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
-                            title="Сообщество в Телеграмм" target="_blank">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-telegram"></use>
-                            </svg>
-                        </a>
-                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
-                            title="Сообщество в Вконтакте" target="_blank">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-vk"></use>
-                            </svg>
-                        </a>
-                    </div>
 
                     <!-- Дополнительные кнопки -->
                     <div class="header-actions">
@@ -138,17 +120,13 @@
     </header>
 
     <!-- main -->
-    <main>
+    <main class="claw-docs">
         <section>
             <div class="container">
                 <div class="layout layout-left">
                     <aside data-table-row="">
-                        <div class="card card-glass position-sticky sticky-top">
-                            <p>
-                                <strong>
-                                    Список
-                                </strong>
-                            </p>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
 
                             <ul>
                                 <li>
@@ -161,7 +139,7 @@
                                     <a href="#switches">Переключатели</a>
                                 </li>
                             </ul>
-                        </div>
+                        </nav>
                     </aside>
 
                     <div class="content">
@@ -173,54 +151,61 @@
                             Используйте чекбоксы, радиокнопки и переключатели для выбора вариантов и управления настройками интерфейса.
                         </p>
 
-                        <article>
+                        <article class="mb-40">
                             <h2 id="checkboxes">
-                                Чекбоксы <a href="#checkboxes">#</a>
+                                Чекбоксы <a aria-label="Ссылка на раздел" href="#checkboxes">#</a>
                             </h2>
 
-                            <input id="example-checkbox" type="checkbox" />
-                            <label for="example-checkbox" class="checkbox">Пример чекбокса</label>
+                            <div class="card d-flex flex-column gap-16 mb-24">
+                                <div>
+                                    <input id="example-checkbox" type="checkbox" />
+                                    <label for="example-checkbox" class="checkbox">Пример чекбокса</label>
+                                </div>
+                            </div>
 
                             <div class="code-block" data-code-block>
-                                <code>
-                                    &lt;input id="example-checkbox" type="checkbox" /&gt;
-                                    &lt;label for="example-checkbox" class="checkbox"&gt;Пример чекбокса&lt;/label&gt;
-                                </code>
+                                <pre><code>&lt;input id="example-checkbox" type="checkbox" /&gt;
+&lt;label for="example-checkbox" class="checkbox"&gt;Пример чекбокса&lt;/label&gt;</code></pre>
                             </div>
                         </article>
 
-                        <article>
+                        <article class="mb-40">
                             <h2 id="radios">
-                                Радиокнопки <a href="#radios">#</a>
+                                Радиокнопки <a aria-label="Ссылка на раздел" href="#radios">#</a>
                             </h2>
 
-                            <input id="example-radio-1" type="radio" name="example-radio" />
-                            <label for="example-radio-1" class="radio">Пример радио</label>
-
-                            <input id="example-radio-2" type="radio" name="example-radio" />
-                            <label for="example-radio-2" class="radio">Пример радио</label>
+                            <div class="card d-flex flex-column gap-16 mb-24">
+                                <div>
+                                    <input id="example-radio-1" type="radio" name="example-radio" />
+                                    <label for="example-radio-1" class="radio">Пример радио</label>
+                                </div>
+                                <div>
+                                    <input id="example-radio-2" type="radio" name="example-radio" />
+                                    <label for="example-radio-2" class="radio">Пример радио</label>
+                                </div>
+                            </div>
 
                             <div class="code-block" data-code-block>
-                                <code>
-                                    &lt;input id="example-radio-1" type="radio" name="example-radio" /&gt;
-                                    &lt;label for="example-radio-1" class="radio"&gt;Пример радио&lt;/label&gt;
-                                </code>
+                                <pre><code>&lt;input id="example-radio-1" type="radio" name="example-radio" /&gt;
+&lt;label for="example-radio-1" class="radio"&gt;Пример радио&lt;/label&gt;</code></pre>
                             </div>
                         </article>
 
-                        <article>
+                        <article class="mb-40">
                             <h2 id="switches">
-                                Переключатели <a href="#switches">#</a>
+                                Переключатели <a aria-label="Ссылка на раздел" href="#switches">#</a>
                             </h2>
 
-                            <input id="example-switch-1" type="checkbox" class="switch" />
-                            <label for="example-switch-1">Пример переключателя</label>
+                            <div class="card d-flex flex-column gap-16 mb-24">
+                                <div>
+                                    <input id="example-switch-1" type="checkbox" class="switch" />
+                                    <label for="example-switch-1">Пример переключателя</label>
+                                </div>
+                            </div>
 
                             <div class="code-block" data-code-block>
-                                <code>
-                                    &lt;input id="example-switch-1" type="checkbox" class="switch" /&gt;
-                                    &lt;label for="example-switch-1"&gt;Пример переключателя&lt;/label&gt;
-                                </code>
+                                <pre><code>&lt;input id="example-switch-1" type="checkbox" class="switch" /&gt;
+&lt;label for="example-switch-1"&gt;Пример переключателя&lt;/label&gt;</code></pre>
                             </div>
                         </article>
                     </div>
@@ -234,7 +219,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo">
-                    <a href="/" title="Клешня — это CSS-фреймворк">
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк">
                         <img src="/logo.svg" alt="logo" />
                     </a>
                     <span class="t1-bold">

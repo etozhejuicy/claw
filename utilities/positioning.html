@@ -38,53 +38,83 @@
 </head>
 
 <body>
-    <header class="header">
+        <header class="header">
         <div class="container">
             <div class="header-inner">
-                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                <a href="../index.html" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
                     <img src="/logo.svg" alt="Клешня" />
                 </a>
+
+                <!-- Навигация в шапке -->
                 <div class="menu">
                     <ul class="menu-list" aria-label="Основное меню">
-                        <li><a href="/install/index.html">Установка</a></li>
+                        <li><a href="../install/index.html">Установка</a></li>
                         <li class="menu-dropdown">
-                            <a href="/components/index.html">Компоненты</a>
-                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
-                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <a href="../components/index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
                             <ul>
-                                <li><a href="/components/alerts.html">Алерты</a></li>
-                                <li><a href="/components/buttons.html">Кнопки</a></li>
-                                <li><a href="/components/cards.html">Карточки</a></li>
-                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
-                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/index.html">Все компоненты</a></li>
+                                <li><a href="../components/alerts.html">Алерты</a></li>
+                                <li><a href="../components/buttons.html">Кнопки</a></li>
+                                <li><a href="../components/cards.html">Карточки</a></li>
+                                <li><a href="../components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="../components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/badges.html">Бейджи</a></li>
+                                <li><a href="../components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="../components/tabs.html">Табы</a></li>
+                                <li><a href="../components/pagination.html">Пагинация</a></li>
+                                <li><a href="../components/lists.html">Списки</a></li>
+                                <li><a href="../components/tables.html">Таблицы</a></li>
                             </ul>
                         </li>
-                        <li><a href="/utilities/index.html" aria-current="true">Утилиты</a></li>
-                        <li><a href="/about/index.html">О нас</a></li>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="./index.html" aria-current="true">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
                     </ul>
-                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
-                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
-                        </a>
-                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
-                        </a>
-                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
-                        </a>
-                    </div>
+
+                    <!-- Дополнительные кнопки -->
                     <div class="header-actions">
-                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
                     </div>
                 </div>
+
+                <!-- Кнопка вызова меню -->
                 <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
-                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <main>
+    <main class="claw-docs">
         <section>
             <div class="container">
                 <div class="layout layout-left">
@@ -96,8 +126,9 @@
                                 <li><a href="./api.html">API</a></li>
                                 <li><a href="./spacing.html">Отступы</a></li>
                                 <li><a href="./flex.html">Flexbox</a></li>
+                                <li><a href="./borders.html">Границы</a></li>
                                 <li><a aria-current="page" href="./positioning.html">Позиционирование</a></li>
-                            </ul>
+</ul>
                         </nav>
                     </aside>
                     <div class="content">
@@ -109,16 +140,18 @@
 
                         <article class="mb-40" id="position">
                             <h2>Position <a aria-label="Ссылка на раздел" href="#position">#</a></h2>
-                            <table class="table mb-24">
-                                <thead><tr><th>Класс</th><th>CSS</th><th>Описание</th></tr></thead>
-                                <tbody>
-                                    <tr><td><code>position-static</code></td><td><code>static</code></td><td>По умолчанию (не позиционирован)</td></tr>
-                                    <tr><td><code>position-relative</code></td><td><code>relative</code></td><td>Относительно себя</td></tr>
-                                    <tr><td><code>position-absolute</code></td><td><code>absolute</code></td><td>Относительно позиционированного предка</td></tr>
-                                    <tr><td><code>position-fixed</code></td><td><code>fixed</code></td><td>Относительно viewport</td></tr>
-                                    <tr><td><code>position-sticky</code></td><td><code>sticky</code></td><td>Прилипает при прокрутке</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Position">
+                                <table class="table">
+                                    <thead><tr><th scope="col">Класс</th><th scope="col">CSS</th><th scope="col">Описание</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>position-static</code></td><td><code>static</code></td><td>По умолчанию (не позиционирован)</td></tr>
+                                        <tr><td><code>position-relative</code></td><td><code>relative</code></td><td>Относительно себя</td></tr>
+                                        <tr><td><code>position-absolute</code></td><td><code>absolute</code></td><td>Относительно позиционированного предка</td></tr>
+                                        <tr><td><code>position-fixed</code></td><td><code>fixed</code></td><td>Относительно viewport</td></tr>
+                                        <tr><td><code>position-sticky</code></td><td><code>sticky</code></td><td>Прилипает при прокрутке</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
 
                             <div class="card p-24 mb-24">
                                 <h3 class="mb-16">position-absolute пример</h3>
@@ -135,13 +168,15 @@
                                 Фиксирует элемент относительно viewport. sticky-top прилипает к верху
                                 (top: 90px, высота шапки), sticky-bottom — к низу (bottom: 0).
                             </p>
-                            <table class="table mb-24">
-                                <thead><tr><th>Класс</th><th>CSS</th></tr></thead>
-                                <tbody>
-                                    <tr><td><code>sticky-top</code></td><td><code>top: 90px; position: sticky</code></td></tr>
-                                    <tr><td><code>sticky-bottom</code></td><td><code>bottom: 0; position: sticky</code></td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Sticky top / bottom">
+                                <table class="table">
+                                    <thead><tr><th scope="col">Класс</th><th scope="col">CSS</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>sticky-top</code></td><td><code>top: 90px; position: sticky</code></td></tr>
+                                        <tr><td><code>sticky-bottom</code></td><td><code>bottom: 0; position: sticky</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                             <div class="alert alert-primary d-block">
                                 sticky-top использует значение <code>90px</code>. Для точной высоты шапки
                                 переопределите класс или используйте <code>position-sticky</code> с собственным top.
@@ -151,20 +186,22 @@
                         <article class="mb-40" id="responsive">
                             <h2>Адаптивные модификаторы <a aria-label="Ссылка на раздел" href="#responsive">#</a></h2>
                             <p>Все утилиты position поддерживают брейкпоинт-модификаторы:</p>
-                            <table class="table">
-                                <thead>
-                                    <tr><th>Пример</th><th>Описание</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>position-sm-fixed</code></td><td>max-width: 576px</td></tr>
-                                    <tr><td><code>position-xl-absolute</code></td><td>max-width: 1200px</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Адаптивные модификаторы">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Пример</th><th scope="col">Описание</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>position-sm-fixed</code></td><td>max-width: 576px</td></tr>
+                                        <tr><td><code>position-xl-absolute</code></td><td>max-width: 1200px</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </article>
 
                         <div class="d-flex flex-wrap gap-12 mt-16">
-                            <a class="btn btn-primary" href="/utilities/index.html">Все утилиты</a>
-                            <a class="btn" href="/foundations/breakpoints.html">Брейкпоинты</a>
+                            <a class="btn btn-primary" href="./index.html">Все утилиты</a>
+                            <a class="btn" href="../foundations/breakpoints.html">Брейкпоинты</a>
                         </div>
                     </div>
                 </div>
@@ -176,7 +213,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo">
-                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
                     <span class="t1-bold">Клешня</span>
                 </div>
                 <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">

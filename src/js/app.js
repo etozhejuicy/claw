@@ -9,12 +9,10 @@ import Header from './class/Header';
 import Menu from './class/Menu';
 import Modal from './class/Modal';
 import Dropdown from './class/Dropdown';
+import Tabs from './class/Tabs';
 
-let dropdowns = document.querySelectorAll('.dropdown-trigger');
+document.querySelectorAll('.dropdown-trigger').forEach((trigger) => {
+    new Dropdown(trigger, { method: trigger.dataset.dropdownMethod || 'hover' });
+});
 
-if (dropdowns) {
-    dropdowns.forEach((selector) => {
-        const dropdown = new Dropdown(selector, { method: 'hover' });
-    });
-}
-
+window.tabs = new Tabs();

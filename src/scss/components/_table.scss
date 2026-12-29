@@ -1,4 +1,25 @@
 .table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--surface-text);
+
+  :where(th, td) {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--surface-border);
+    overflow-wrap: anywhere;
+  }
+
+  :where(th) {
+    font-weight: 700;
+    background-color: color-mix(in srgb, var(--surface-text) 6%, var(--surface));
+  }
+
+  :where(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+
   &-wrapper {
     @include webkit_scrollbar;
     position: relative;

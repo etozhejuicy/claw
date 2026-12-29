@@ -1,19 +1,26 @@
 class Dropdown {
+    static instances = new WeakMap();
+
     constructor(selector, options = {}) {
         this.options = options;
         this.selector = typeof selector === 'string' ? document.querySelector(selector) : selector;
-        this.method = this.options.method || 'hover';
+        this.method = this.options.method === 'click' ? 'click' : 'hover';
         this.dropdownWrapper = this.selector?.nextElementSibling;
         this.closeTimeout = null;
 
-        if (!this.selector || !this.dropdownWrapper) return;
+        if (!this.selector || !this.dropdownWrapper?.classList.contains('dropdown-wrapper')
+            || !this.selector.closest('.dropdown')) return;
+        const existing = Dropdown.instances.get(this.selector);
+        if (existing) return existing;
+        Dropdown.instances.set(this.selector, this);
 
         // Инициализация
         this.init();
     }
 
     init() {
-        console.log('Dropdown successful initialisation!');
+        if (this.initialized) return;
+        this.initialized = true;
 
         // Устанавливаем начальные атрибуты доступности
         this.setupAccessibility();
@@ -55,6 +62,11 @@ class Dropdown {
                 clearTimeout(this.closeTimeout);
             });
 
+            // Клавиатурный click (Enter/Space) не зависит от наведения.
+            this.selector.addEventListener('click', (event) => {
+                if (event.detail === 0) this.toggle();
+            });
+
             // Для мобильных устройств: toggle при касании
             this.selector.addEventListener('touchstart', (e) => {
                 e.preventDefault();
@@ -64,6 +76,22 @@ class Dropdown {
             // Для click: переключаем состояние при клике на триггере
             this.selector.addEventListener('click', () => this.toggle());
         }
+
+        dropdownContainer.addEventListener('keydown', (event) => {
+            if (this.selector.contains(event.target) && ['Enter', ' '].includes(event.key)) {
+                event.preventDefault();
+                this.toggle();
+                return;
+            }
+            if (event.key === 'Escape' && this.selector.getAttribute('aria-expanded') === 'true') {
+                event.preventDefault();
+                this.close();
+                this.selector.focus();
+            }
+        });
+        dropdownContainer.addEventListener('focusout', (event) => {
+            if (!dropdownContainer.contains(event.relatedTarget)) this.close();
+        });
 
         // Закрываем при клике вне dropdown
         document.addEventListener('click', (e) => {
@@ -81,12 +109,14 @@ class Dropdown {
             this.close();
         } else {
             // Сначала закрываем все остальные dropdown'ы
-            Dropdown.closeAll();
             this.open();
         }
     }
 
     open() {
+        if (!this.initialized) return;
+        clearTimeout(this.closeTimeout);
+        Dropdown.closeAll(this.selector);
         this.selector.classList.add('dropdown-trigger--active');
         this.selector.setAttribute('aria-expanded', 'true');
         this.dropdownWrapper.classList.add('dropdown-wrapper--visible');
@@ -94,6 +124,7 @@ class Dropdown {
     }
 
     close() {
+        if (!this.initialized) return;
         clearTimeout(this.closeTimeout);
         this.selector.classList.remove('dropdown-trigger--active');
         this.selector.setAttribute('aria-expanded', 'false');
@@ -101,15 +132,17 @@ class Dropdown {
         // this.dropdownWrapper.style.display = 'none';
     }
 
-    static closeAll() {
+    static closeAll(except = null) {
         // Находим все dropdown triggers и закрываем их
         document.querySelectorAll('.dropdown-trigger').forEach(trigger => {
+            if (trigger === except) return;
+            const instance = Dropdown.instances.get(trigger);
+            if (instance) { instance.close(); return; }
             const dropdownWrapper = trigger.nextElementSibling;
             trigger.classList.remove('dropdown-trigger--active');
             trigger.setAttribute('aria-expanded', 'false');
-            if (dropdownWrapper) {
-                this.dropdownWrapper.classList.remove('dropdown-wrapper--visible');
-                // dropdownWrapper.style.display = 'none';
+            if (dropdownWrapper?.classList.contains("dropdown-wrapper")) {
+                dropdownWrapper.classList.remove('dropdown-wrapper--visible');
             }
         });
     }

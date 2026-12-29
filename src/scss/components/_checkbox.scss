@@ -178,6 +178,8 @@ input[type="checkbox"].switch + label {
     width: calc(var(--checkbox-size) - 4px);
     height: calc(var(--checkbox-size) - 4px);
     border-radius: 50%; background: var(--surface-text); opacity: 1;
+    -webkit-mask: none;
+    mask: none;
   }
 }
 input[type="checkbox"].switch:not(:checked) + label::after { opacity: 1; }

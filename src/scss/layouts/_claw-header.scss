@@ -70,11 +70,10 @@
 	}
 
 	&-actions {
-		@include breakpoint("xxxl") {
-			margin-left: 0;
-		}
+		margin-left: auto;
 
 		@include breakpoint("lg") {
+			margin-left: 0;
 			width: 100%;
 		}
 	}

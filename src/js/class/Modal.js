@@ -122,7 +122,7 @@ class Modal {
                         <div class="modal-title"></div>
                         <button class="btn-outline-white btn-close aspected" type="button" aria-label="Закрыть окно" data-modal-close>
                             <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-cross"></use>
+                                <use xlink:href="${(import.meta.env?.BASE_URL || '/') + 'sprite.svg#icon-cross'}"></use>
                             </svg>
                         </button>
                     </div>
@@ -252,7 +252,15 @@ class Modal {
             modal.setAttribute('aria-modal', 'true');
             modal.classList.add('show');
             document.documentElement.classList.add('modal-open');
-            this.focusFirst(modal);
+            // CSS visibility transitions may still be hidden in this frame.
+            const focusWhenVisible = (attempt = 0) => {
+                if (!modal.classList.contains('show') || modal.contains(document.activeElement)) return;
+                this.focusFirst(modal);
+                if (!modal.contains(document.activeElement) && attempt < 8) {
+                    requestAnimationFrame(() => focusWhenVisible(attempt + 1));
+                }
+            };
+            focusWhenVisible();
             modal.dispatchEvent(new CustomEvent('modal:opened', { bubbles: true }));
         }
         if (typeof callback === 'function') callback();

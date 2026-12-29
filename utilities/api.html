@@ -43,10 +43,10 @@
 
 <body>
     <!-- header -->
-    <header class="header">
+        <header class="header">
         <div class="container">
             <div class="header-inner">
-                <a href="/" class="header-logo"
+                <a href="../index.html" class="header-logo"
                     title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
                     <img src="/logo.svg" alt="Клешня" />
                 </a>
@@ -54,69 +54,51 @@
                 <!-- Навигация в шапке -->
                 <div class="menu">
                     <ul class="menu-list" aria-label="Основное меню">
-                        <li>
-                            <a href="/install/index.html">
-                                Установка
-                            </a>
-                        </li>
+                        <li><a href="../install/index.html">Установка</a></li>
                         <li class="menu-dropdown">
-                            <a href="/components/index.html">Компоненты</a>
-                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
-                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю">
-                                <i>▼</i>
-                            </label>
-                            <!-- Здесь добавить иконку chevron-down -->
+                            <a href="../components/index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
                             <ul>
-                                <li>
-                                    <a href="/components/alerts.html">Алерты</a>
-                                </li>
-                                <li>
-                                    <a href="/components/buttons.html">Кнопки</a>
-                                </li>
-                                <li>
-                                    <a href="/components/cards.html">Карточки</a>
-                                </li>
-                                <li>
-                                    <a href="/components/checkboxes.html">Чекбоксы и радио</a>
-                                </li>
-                                <li>
-                                    <a href="/components/dropdowns.html">Выпадающие списки</a>
-                                </li>
+                                <li><a href="../components/index.html">Все компоненты</a></li>
+                                <li><a href="../components/alerts.html">Алерты</a></li>
+                                <li><a href="../components/buttons.html">Кнопки</a></li>
+                                <li><a href="../components/cards.html">Карточки</a></li>
+                                <li><a href="../components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="../components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/badges.html">Бейджи</a></li>
+                                <li><a href="../components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="../components/tabs.html">Табы</a></li>
+                                <li><a href="../components/pagination.html">Пагинация</a></li>
+                                <li><a href="../components/lists.html">Списки</a></li>
+                                <li><a href="../components/tables.html">Таблицы</a></li>
                             </ul>
                         </li>
-                        <li>
-                            <a href="/utilities/index.html">
-                                Утилиты
-                            </a>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
                         </li>
-                        <li>
-                            <a href="/about/index.html">
-                                О нас
-                            </a>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
                         </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="./index.html">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
                     </ul>
-
-                    <!-- Контакты в шапке -->
-                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
-                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected"
-                            title="Разработка Клешни в GitHub" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-github"></use>
-                            </svg>
-                        </a>
-                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
-                            title="Сообщество в Телеграмм" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-telegram"></use>
-                            </svg>
-                        </a>
-                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
-                            title="Сообщество в Вконтакте" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <use xlink:href="/sprite.svg#icon-vk"></use>
-                            </svg>
-                        </a>
-                    </div>
 
                     <!-- Дополнительные кнопки -->
                     <div class="header-actions">
@@ -138,7 +120,7 @@
     </header>
 
     <!-- main -->
-    <main>
+    <main class="claw-docs">
         <section>
             <div class="container">
                 <div class="layout layout-left">
@@ -148,42 +130,13 @@
                                 Содержание
                             </p>
                             <ul>
-                                <li>
-                                    <a href="./index.html">
-                                        Примеры утилит
-                                    </a>
-                                </li>
-                                <li>
-                                    <a aria-current="page" href="./api.html">
-                                        API
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#breakpoints">
-                                        Брейкпоинты
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#classes">
-                                        Классы
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#sass">
-                                        Sass API
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#tokens">
-                                        Root-токены
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#javascript">
-                                        JavaScript API
-                                    </a>
-                                </li>
-                            </ul>
+                                <li><a href="./index.html">Утилиты</a></li>
+                                <li><a aria-current="page" href="./api.html">API</a></li>
+                                <li><a href="./spacing.html">Отступы</a></li>
+                                <li><a href="./flex.html">Flexbox</a></li>
+                                <li><a href="./borders.html">Границы</a></li>
+                                <li><a href="./positioning.html">Позиционирование</a></li>
+</ul>
                         </nav>
                     </aside>
                     <div class="content">
@@ -207,96 +160,96 @@
                                 <code>w-sm-100</code>
                                 . Генератор использует max-width со смещением 0.02px.
                             </p>
-                            <div class="table-wrapper">
-                                <table class="w-100">
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Брейкпоинты">
+                                <table class="table">
                                     <thead>
                                         <tr>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 Ключ
                                             </th>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 Граница
                                             </th>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 max-width
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>xxxl</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1600px
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1599.98px
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>xxl</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1440px
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1439.98px
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>xl</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1200px
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1199.98px
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>lg</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1000px
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 999.98px
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>md</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 720px
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 719.98px
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>sm</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 576px
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 575.98px
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>xs</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 0px
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Без ограничения в миксине; xs не генерируется utility-variants
                                             </td>
                                         </tr>
@@ -318,184 +271,184 @@
                                     #
                                 </a>
                             </h2>
-                            <div class="table-wrapper">
-                                <table class="w-100">
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Классы">
+                                <table class="table">
                                     <thead>
                                         <tr>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 Группа
                                             </th>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 Синтаксис
                                             </th>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 Значения
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Display
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>d-{value}</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 block, flex, grid, none, inline, inline-block, inline-flex, inline-grid
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Margin / padding
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>m-, p-, mx-, py-, mt-, pr-…</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 0, 4…100 (шаг 4), 10, 25, 30; auto только для margin
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Отрицательные отступы
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>mt-n16, mx-n8</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 4, 8, 16, 24, 32
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Gap
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>gap-, gap-x-, gap-y-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Шкала отступов без auto
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Flexbox
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>flex-, align-items-, align-self-, justify-content-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 row, column, wrap; center, start, end, stretch и другие по карте
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Grid
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>grid-cols-, grid-rows-, col-span-, row-span-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1…12; auto для cols/rows
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Размеры
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>w-, mw-, h-, mh-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 0…100% с шагом 4 и 10; fit, fill; auto для w/h
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Цвета
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>bg-, border-, text-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Ключи $colors; text-цвета без responsive-вариантов
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Границы
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>border, border-{width}, border-{style}</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 1…12, 0; solid, dashed, dotted, none
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Скругления
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>radius-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 0, 4…100 с шагом 4, pill
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Позиция
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>position-, sticky-top, sticky-bottom</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 absolute, fixed, sticky, relative
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Overflow
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>overflow-, overflow-x-, overflow-y-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 auto, hidden, visible, scroll, clip, unset, revert
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Текст
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>fw-, text-, text-decoration-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 400, 500, 600, 700, light, medium, bold; left, center, right; none, underline
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Порядок и слой
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>order-, zindex-</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 -10…10; responsive через min-width
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Тень
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>shadow</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Без responsive-вариантов
                                             </td>
                                         </tr>
@@ -564,88 +517,88 @@
                                     #
                                 </a>
                             </h2>
-                            <div class="table-wrapper">
-                                <table class="w-100">
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Root-токены">
+                                <table class="table">
                                     <thead>
                                         <tr>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 Токен
                                             </th>
-                                            <th class="p-8 text-left border border-grey-blue">
+                                            <th scope="col">
                                                 Назначение
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--primary</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Основной цвет #b52a33
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--primary-alpha-25</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Полупрозрачный основной цвет
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--default-body-color</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Фон страницы
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--default-text-color</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Цвет текста
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--surface-border</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Граница поверхности
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--body-font-size</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Базовый размер текста
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--container-width</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Максимальная ширина контейнера
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--btn-size</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Размер кнопки
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 <code>--card-padding-x / --card-padding-y</code>
                                             </td>
-                                            <td class="p-8 border border-grey-blue">
+                                            <td>
                                                 Отступы карточек
                                             </td>
                                         </tr>
@@ -724,7 +677,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo">
-                    <a href="/" title="Клешня — это CSS-фреймворк">
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк">
                         <img src="/logo.svg" alt="logo" />
                     </a>
                     <span class="t1-bold">

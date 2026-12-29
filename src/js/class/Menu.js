@@ -9,6 +9,7 @@ class Menu {
 
         this.currentState = "closed";
         this.triggers = [];
+        this.dropdowns = [];
 
         this.init();
     }
@@ -17,16 +18,24 @@ class Menu {
         console.log("Menu is initialized");
 
         this.triggers = Array.from(document.querySelectorAll("[data-menu]"));
+        if (!this.menu.id) this.menu.id = "claw-menu";
 
         this.triggers.forEach((trigger) => {
             this.setupEvents(trigger);
         });
 
+        this.setupDropdowns();
         this.updateTriggers();
 
         document.addEventListener("click", this.handleOutsideClick.bind(this));
-
-        window.addEventListener('resize', this.resizeInit());
+        document.addEventListener("click", this.handleDropdownOutsideClick.bind(this));
+        window.addEventListener("resize", this.resizeInit.bind(this));
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape" || this.currentState !== "open" || document.querySelector(".modal.show")) return;
+            event.preventDefault();
+            this.close();
+            this.triggers[0]?.focus();
+        });
     }
 
     setupEvents(trigger) {
@@ -38,6 +47,50 @@ class Menu {
                 this.toggle(trigger);
             }
         });
+    }
+
+    setupDropdowns() {
+        this.dropdowns = Array.from(this.menu.querySelectorAll(".menu-dropdown"));
+
+        this.dropdowns.forEach((dropdown) => {
+            const trigger = dropdown.querySelector(":scope > a");
+            if (!trigger) return;
+
+            trigger.setAttribute("aria-haspopup", "true");
+            trigger.setAttribute("aria-expanded", "false");
+
+            trigger.addEventListener("click", (event) => {
+                if (!this.isMobileLayout()) return;
+
+                event.preventDefault();
+                const isOpen = dropdown.classList.contains("open");
+
+                this.closeDropdowns();
+
+                if (!isOpen) {
+                    dropdown.classList.add("open");
+                    trigger.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+    }
+
+    closeDropdowns() {
+        this.dropdowns.forEach((dropdown) => {
+            dropdown.classList.remove("open");
+            dropdown.querySelector(":scope > a")?.setAttribute("aria-expanded", "false");
+        });
+    }
+
+    handleDropdownOutsideClick(event) {
+        if (!this.isMobileLayout()) return;
+        if (event.target.closest(".menu-dropdown")) return;
+
+        this.closeDropdowns();
+    }
+
+    isMobileLayout() {
+        return window.matchMedia("(max-width: 999.98px)").matches;
     }
 
     handleOutsideClick(event) {
@@ -56,12 +109,14 @@ class Menu {
     updateTriggers() {
         this.triggers.forEach((trigger) => {
             trigger.setAttribute("data-menu", this.currentState);
+            trigger.setAttribute("aria-expanded", String(this.currentState === "open"));
+            trigger.setAttribute("aria-controls", this.menu.id);
         });
 
         this.triggers.forEach((trigger) => {
             const icon = trigger.querySelector("svg");
             if (icon) {
-                icon.innerHTML = this.currentState === "open" ? `<use xlink:href="/sprite.svg#icon-cross"></use>` : `<use xlink:href="/sprite.svg#icon-menu"></use>`;
+                icon.innerHTML = this.currentState === "open" ? `<use xlink:href="${(import.meta.env?.BASE_URL || "/") + "sprite.svg"}#icon-cross"></use>` : `<use xlink:href="${(import.meta.env?.BASE_URL || "/") + "sprite.svg"}#icon-menu"></use>`;
             }
         });
     }
@@ -78,6 +133,8 @@ class Menu {
     }
 
     close() {
+        this.closeDropdowns();
+
         if (this.currentState === "closed") return;
 
         this.currentState = "closed";
@@ -97,7 +154,8 @@ class Menu {
     }
 
     resizeInit() {
-        if (this.isMobile) {
+        if (!this.isMobileLayout()) {
+            this.closeDropdowns();
             this.close();
         }
     }

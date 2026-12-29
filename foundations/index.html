@@ -38,53 +38,83 @@
 </head>
 
 <body>
-    <header class="header">
+        <header class="header">
         <div class="container">
             <div class="header-inner">
-                <a href="/" class="header-logo" title="Клешня — это CSS-фреймворк">
+                <a href="../index.html" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
                     <img src="/logo.svg" alt="Клешня" />
                 </a>
+
+                <!-- Навигация в шапке -->
                 <div class="menu">
                     <ul class="menu-list" aria-label="Основное меню">
-                        <li><a href="/install/index.html">Установка</a></li>
+                        <li><a href="../install/index.html">Установка</a></li>
                         <li class="menu-dropdown">
-                            <a href="/components/index.html">Компоненты</a>
-                            <input type="checkbox" id="menu-dropdown-list-1" aria-haspopup="true" aria-expanded="false">
-                            <label for="menu-dropdown-list-1" aria-label="Открыть подменю"><i>▼</i></label>
+                            <a href="../components/index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
                             <ul>
-                                <li><a href="/components/alerts.html">Алерты</a></li>
-                                <li><a href="/components/buttons.html">Кнопки</a></li>
-                                <li><a href="/components/cards.html">Карточки</a></li>
-                                <li><a href="/components/checkboxes.html">Чекбоксы и радио</a></li>
-                                <li><a href="/components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/index.html">Все компоненты</a></li>
+                                <li><a href="../components/alerts.html">Алерты</a></li>
+                                <li><a href="../components/buttons.html">Кнопки</a></li>
+                                <li><a href="../components/cards.html">Карточки</a></li>
+                                <li><a href="../components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="../components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/badges.html">Бейджи</a></li>
+                                <li><a href="../components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="../components/tabs.html">Табы</a></li>
+                                <li><a href="../components/pagination.html">Пагинация</a></li>
+                                <li><a href="../components/lists.html">Списки</a></li>
+                                <li><a href="../components/tables.html">Таблицы</a></li>
                             </ul>
                         </li>
-                        <li><a href="/utilities/index.html">Утилиты</a></li>
-                        <li><a href="/about/index.html">О нас</a></li>
+                        <li class="menu-dropdown">
+                            <a href="./index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="./index.html">Основы</a></li>
+                                <li><a href="./variables.html">Дизайн-токены</a></li>
+                                <li><a href="./colors.html">Цвета</a></li>
+                                <li><a href="./typography.html">Типографика</a></li>
+                                <li><a href="./breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../utilities/index.html">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
                     </ul>
-                    <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
-                        <a href="https://github.com/etozhejuicy/claw" class="btn btn-icon aspected" title="GitHub" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
-                        </a>
-                        <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
-                        </a>
-                        <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
-                        </a>
-                    </div>
+
+                    <!-- Дополнительные кнопки -->
                     <div class="header-actions">
-                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application" data-modal-title="Обратная связь">Обратная связь</button>
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
                     </div>
                 </div>
+
+                <!-- Кнопка вызова меню -->
                 <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
-                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-menu"></use></svg>
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <main>
+    <main class="claw-docs">
         <section>
             <div class="container">
                 <div class="layout layout-left">
@@ -97,7 +127,7 @@
                                 <li><a href="./colors.html">Цвета</a></li>
                                 <li><a href="./typography.html">Типографика</a></li>
                                 <li><a href="./breakpoints.html">Брейкпоинты</a></li>
-                            </ul>
+</ul>
                         </nav>
                     </aside>
                     <div class="content">
@@ -113,30 +143,32 @@
                             <p>
                                 Дизайн-система Claw разделяет токены на два уровня:
                             </p>
-                            <table class="table mb-24">
-                                <thead>
-                                    <tr>
-                                        <th>Слой</th>
-                                        <th>Источник</th>
-                                        <th>Время изменения</th>
-                                        <th>Назначение</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>Runtime</strong></td>
-                                        <td><code>:root</code> в <code>_root.scss</code></td>
-                                        <td>Браузер</td>
-                                        <td>Глобальные дизайн-токены: цвета, типографика, размеры, отступы</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Compile-time</strong></td>
-                                        <td><code>_variables.scss</code></td>
-                                        <td>Sass</td>
-                                        <td>SCSS-карты для генерации утилитарных классов</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Обзор">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Слой</th>
+                                            <th scope="col">Источник</th>
+                                            <th scope="col">Время изменения</th>
+                                            <th scope="col">Назначение</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Runtime</strong></td>
+                                            <td><code>:root</code> в <code>_root.scss</code></td>
+                                            <td>Браузер</td>
+                                            <td>Глобальные дизайн-токены: цвета, типографика, размеры, отступы</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Compile-time</strong></td>
+                                            <td><code>_variables.scss</code></td>
+                                            <td>Sass</td>
+                                            <td>SCSS-карты для генерации утилитарных классов</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </article>
 
                         <article class="mb-40" id="colors-section">
@@ -231,24 +263,26 @@
                                 Это означает, что стили по умолчанию применяются к самым большим экранам,
                                 а медиа-запросы уменьшают содержимое для мобильных устройств.
                             </p>
-                            <table class="table mb-24">
-                                <thead>
-                                    <tr>
-                                        <th>Ключ</th>
-                                        <th>Значение</th>
-                                        <th>Тип экрана</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>xxxl</code></td><td>1600px</td><td>Очень большие экраны</td></tr>
-                                    <tr><td><code>xxl</code></td><td>1440px</td><td>Большой десктоп</td></tr>
-                                    <tr><td><code>xl</code></td><td>1200px</td><td>Стандартный десктоп</td></tr>
-                                    <tr><td><code>lg</code></td><td>1000px</td><td>Планшет альбомный</td></tr>
-                                    <tr><td><code>md</code></td><td>720px</td><td>Планшет книжный</td></tr>
-                                    <tr><td><code>sm</code></td><td>576px</td><td>Мобильный широкий</td></tr>
-                                    <tr><td><code>xs</code></td><td>0</td><td>Мобильный узкий (all)</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Адаптивность">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Ключ</th>
+                                            <th scope="col">Значение</th>
+                                            <th scope="col">Тип экрана</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>xxxl</code></td><td>1600px</td><td>Очень большие экраны</td></tr>
+                                        <tr><td><code>xxl</code></td><td>1440px</td><td>Большой десктоп</td></tr>
+                                        <tr><td><code>xl</code></td><td>1200px</td><td>Стандартный десктоп</td></tr>
+                                        <tr><td><code>lg</code></td><td>1000px</td><td>Планшет альбомный</td></tr>
+                                        <tr><td><code>md</code></td><td>720px</td><td>Планшет книжный</td></tr>
+                                        <tr><td><code>sm</code></td><td>576px</td><td>Мобильный широкий</td></tr>
+                                        <tr><td><code>xs</code></td><td>0</td><td>Мобильный узкий (all)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                             <div class="mt-16">
                                 <a class="btn btn-primary" href="./breakpoints.html">Все брейкпоинты</a>
                             </div>
@@ -277,7 +311,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo">
-                    <a href="/" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
                     <span class="t1-bold">Клешня</span>
                 </div>
                 <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
