@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 
-const root = new URL('../', import.meta.url);
+const root = new URL('../docs/', import.meta.url);
 const sections = ['about', 'components', 'foundations', 'install', 'javascript', 'layouts', 'utilities'];
 
 test('documentation pages share table, navigation and code markup', async () => {

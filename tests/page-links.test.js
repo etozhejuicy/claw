@@ -4,7 +4,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const base = 'https://example.github.io/claw/';
-const dist = new URL('../dist/', import.meta.url);
+const dist = new URL('../dist/docs/', import.meta.url);
 
 async function htmlFiles(dir, prefix = '') {
     const entries = await readdir(dir, { withFileTypes: true });

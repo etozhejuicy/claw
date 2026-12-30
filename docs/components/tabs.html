@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Табы — Клешня (Claw)</title>
+    <meta name="description" content="Документация табов Claw: tabs, tabs-buttons, tab-панели, активные состояния, анимация переключения и примеры разметки.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+        <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+
+                <!-- Навигация в шапке -->
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="../install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="./index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
+                            <ul>
+                                <li><a href="./index.html">Все компоненты</a></li>
+                                <li><a href="./alerts.html">Алерты</a></li>
+                                <li><a href="./buttons.html">Кнопки</a></li>
+                                <li><a href="./cards.html">Карточки</a></li>
+                                <li><a href="./checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="./dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="./badges.html">Бейджи</a></li>
+                                <li><a href="./breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="./tabs.html">Табы</a></li>
+                                <li><a href="./pagination.html">Пагинация</a></li>
+                                <li><a href="./lists.html">Списки</a></li>
+                                <li><a href="./tables.html">Таблицы</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../utilities/index.html">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
+                    </ul>
+
+                    <!-- Дополнительные кнопки -->
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кнопка вызова меню -->
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="claw-docs">
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="./alerts.html">Алерты</a></li>
+                                <li><a href="./buttons.html">Кнопки</a></li>
+                                <li><a href="./cards.html">Карточки</a></li>
+                                <li><a href="./checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="./dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="./badges.html">Бейджи</a></li>
+                                <li><a href="./breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a aria-current="page" href="./tabs.html">Табы</a></li>
+                                <li><a href="./pagination.html">Пагинация</a></li>
+                                <li><a href="./lists.html">Списки</a></li>
+                                <li><a href="./tables.html">Таблицы</a></li>
+</ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Табы</h1>
+                        <p class="t1">
+                            Компонент табов организует контент в переключамые секции.
+                            Использует классы <code>tabs</code> для контейнера, <code>tab-button</code> для переключателей
+                            и <code>tab</code> для контента.
+                        </p>
+
+                        <article class="mb-40" id="tabs">
+                            <h2>Базовая структура <a aria-label="Ссылка на раздел" href="#tabs">#</a></h2>
+                            <p>
+                                Табы состоят из общего контейнера <code>.tabs-container</code>, полосы <code>.tabs-buttons</code> и панелей в <code>.tabs</code>. Класс <code>Tabs</code> автоматически подключается через <code>app.js</code>. Связь задают <code>data-tab-open</code> и <code>data-tab-id</code>; имя группы изолирует независимые наборы. Активное состояние и ARIA обновляются автоматически.
+                            </p>
+                            <div class="tabs-container mb-24" data-tab-group="demo-basic">
+                                <div class="tabs-buttons mb-16" role="tablist" aria-label="Разделы примера">
+                                    <button type="button" class="tab-button btn-outline active" id="demo-basic-button-1" role="tab" aria-controls="demo-basic-panel-1" aria-selected="true" tabindex="0" data-tab-group="demo-basic" data-tab-open="tab-1">Главная</button>
+                                    <button type="button" class="tab-button btn-outline" id="demo-basic-button-2" role="tab" aria-controls="demo-basic-panel-2" aria-selected="false" tabindex="-1" data-tab-group="demo-basic" data-tab-open="tab-2">Настройки</button>
+                                    <button type="button" class="tab-button btn-outline" id="demo-basic-button-3" role="tab" aria-controls="demo-basic-panel-3" aria-selected="false" tabindex="-1" data-tab-group="demo-basic" data-tab-open="tab-3">Профиль</button>
+                                </div>
+                                <div class="tabs">
+                                    <div class="tab active" id="demo-basic-panel-1" role="tabpanel" aria-labelledby="demo-basic-button-1" data-tab-group="demo-basic" data-tab-id="tab-1" aria-hidden="false" tabindex="0">
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Главная</h3>
+                                            <p class="mb-0">Содержимое первой панели.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tab" id="demo-basic-panel-2" role="tabpanel" aria-labelledby="demo-basic-button-2" data-tab-group="demo-basic" data-tab-id="tab-2" aria-hidden="true" tabindex="0" hidden>
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Настройки</h3>
+                                            <p class="mb-0">Содержимое второй панели.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tab" id="demo-basic-panel-3" role="tabpanel" aria-labelledby="demo-basic-button-3" data-tab-group="demo-basic" data-tab-id="tab-3" aria-hidden="true" tabindex="0" hidden>
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Профиль</h3>
+                                            <p class="mb-0">Содержимое третьей панели.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>&lt;div class="tabs-container mb-24" data-tab-group="demo-basic"&gt;
+    &lt;div class="tabs-buttons mb-16" role="tablist" aria-label="Разделы примера"&gt;
+        &lt;button type="button" class="tab-button btn-outline active" id="demo-basic-button-1" role="tab" aria-controls="demo-basic-panel-1" aria-selected="true" tabindex="0" data-tab-group="demo-basic" data-tab-open="tab-1"&gt;Главная&lt;/button&gt;
+        &lt;button type="button" class="tab-button btn-outline" id="demo-basic-button-2" role="tab" aria-controls="demo-basic-panel-2" aria-selected="false" tabindex="-1" data-tab-group="demo-basic" data-tab-open="tab-2"&gt;Настройки&lt;/button&gt;
+        &lt;button type="button" class="tab-button btn-outline" id="demo-basic-button-3" role="tab" aria-controls="demo-basic-panel-3" aria-selected="false" tabindex="-1" data-tab-group="demo-basic" data-tab-open="tab-3"&gt;Профиль&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="tabs"&gt;
+        &lt;div class="tab active" id="demo-basic-panel-1" role="tabpanel" aria-labelledby="demo-basic-button-1" data-tab-group="demo-basic" data-tab-id="tab-1" aria-hidden="false" tabindex="0"&gt;
+            &lt;div class="card p-24"&gt;
+                &lt;h3 class="mb-12 mt-0"&gt;Главная&lt;/h3&gt;
+                &lt;p class="mb-0"&gt;Содержимое первой панели.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="tab" id="demo-basic-panel-2" role="tabpanel" aria-labelledby="demo-basic-button-2" data-tab-group="demo-basic" data-tab-id="tab-2" aria-hidden="true" tabindex="0" hidden&gt;
+            &lt;div class="card p-24"&gt;
+                &lt;h3 class="mb-12 mt-0"&gt;Настройки&lt;/h3&gt;
+                &lt;p class="mb-0"&gt;Содержимое второй панели.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="tab" id="demo-basic-panel-3" role="tabpanel" aria-labelledby="demo-basic-button-3" data-tab-group="demo-basic" data-tab-id="tab-3" aria-hidden="true" tabindex="0" hidden&gt;
+            &lt;div class="card p-24"&gt;
+                &lt;h3 class="mb-12 mt-0"&gt;Профиль&lt;/h3&gt;
+                &lt;p class="mb-0"&gt;Содержимое третьей панели.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="tabs-buttons">
+                            <h2>Кнопки табов <a aria-label="Ссылка на раздел" href="#tabs-buttons">#</a></h2>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Кнопки табов">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Класс</th><th scope="col">Описание</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>.tabs-container</code></td><td>Общий контейнер независимой группы</td></tr>
+                                        <tr><td><code>.tabs</code></td><td>Контейнер панелей</td></tr>
+                                        <tr><td><code>.tabs-buttons</code></td><td>Область кнопок (flex row, wrap, gap)</td></tr>
+                                        <tr><td><code>.tab-button</code></td><td>Кнопка переключения таба</td></tr>
+                                        <tr><td><code>.tab-button.active</code></td><td>Активная кнопка; оформление зависит от выбранного варианта</td></tr>
+                                        <tr><td><code>.tabs-nav</code></td><td>Обёртка с кнопками prev/next (для горизонтального скролла)</td></tr>
+                                        <tr><td><code>.tabs-nav-button</code></td><td>Кнопки выбора соседней вкладки при переполнении</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="alert alert-primary d-block mb-24">
+                                Для горизонтальной прокрутки большого количества табов используйте
+                                <code>.tabs-nav</code> с атрибутами <code>data-tabs-prev</code> и <code>data-tabs-next</code> на кнопках и <code>data-tabs-nav</code> на обёртке. Стрелки появляются только при переполнении.
+                            </div>
+                            <h3>Рабочий пример независимой группы</h3>
+                            <div class="tabs-container mb-24" data-tab-group="demo-scroll">
+                                <div class="tabs-nav mb-16" data-tabs-nav>
+                                    <button type="button" class="tabs-nav-button" data-tabs-prev aria-label="Предыдущая вкладка">←</button>
+                                    <div class="tabs-buttons" role="tablist" aria-label="Прокручиваемые вкладки">
+                                        <button type="button" class="tab-button btn-outline active" id="demo-scroll-button-1" role="tab" aria-controls="demo-scroll-panel-1" aria-selected="true" tabindex="0" data-tab-group="demo-scroll" data-tab-open="tab-1">Обзор</button>
+                                        <button type="button" class="tab-button btn-outline" id="demo-scroll-button-2" role="tab" aria-controls="demo-scroll-panel-2" aria-selected="false" tabindex="-1" data-tab-group="demo-scroll" data-tab-open="tab-2">Характеристики</button>
+                                        <button type="button" class="tab-button btn-outline" id="demo-scroll-button-3" role="tab" aria-controls="demo-scroll-panel-3" aria-selected="false" tabindex="-1" data-tab-group="demo-scroll" data-tab-open="tab-3">Документация</button>
+                                        <button type="button" class="tab-button btn-outline" id="demo-scroll-button-4" role="tab" aria-controls="demo-scroll-panel-4" aria-selected="false" tabindex="-1" data-tab-group="demo-scroll" data-tab-open="tab-4">Галерея</button>
+                                        <button type="button" class="tab-button btn-outline" id="demo-scroll-button-5" role="tab" aria-controls="demo-scroll-panel-5" aria-selected="false" tabindex="-1" data-tab-group="demo-scroll" data-tab-open="tab-5">Отзывы</button>
+                                        <button type="button" class="tab-button btn-outline" id="demo-scroll-button-6" role="tab" aria-controls="demo-scroll-panel-6" aria-selected="false" tabindex="-1" data-tab-group="demo-scroll" data-tab-open="tab-6">Дополнительно</button>
+                                    </div>
+                                    <button type="button" class="tabs-nav-button" data-tabs-next aria-label="Следующая вкладка">→</button>
+                                </div>
+                                <div class="tabs">
+                                    <div class="tab active" id="demo-scroll-panel-1" role="tabpanel" aria-labelledby="demo-scroll-button-1" data-tab-group="demo-scroll" data-tab-id="tab-1" aria-hidden="false" tabindex="0">
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Обзор</h3>
+                                            <p class="mb-0">Пример панели 1.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tab" id="demo-scroll-panel-2" role="tabpanel" aria-labelledby="demo-scroll-button-2" data-tab-group="demo-scroll" data-tab-id="tab-2" aria-hidden="true" tabindex="0" hidden>
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Характеристики</h3>
+                                            <p class="mb-0">Пример панели 2.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tab" id="demo-scroll-panel-3" role="tabpanel" aria-labelledby="demo-scroll-button-3" data-tab-group="demo-scroll" data-tab-id="tab-3" aria-hidden="true" tabindex="0" hidden>
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Документация</h3>
+                                            <p class="mb-0">Пример панели 3.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tab" id="demo-scroll-panel-4" role="tabpanel" aria-labelledby="demo-scroll-button-4" data-tab-group="demo-scroll" data-tab-id="tab-4" aria-hidden="true" tabindex="0" hidden>
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Галерея</h3>
+                                            <p class="mb-0">Пример панели 4.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tab" id="demo-scroll-panel-5" role="tabpanel" aria-labelledby="demo-scroll-button-5" data-tab-group="demo-scroll" data-tab-id="tab-5" aria-hidden="true" tabindex="0" hidden>
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Отзывы</h3>
+                                            <p class="mb-0">Пример панели 5.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tab" id="demo-scroll-panel-6" role="tabpanel" aria-labelledby="demo-scroll-button-6" data-tab-group="demo-scroll" data-tab-id="tab-6" aria-hidden="true" tabindex="0" hidden>
+                                        <div class="card p-24">
+                                            <h3 class="mb-12 mt-0">Дополнительно</h3>
+                                            <p class="mb-0">Пример панели 6.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="tabs-variants">
+                            <h2>Варианты табов <a aria-label="Ссылка на раздел" href="#tabs-variants">#</a></h2>
+                            <p>Обычные табы используют <code>.tabs-buttons</code> и <code>.tab</code>. Для длинного списка используйте <code>.tabs-nav</code> с горизонтальной прокруткой, как в примере выше. Внешний вид тематических табов задаёт проект.</p>
+                        </article>
+
+                        <article class="mb-40" id="tabs-state">
+                            <h2>Состояния <a aria-label="Ссылка на раздел" href="#tabs-state">#</a></h2>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Состояния">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Состояние</th><th scope="col">Класс</th><th scope="col">CSS</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Активная панель</td><td><code>.tab.active</code></td><td>Показ + <code>animation: appear 0.5s</code></td></tr>
+                                        <tr><td>Неактивная панель</td><td><code>.tab:not(.active)</code></td><td><code>display: none</code></td></tr>
+                                        <tr><td>Активная кнопка</td><td><code>.tab-button.active</code></td><td>Активная тема кнопки</td></tr>
+                                        <tr><td>Прокрутка</td><td><code>.tabs-buttons.is-dragging</code></td><td>Стиль состояния для дополнительного обработчика перетаскивания; базовый Tabs использует нативную прокрутку</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="alert alert-primary d-block mt-16">
+                                Анимация переключения: <code>@include tab-active</code> применяет
+                                <code>animation: appear 0.5s cubic-bezier(0.075, 0.82, 0.165, 1)</code>
+                                к активной панели. Переключение доступно через стрелки клавиатуры, Home/End, Enter и Пробел; программно — <code>window.tabs.activateTab(tabId, groupName)</code>.
+                            </div>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="./pagination.html">Пагинация</a>
+                            <a class="btn" href="./index.html">Все компоненты</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

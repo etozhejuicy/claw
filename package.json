@@ -13,15 +13,34 @@
   "homepage": "https://github.com/etozhejuicy/claw",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "npm run build:lib && npm run build:docs",
+    "build:lib": "vite build --config vite.lib.config.js",
+    "build:docs": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "prepack": "npm run build:lib"
   },
   "devDependencies": {
     "sass": "^1.98.0",
     "vite": "^8.0.0",
     "vite-plugin-html": "^3.2.2"
   },
-  "dependencies": {
-    "lazysizes": "^5.3.2"
-  }
+  "main": "./dist/lib/index.js",
+  "module": "./dist/lib/index.js",
+  "style": "./dist/lib/claw.css",
+  "sass": "./src/scss/claw.scss",
+  "exports": {
+    ".": "./dist/lib/index.js",
+    "./auto": "./dist/lib/auto.js",
+    "./style.css": "./dist/lib/claw.css",
+    "./scss": {
+      "sass": "./src/scss/claw.scss",
+      "default": "./src/scss/claw.scss"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/lib",
+    "src/scss/**/*.scss"
+  ]
 }

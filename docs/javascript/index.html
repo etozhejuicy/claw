@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>JavaScript API — Клешня (Claw)</title>
+    <meta name="description" content="JavaScript API Клешни: Modal, Dropdown, Tabs. Инициализация, методы, события, data-атрибуты, доступность.">
+
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+        <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+
+                <!-- Навигация в шапке -->
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="../install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="../components/index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
+                            <ul>
+                                <li><a href="../components/index.html">Все компоненты</a></li>
+                                <li><a href="../components/alerts.html">Алерты</a></li>
+                                <li><a href="../components/buttons.html">Кнопки</a></li>
+                                <li><a href="../components/cards.html">Карточки</a></li>
+                                <li><a href="../components/checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="../components/dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="../components/badges.html">Бейджи</a></li>
+                                <li><a href="../components/breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="../components/tabs.html">Табы</a></li>
+                                <li><a href="../components/pagination.html">Пагинация</a></li>
+                                <li><a href="../components/lists.html">Списки</a></li>
+                                <li><a href="../components/tables.html">Таблицы</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="./index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="./index.html">JavaScript API</a></li>
+                                <li><a href="./modal.html">Modal</a></li>
+                                <li><a href="./dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../utilities/index.html">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
+                    </ul>
+
+                    <!-- Дополнительные кнопки -->
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кнопка вызова меню -->
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="claw-docs">
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside>
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a aria-current="page" href="./index.html">JavaScript API</a></li>
+                                <li><a href="../utilities/api.html">Полный API</a></li>
+                                <li><a href="./modal.html">Modal</a></li>
+                                <li><a href="./dropdown.html">Dropdown</a></li>
+                                <li><a href="../components/tabs.html">Tabs</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>JavaScript API</h1>
+                        <p class="t1">
+                            Публичный API Claw предоставляет три класса: Modal, Dropdown и Tabs. Чистые импорты доступны через <code>claw-css</code>, автоинициализация — через <code>claw-css/auto</code>. Header и Menu принадлежат только сайту документации.
+                        </p>
+
+                        <article class="mb-40" id="overview">
+                            <h2>Обзор <a aria-label="Ссылка на раздел" href="#overview">#</a></h2>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: Обзор">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Класс</th>
+                                            <th scope="col">Файл</th>
+                                            <th scope="col">Инициализация</th>
+                                            <th scope="col">Назначение</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>Modal</code></td>
+                                            <td><code>src/js/class/Modal.js</code></td>
+                                            <td>Автоматический singleton</td>
+                                            <td>Модальные окна с управлением фокусом, клавиатурой, swipe</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>Dropdown</code></td>
+                                            <td><code>src/js/class/Dropdown.js</code></td>
+                                            <td>Автоматический для каждой <code>.dropdown-trigger</code></td>
+                                            <td>Выпадающие списки с hover/click</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>Tabs</code></td>
+                                            <td><code>src/js/class/Tabs.js</code></td>
+                                            <td>Автоматический для <code>.tabs-container</code></td>
+                                            <td>Независимые вкладки, клавиатура и прокрутка</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>Header</code></td>
+                                            <td><code>docs/js/class/Header.js</code></td>
+                                            <td>Автоматический singleton</td>
+                                            <td>Сайт документации: эффект скролла шапки</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>Menu</code></td>
+                                            <td><code>docs/js/class/Menu.js</code></td>
+                                            <td>Автоматический singleton</td>
+                                            <td>Сайт документации: мобильное меню-шторка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>—</td>
+                                            <td><code>docs/js/modules/isDarkTheme.js</code></td>
+                                            <td>Автоматический модуль</td>
+                                            <td>Тёмная тема</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="code-block" data-code-block="">
+                                <pre><code>import 'claw-css/style.css';
+import 'claw-css/auto';</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="modal-section">
+                            <h2>Modal <a aria-label="Ссылка на раздел" href="#modal-section">#</a></h2>
+                            <p>
+                                Класс Modal управляет модальными окнами с полной поддержкой доступности:
+                                ARIA-атрибуты, trapping focus, клавиша Escape, фокус при открытии/закрытии.
+                            </p>
+                            <ul>
+                                <li><strong>Инициализация:</strong> автоматический singleton через <code>new Modal()</code></li>
+                                <li><strong>Глобальный доступ:</strong> <code>window.modal</code></li>
+                                <li><strong>Data-атрибуты:</strong> <code>data-modal-open</code>, <code>data-modal-close</code>, <code>data-modal-generate</code></li>
+                                <li><strong>События:</strong> <code>modal:opened</code>, <code>modal:closed</code></li>
+                            </ul>
+                            <div class="mt-16">
+                                <a class="btn btn-primary" href="./modal.html">Полная документация Modal</a>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="dropdown-section">
+                            <h2>Dropdown <a aria-label="Ссылка на раздел" href="#dropdown-section">#</a></h2>
+                            <p>
+                                Класс Dropdown управляет выпадающими списками. Поддерживает методы hover и click.
+                            </p>
+                            <ul>
+                                <li><strong>Инициализация:</strong> автоматически для каждой <code>.dropdown-trigger</code></li>
+                                <li><strong>Опции:</strong> <code>{ method: 'hover' | 'click' }</code></li>
+                                <li><strong>Методы:</strong> <code>open()</code>, <code>close()</code>, <code>toggle()</code>, <code>static closeAll()</code></li>
+                            </ul>
+                            <div class="mt-16">
+                                <a class="btn btn-primary" href="./dropdown.html">Полная документация Dropdown</a>
+                            </div>
+                        </article>
+
+                        <article class="mb-40" id="header-section">
+                            <h2>Header <a aria-label="Ссылка на раздел" href="#header-section">#</a></h2>
+                            <p>
+                                Служебный класс сайта документации Header добавляет класс <code>.scrolled</code> к шапке при прокрутке.
+                            </p>
+                            <ul>
+                                <li><strong>Инициализация:</strong> автоматический singleton</li>
+                                <li><strong>Метод:</strong> <code>setFixedHeader()</code> — переключает класс</li>
+                                <li><strong>Событие:</strong> scroll window</li>
+                            </ul>
+                        </article>
+
+                        <article class="mb-40" id="menu-section">
+                            <h2>Menu <a aria-label="Ссылка на раздел" href="#menu-section">#</a></h2>
+                            <p>
+                                Служебный класс сайта документации Menu управляет мобильным меню-шторкой.
+                            </p>
+                            <ul>
+                                <li><strong>Инициализация:</strong> автоматический singleton</li>
+                                <li><strong>Методы:</strong> <code>open()</code>, <code>close()</code>, <code>toggle()</code></li>
+                                <li><strong>Data-атрибут:</strong> <code>data-menu</code></li>
+                            </ul>
+                        </article>
+
+                        <article class="mb-40" id="dark-theme-section">
+                            <h2>Тёмная тема <a aria-label="Ссылка на раздел" href="#dark-theme-section">#</a></h2>
+                            <p>
+                                Служебный модуль сайта <code>isDarkTheme.js</code> автоматически определяет предпочтительную тему:
+                            </p>
+                            <ol>
+                                <li>Проверяет <code>localStorage.getItem('theme')</code></li>
+                                <li>Если нет сохранённого значения — использует <code>prefers-color-scheme: dark</code></li>
+                                <li>Добавляет класс <code>.dark</code> на <code>:root</code></li>
+                            </ol>
+                        </article>
+
+                        <div class="d-flex flex-wrap gap-12 mt-16">
+                            <a class="btn btn-primary" href="../utilities/api.html">Utility API</a>
+                            <a class="btn" href="../about/index.html">О нас</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк"><img src="/logo.svg" alt="logo" /></a>
+                    <span class="t1-bold">Клешня</span>
+                </div>
+                <div class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" rel="noopener noreferrer" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-github"></use></svg>
+                    </a>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                    </a>
+                </div>
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank" rel="noopener noreferrer" title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Обратная связь</div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-cross"></use></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Если есть вопросы, мы готовы ответить на все.</p>
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Telegram" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-telegram"></use></svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><use xlink:href="/sprite.svg#icon-vk"></use></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

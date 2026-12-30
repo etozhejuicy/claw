@@ -1,11 +1,34 @@
 # Claw
 
-![logo](public/logo.svg)
+Claw is a SCSS and vanilla JavaScript framework for responsive, framework-independent interfaces.
 
-Notice: **I'm doing a complete redesign of the framework**
+The development version is not yet a new public npm release.
 
-Some components, modules, or utilities may simply not work or may not display correctly in your interface. Please wait for version 0.2 when it is ready.
+## Development
 
-Example: [https://etozhejuicy.github.io/claw/](https://etozhejuicy.github.io/claw/)
+- `npm ci` — install development dependencies.
+- `npm run dev` — documentation at the local Vite URL.
+- `npm run build:lib` — standalone ESM and CSS in `dist/lib/`.
+- `npm run build:docs` — documentation in `dist/docs/`.
+- `npm run build` — both builds.
+- `npm run preview` — preview the documentation build.
+- `npm test` — run repository tests after building both outputs.
 
-#### The development status is temporarily hidden due to technical issues. The framework will become even easier, thanks to new simplified objects and models in styles.
+## Local package evaluation
+
+Run `npm pack` at the repository root and install the generated tarball in a separate project. This is a local package workflow, not an instruction to publish or a claim that the registry version has this API.
+
+```js
+import 'claw-css/style.css';
+import 'claw-css/auto';
+```
+
+For manual component initialization, import named classes instead:
+
+```js
+import { Modal, Dropdown, Tabs } from 'claw-css';
+```
+
+For Sass projects, the public stylesheet entry is `claw-css/scss`. Use it instead of the precompiled CSS. The current Sass implementation still uses legacy imports; a module-system migration is planned.
+
+Documentation: https://etozhejuicy.github.io/claw/

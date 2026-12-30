@@ -41,7 +41,7 @@ test('documentation imports core without project-specific styles', () => {
 test('every class in documentation markup and HTML examples has a compiled selector', () => {
     const css = compile('docs/scss/app.scss');
     const classes = new Set([...css.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map(match => match[1]));
-    const root = new URL('../', import.meta.url);
+    const root = new URL('../docs/', import.meta.url);
     const sections = ['about', 'components', 'foundations', 'install', 'javascript', 'layouts', 'utilities'];
     const pages = ['index.html', ...sections.flatMap(section =>
         readdirSync(new URL(section + '/', root))

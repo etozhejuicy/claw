@@ -3,4 +3,4 @@ import '../scss/app.scss';
 import './modules/isDarkTheme.js';
 import './class/Header.js';
 import './class/Menu.js';
-import '../../src/js/auto.js';
+import 'claw-css/auto';
