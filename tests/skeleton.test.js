@@ -12,7 +12,7 @@ test('Skeleton is present in the standalone package CSS with optional motion', a
     for (const token of ['--skeleton-background-color', '--skeleton-highlight-color', '--skeleton-border-radius', '--skeleton-duration']) {
         assert.ok(css.includes(token + ':'), token);
     }
-    assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.skeleton\.skeleton-wave::after\s*\{[^}]*animation:none/);
+    assert.ok(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.skeleton\.skeleton-wave:{1,2}after\s*\{[^}]*animation:none/.test(css), 'The compiled wave is disabled under reduced motion');
     assert.ok(!css.includes('docs-skeleton'));
 });
 

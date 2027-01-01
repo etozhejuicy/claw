@@ -9,11 +9,11 @@
     }
 
     > article {
-      scroll-margin-top: var(--header-scrolled-size);
+      scroll-margin-top: calc(var(--header-size) + 16px);
     }
 
     h2[id] {
-      scroll-margin-top: var(--header-scrolled-size);
+      scroll-margin-top: calc(var(--header-size) + 16px);
     }
 
     .table-wrapper {
@@ -60,7 +60,7 @@
 }
 
 // The stand's fixed header determines the sidebar offset, not the public core.
-.claw-docs .sticky-top { --sticky-top-offset: 90px; }
+.claw-docs .sticky-top { --sticky-top-offset: calc(var(--header-size) + 16px); }
 
 .docs-alpha-swatch {
   height: 64px;

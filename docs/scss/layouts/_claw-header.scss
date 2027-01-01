@@ -7,21 +7,9 @@
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	padding: 20px 0;
-	background-color: transparent;
+	padding: calc((var(--header-size) - var(--header-content-size) - 1px) / 2) 0;
+	background-color: var(--default-body-color);
 	border-bottom: 1px solid color-mix(in srgb, var(--default-text-color) 15%, transparent);
-	transition: 0.25s ease-in-out;
-
-	@include breakpoint("lg") {
-		margin-top: unset;
-		padding: 10px 0;
-	}
-
-	&.scrolled {
-		padding: 10px 0;
-		background-color: color-mix(in srgb, var(--default-body-color) 85%, transparent);
-		backdrop-filter: blur(4px);
-	}
 
 	&-inner {
 		position: relative;
@@ -29,7 +17,7 @@
 		flex-direction: row;
 		align-items: center;
 		gap: 40px;
-		height: 50px;
+		height: var(--header-content-size);
 
 		@include breakpoint("xxxl") {
 			gap: 30px;

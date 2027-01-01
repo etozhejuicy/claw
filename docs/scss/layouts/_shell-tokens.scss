@@ -3,11 +3,10 @@
     --menu-link-color: var(--black-light);
     --menu-dropdown-color: var(--white);
     --slides-gap: 8px;
-    --header-size: 135px;
-    --header-scrolled-size: 89px;
+    --header-size: 91px;
+    --header-content-size: 50px;
 
-    @include breakpoint("xl") {
-        --header-size: 138px;
-        --header-scrolled-size: 138px;
+    @include breakpoint("lg") {
+        --header-size: 71px;
     }
 }
