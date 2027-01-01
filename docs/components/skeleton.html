@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+    <!-- favicon -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon-144x144.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- title and description -->
+    <title>Skeleton: состояние загрузки — Клешня (Claw)</title>
+    <meta name="description" content="CSS-компонент Skeleton Клешни: заглушки загрузки для текста, карточек, профилей и таблиц, светлая и тёмная темы.">
+
+    <!-- styles -->
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header -->
+        <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="header-logo"
+                    title="Клешня — это CSS-фреймворк, который поможет вам быстро создать базовую структуру веб-сайта">
+                    <img src="/logo.svg" alt="Клешня" />
+                </a>
+
+                <!-- Навигация в шапке -->
+                <div class="menu">
+                    <ul class="menu-list" aria-label="Основное меню">
+                        <li><a href="../install/index.html">Установка</a></li>
+                        <li class="menu-dropdown">
+                            <a href="./index.html" aria-haspopup="true" aria-expanded="false">Компоненты</a>
+                            <ul>
+                                <li><a href="./index.html">Все компоненты</a></li>
+                                <li><a href="./alerts.html">Алерты</a></li>
+                                <li><a href="./buttons.html">Кнопки</a></li>
+                                <li><a href="./cards.html">Карточки</a></li>
+                                <li><a aria-current="page" href="./skeleton.html">Skeleton</a></li>
+                                <li><a href="./checkboxes.html">Чекбоксы и радио</a></li>
+                                <li><a href="./dropdowns.html">Выпадающие списки</a></li>
+                                <li><a href="./badges.html">Бейджи</a></li>
+                                <li><a href="./breadcrumbs.html">Хлебные крошки</a></li>
+                                <li><a href="./tabs.html">Табы</a></li>
+                                <li><a href="./pagination.html">Пагинация</a></li>
+                                <li><a href="./lists.html">Списки</a></li>
+                                <li><a href="./tables.html">Таблицы</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../foundations/index.html" aria-haspopup="true" aria-expanded="false">Основы</a>
+                            <ul>
+                                <li><a href="../foundations/index.html">Основы</a></li>
+                                <li><a href="../foundations/variables.html">Дизайн-токены</a></li>
+                                <li><a href="../foundations/colors.html">Цвета</a></li>
+                                <li><a href="../foundations/typography.html">Типографика</a></li>
+                                <li><a href="../foundations/breakpoints.html">Брейкпоинты</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../layouts/index.html" aria-haspopup="true" aria-expanded="false">Лейауты</a>
+                            <ul>
+                                <li><a href="../layouts/index.html">Структура страниц</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-dropdown">
+                            <a href="../javascript/index.html" aria-haspopup="true" aria-expanded="false">JavaScript</a>
+                            <ul>
+                                <li><a href="../javascript/index.html">JavaScript API</a></li>
+                                <li><a href="../javascript/modal.html">Modal</a></li>
+                                <li><a href="../javascript/dropdown.html">Dropdown</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../utilities/index.html">Утилиты</a></li>
+                        <li><a href="../about/index.html">О нас</a></li>
+                    </ul>
+
+                    <!-- Дополнительные кнопки -->
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary w-sm-100" data-modal-open="modal-application"
+                            data-modal-title="Обратная связь">
+                            Обратная связь
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кнопка вызова меню -->
+                <button type="button" class="btn btn-burger btn-primary aspected" aria-label="menu" data-menu="">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <use xlink:href="/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- main -->
+    <main class="claw-docs">
+        <section>
+            <div class="container">
+                <div class="layout layout-left">
+                    <aside data-table-row="">
+                        <nav aria-label="Навигация по документации" class="card card-glass position-sticky sticky-top">
+                            <p class="fw-bold">Содержание</p>
+                            <ul>
+                                <li><a href="#basic">Базовый компонент</a></li>
+                                <li><a href="#product">Карточка товара</a></li>
+                                <li><a href="#profile">Профиль пользователя</a></li>
+                                <li><a href="#table">Строки таблицы</a></li>
+                                <li><a href="#tokens">CSS-переменные</a></li>
+                                <li><a href="#accessibility">Доступность</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="content">
+                        <h1>Skeleton</h1>
+                        <p class="t1">Временная заглушка, которая показывает структуру интерфейса во время загрузки. Компонент работает на CSS, без JavaScript.</p>
+
+                        <article class="mb-40">
+                            <h2 id="basic">Базовый компонент <a aria-label="Ссылка на раздел" href="#basic">#</a></h2>
+                            <p>Класс skeleton задаёт поверхность. Модификаторы skeleton-text и skeleton-circle меняют форму, skeleton-wave добавляет необязательный блик. Размеры задавайте нативными утилитами ширины и радиуса либо CSS-переменными.</p>
+                            <div class="card d-flex flex-column gap-16" aria-busy="true">
+                                <div class="skeleton radius-12" style="--skeleton-height: 72px" aria-hidden="true"></div>
+                                <div class="skeleton skeleton-text w-80" aria-hidden="true"></div>
+                                <div class="skeleton skeleton-text skeleton-wave w-60" aria-hidden="true"></div>
+                                <div class="skeleton skeleton-circle skeleton-wave" aria-hidden="true"></div>
+                            </div>
+                            <div class="code-block" data-code-block>
+                                <pre><code>&lt;div class="card d-flex flex-column gap-16" aria-busy="true"&gt;
+    &lt;div class="skeleton radius-12" style="--skeleton-height: 72px" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="skeleton skeleton-text w-80" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="skeleton skeleton-text skeleton-wave w-60" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="skeleton skeleton-circle skeleton-wave" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40">
+                            <h2 id="product">Карточка товара <a aria-label="Ссылка на раздел" href="#product">#</a></h2>
+                            <p>Используйте обычную карточку Claw и зарезервируйте размеры содержимого до загрузки изображения и текста.</p>
+                            <div class="grid grid-cols-2 grid-sm-cols-1 gap-16">
+                                <div class="card d-flex flex-column gap-12" aria-busy="true">
+                                    <div class="skeleton skeleton-wave radius-12" style="--skeleton-height: 160px" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-80" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-60" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-40" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-wave radius-8" style="--skeleton-height: var(--btn-size)" aria-hidden="true"></div>
+                                </div>
+                                <div class="card d-flex flex-column gap-12" aria-busy="true">
+                                    <div class="skeleton skeleton-wave radius-12" style="--skeleton-height: 160px" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-80" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-52" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-36" aria-hidden="true"></div>
+                                    <div class="skeleton skeleton-wave radius-8" style="--skeleton-height: var(--btn-size)" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                            <div class="code-block" data-code-block>
+                                <pre><code>&lt;div class="grid grid-cols-2 grid-sm-cols-1 gap-16"&gt;
+    &lt;div class="card d-flex flex-column gap-12" aria-busy="true"&gt;
+        &lt;div class="skeleton skeleton-wave radius-12" style="--skeleton-height: 160px" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-80" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-60" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-40" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-wave radius-8" style="--skeleton-height: var(--btn-size)" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="card d-flex flex-column gap-12" aria-busy="true"&gt;
+        &lt;div class="skeleton skeleton-wave radius-12" style="--skeleton-height: 160px" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-80" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-52" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-36" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-wave radius-8" style="--skeleton-height: var(--btn-size)" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40">
+                            <h2 id="profile">Профиль пользователя <a aria-label="Ссылка на раздел" href="#profile">#</a></h2>
+                            <p>Круглый скелетон сохраняет пропорции при любом размере. Текстовые строки можно комбинировать с flex-утилитами.</p>
+                            <div class="card d-flex align-items-center gap-16" aria-busy="true">
+                                <div class="skeleton skeleton-circle skeleton-wave" style="--skeleton-size: 64px" aria-hidden="true"></div>
+                                <div class="d-flex flex-column flex-1 gap-12" aria-hidden="true">
+                                    <div class="skeleton skeleton-text skeleton-wave w-60"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-80"></div>
+                                    <div class="skeleton skeleton-text skeleton-wave w-40"></div>
+                                </div>
+                            </div>
+                            <div class="code-block" data-code-block>
+                                <pre><code>&lt;div class="card d-flex align-items-center gap-16" aria-busy="true"&gt;
+    &lt;div class="skeleton skeleton-circle skeleton-wave" style="--skeleton-size: 64px" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="d-flex flex-column flex-1 gap-12" aria-hidden="true"&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-60"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-80"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-text skeleton-wave w-40"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40">
+                            <h2 id="table">Строки таблицы <a aria-label="Ссылка на раздел" href="#table">#</a></h2>
+                            <p>Сохраняйте таблицу и заголовки, пока данные загружаются. Скелетоны находятся внутри ячеек и не подменяют семантическую разметку.</p>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Пример таблицы при загрузке" aria-busy="true">
+                                <table class="table">
+                                    <thead>
+                                        <tr><th scope="col">Название</th><th scope="col">Статус</th><th scope="col">Дата</th></tr>
+                                    </thead>
+                                    <tbody aria-hidden="true">
+                                        <tr>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-80"></div></td>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-60"></div></td>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-80"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-60"></div></td>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-80"></div></td>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-60"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-80"></div></td>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-60"></div></td>
+                                            <td><div class="skeleton skeleton-text skeleton-wave w-80"></div></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="code-block" data-code-block>
+                                <pre><code>&lt;div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Пример таблицы при загрузке" aria-busy="true"&gt;
+    &lt;table class="table"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th scope="col"&gt;Название&lt;/th&gt;&lt;th scope="col"&gt;Статус&lt;/th&gt;&lt;th scope="col"&gt;Дата&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody aria-hidden="true"&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-80"&gt;&lt;/div&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-60"&gt;&lt;/div&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-80"&gt;&lt;/div&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-60"&gt;&lt;/div&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-80"&gt;&lt;/div&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-60"&gt;&lt;/div&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-80"&gt;&lt;/div&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-60"&gt;&lt;/div&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;div class="skeleton skeleton-text skeleton-wave w-80"&gt;&lt;/div&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="mb-40">
+                            <h2 id="tokens">CSS-переменные <a aria-label="Ссылка на раздел" href="#tokens">#</a></h2>
+                            <p>Переопределяйте глобальные токены темы или размеры конкретного элемента. Блик доступен в светлой и тёмной цветовых схемах.</p>
+                            <div class="table-wrapper mb-24" tabindex="0" role="region" aria-label="Таблица: CSS-переменные Skeleton">
+                                <table class="table">
+                                    <thead><tr><th scope="col">Переменная</th><th scope="col">Значение</th><th scope="col">Назначение</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>--skeleton-background-color</code></td><td>11% текста + 89% поверхности</td><td>Фон</td></tr>
+                                        <tr><td><code>--skeleton-highlight-color</code></td><td>65% белого (12% в тёмной теме)</td><td>Блик</td></tr>
+                                        <tr><td><code>--skeleton-border-radius</code></td><td>8px</td><td>Скругление</td></tr>
+                                        <tr><td><code>--skeleton-duration</code></td><td>1.6s</td><td>Период анимации</td></tr>
+                                        <tr><td><code>--skeleton-width</code></td><td>100% (круг: размер круга)</td><td>Ширина элемента</td></tr>
+                                        <tr><td><code>--skeleton-height</code></td><td>1em (текст: 0.8em)</td><td>Высота блока или текста</td></tr>
+                                        <tr><td><code>--skeleton-size</code></td><td>2.5rem</td><td>Диаметр круга</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <article class="mb-40">
+                            <h2 id="accessibility">Доступность <a aria-label="Ссылка на раздел" href="#accessibility">#</a></h2>
+                            <ul>
+                                <li>Помечайте область загрузки через <code>aria-busy="true"</code>; после загрузки замените заглушки реальными данными и установите <code>aria-busy="false"</code>.</li>
+                                <li>Декоративным скелетонам задавайте <code>aria-hidden="true"</code>. Не создавайте фокусируемые элементы вместо настоящих кнопок.</li>
+                                <li>Для реальной асинхронной загрузки можно добавить текстовый статус с <code>role="status"</code> вне занятой области.</li>
+                                <li>При <code>prefers-reduced-motion: reduce</code> блик не анимируется. Статические заглушки остаются видимыми.</li>
+                            </ul>
+                            <p>Примеры на этой странице демонстрируют только состояние загрузки и не отправляют запросы.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <a href="../index.html" title="Клешня — это CSS-фреймворк">
+                        <img src="/logo.svg" alt="logo" />
+                    </a>
+                    <span class="t1-bold">
+                        Клешня
+                    </span>
+                </div>
+
+                <div
+                    class="d-flex flex-row flex-lg-column align-items-center align-items-lg-start gap-16 gap-lg-8 w-lg-100 mx-auto ml-lg-0">
+                    <a href="https://github.com/etozhejuicy/claw" class="link-icon" target="_blank" title="Claw GitHub">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-github"></use>
+                        </svg>
+                        <span>
+                            Claw GitHub
+                        </span>
+                    </a>
+                </div>
+
+                <div class="d-flex flex-row align-items-center gap-16 mx-auto ml-lg-16">
+                    <a href="https://t.me/claw_css" class="btn btn-cyan btn-icon aspected"
+                        title="Сообщество в Телеграмм" target="_blank">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-telegram"></use>
+                        </svg>
+                    </a>
+                    <a href="https://vk.com/club30855702" class="btn btn-blue btn-icon aspected"
+                        title="Сообщество в Вконтакте" target="_blank">
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-vk"></use>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- copyright -->
+                <div class="align-self-center ml-md-auto">
+                    <a href="https://etozhejuicy.github.io/portfolio/" class="btn btn-xs btn-primary" target="_blank"
+                        title="Mr.CrabsYeah Portfolio">
+                        <span class="d-sm-none">made by</span>&NonBreakingSpace;<b>Mr.CrabsYeah</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- modals -->
+    <div class="modal modal-min" data-modal-id="modal-application" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        Обратная связь
+                    </div>
+                    <button class="btn btn-primary btn-close aspected" data-modal-close>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <use xlink:href="/sprite.svg#icon-cross"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Если есть вопросы, мы готовы ответить на все. Свяжитесь с нами любым удобным для Вас способом.
+                    </p>
+
+                    <div class="d-flex flex-row align-items-center justify-content-center gap-12">
+                        <a href="https://t.me/claw_css" class="btn btn-icon aspected" title="Сообщество в Телеграмм"
+                            target="_blank">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-telegram"></use>
+                            </svg>
+                        </a>
+                        <a href="https://vk.com/club30855702" class="btn btn-icon aspected"
+                            title="Сообщество в Вконтакте" target="_blank">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <use xlink:href="/sprite.svg#icon-vk"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- scripts -->
+    <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

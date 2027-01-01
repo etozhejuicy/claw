@@ -29,6 +29,8 @@ For manual component initialization, import named classes instead:
 import { Modal, Dropdown, Tabs } from 'claw-css';
 ```
 
+Skeleton loading states are CSS-only: use `skeleton` with optional modifiers `skeleton-text`, `skeleton-circle` and `skeleton-wave`. Use existing size utilities or component CSS variables, mark the loading area with `aria-busy` and decorative shapes with `aria-hidden`. The wave respects reduced motion.
+
 For Sass projects, the public stylesheet entry is `claw-css/scss`. Use it instead of the precompiled CSS. The current Sass implementation still uses legacy imports; a module-system migration is planned.
 
 Documentation: https://etozhejuicy.github.io/claw/

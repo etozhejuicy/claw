@@ -93,6 +93,12 @@
   --card-padding-x: 16px;
   --card-padding-y: 16px;
 
+  // Skeleton loading surfaces
+  --skeleton-background-color: color-mix(in srgb, var(--surface-text) 11%, var(--surface));
+  --skeleton-highlight-color: color-mix(in srgb, var(--white) 65%, transparent);
+  --skeleton-border-radius: 8px;
+  --skeleton-duration: 1.6s;
+
   // Borders and separators
   --border-style: solid;
   --border-width: 1px;

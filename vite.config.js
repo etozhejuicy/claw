@@ -32,6 +32,7 @@ export default defineConfig(({ mode }) => ({
                 componentsAlerts: resolve(docs, 'components/alerts.html'),
                 componentsButtons: resolve(docs, 'components/buttons.html'),
                 componentsCards: resolve(docs, 'components/cards.html'),
+                componentsSkeleton: resolve(docs, 'components/skeleton.html'),
                 componentsCheckboxes: resolve(docs, 'components/checkboxes.html'),
                 componentsDropdowns: resolve(docs, 'components/dropdowns.html'),
                 componentsBadges: resolve(docs, 'components/badges.html'),

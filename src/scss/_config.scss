@@ -6,6 +6,7 @@ $dark-theme: false !default;
   --default-text-color: var(--white);
   --link-color: var(--primary-light);
   --surface-border: color-mix(in srgb, var(--surface-text) 24%, var(--surface));
+  --skeleton-highlight-color: color-mix(in srgb, var(--white) 12%, transparent);
 }
 @if $dark-theme { :root:not(.light) { @include claw-dark-theme; } }
 @media (prefers-color-scheme: dark) {

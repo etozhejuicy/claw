@@ -1,0 +1,47 @@
+// Decorative loading surfaces. Size and layout stay with the consumer.
+.skeleton {
+  display: block;
+  width: var(--skeleton-width, 100%);
+  max-width: 100%;
+  height: var(--skeleton-height, 1em);
+  background-color: var(--skeleton-background-color);
+  border-radius: var(--skeleton-border-radius);
+  pointer-events: none;
+
+  &.skeleton-text {
+    height: var(--skeleton-height, .8em);
+  }
+
+  &.skeleton-circle {
+    width: var(--skeleton-width, var(--skeleton-size, 2.5rem));
+    height: auto;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  &.skeleton-wave {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, var(--skeleton-highlight-color), transparent);
+      animation: claw-skeleton-wave var(--skeleton-duration) ease-in-out infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.skeleton-wave::after {
+      display: none;
+      animation: none;
+    }
+  }
+}
+
+@keyframes claw-skeleton-wave {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
